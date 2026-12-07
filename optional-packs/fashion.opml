@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Fashion</title>
+  </head>
+  <body>
+    <outline text="Fashion" title="Fashion">
+      <outline type="rss" text="Glam - Fashion, Beauty, Wellness Advice, &amp; Inspiration" title="Glam - Fashion, Beauty, Wellness Advice, &amp; Inspiration" xmlUrl="https://www.glam.com/feed/" />
+      <outline type="rss" text="Hypebeast" title="Hypebeast" xmlUrl="https://feeds.feedburner.com/hypebeast/feed?format=xml" />
+      <outline type="rss" text="Latest from Who What Wear" title="Latest from Who What Wear" xmlUrl="https://www.whowhatwear.com/feeds.xml" />
+      <outline type="rss" text="NYT &gt; Style" title="NYT &gt; Style" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml" />
+      <outline type="rss" text="POPSUGAR Fashion" title="POPSUGAR Fashion" xmlUrl="https://www.popsugar.com/fashion/posts/feed" />
+      <outline type="rss" text="WWDRecent Stories" title="WWDRecent Stories" xmlUrl="https://wwd.com/custom-feed/recent-stories/" />
+    </outline>
+  </body>
+</opml>

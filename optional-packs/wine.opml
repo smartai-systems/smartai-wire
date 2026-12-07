@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Wine</title>
+  </head>
+  <body>
+    <outline text="Wine" title="Wine">
+      <outline type="rss" text="NYT &gt; Food" title="NYT &gt; Food" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/DiningandWine.xml" />
+      <outline type="rss" text="1WineDude.com" title="1WineDude.com" xmlUrl="https://www.1winedude.com/feed/" />
+      <outline type="rss" text="Bigger Than Your Head" title="Bigger Than Your Head" xmlUrl="https://biggerthanyourhead.substack.com/feed" />
+      <outline type="rss" text="Grub Street" title="Grub Street" xmlUrl="https://feeds.feedburner.com/nymag/grubstreet" />
+      <outline type="rss" text="On the Wine Trail in Italy" title="On the Wine Trail in Italy" xmlUrl="https://acevola.blogspot.com/feeds/posts/default?alt=rss" />
+      <outline type="rss" text="Palate Press" title="Palate Press" xmlUrl="https://www.palatepress.com/feed/" />
+      <outline type="rss" text="Samantha Sans Dosage" title="Samantha Sans Dosage" xmlUrl="https://sansdosage.blogspot.com/feeds/posts/default?alt=rss" />
+      <outline type="rss" text="The Wine Economist" title="The Wine Economist" xmlUrl="https://wineeconomist.com/feed/" />
+      <outline type="rss" text="Wine, Food, Poetry. What more do you need?" title="Wine, Food, Poetry. What more do you need?" xmlUrl="https://feeds.feedburner.com/NakedWineReviews" />
+    </outline>
+  </body>
+</opml>

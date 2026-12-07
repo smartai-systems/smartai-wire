@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Tattoo culture</title>
+  </head>
+  <body>
+    <outline text="Tattoo culture" title="Tattoo culture">
+      <outline type="rss" text="&quot;tattoo&quot; - Google News" title="&quot;tattoo&quot; - Google News" xmlUrl="https://news.google.com/rss/search?pz=1&amp;cf=all&amp;hl=en-US&amp;q=tattoo&amp;cf=all&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="News – BME: Body Modification Ezine" title="News – BME: Body Modification Ezine" xmlUrl="https://feeds.feedburner.com/bme/WGtE?format=xml" />
+    </outline>
+  </body>
+</opml>

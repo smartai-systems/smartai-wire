@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Economics</title>
+  </head>
+  <body>
+    <outline text="Economics" title="Economics">
+      <outline type="rss" text="&quot;china economy&quot; - Google News" title="&quot;china economy&quot; - Google News" xmlUrl="https://news.google.com/rss/search?pz=1&amp;cf=all&amp;hl=en-US&amp;q=china+economy&amp;cf=all&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="&quot;economy&quot; - Google News" title="&quot;economy&quot; - Google News" xmlUrl="https://news.google.com/rss/search?pz=1&amp;cf=all&amp;hl=en-US&amp;q=economy&amp;cf=all&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="BBC News — Economy" title="BBC News — Economy" xmlUrl="https://feeds.bbci.co.uk/news/business/economy/rss.xml" />
+      <outline type="rss" text="Econlib" title="Econlib" xmlUrl="https://www.econlib.org/feed/main" />
+      <outline type="rss" text="Finance &amp; economics" title="Finance &amp; economics" xmlUrl="https://www.economist.com/finance-and-economics/rss.xml" />
+      <outline type="rss" text="Greg Mankiw's Blog" title="Greg Mankiw's Blog" xmlUrl="https://feeds.feedburner.com/blogspot/SOpj" />
+      <outline type="rss" text="Liberty Street Economics" title="Liberty Street Economics" xmlUrl="https://feeds.feedburner.com/LibertyStreetEconomics?format=xml" />
+      <outline type="rss" text="NYT &gt; Business" title="NYT &gt; Business" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/Business.xml" />
+      <outline type="rss" text="NYT &gt; Business &gt; Economy" title="NYT &gt; Business &gt; Economy" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml" />
+      <outline type="rss" text="Tim Harford" title="Tim Harford" xmlUrl="https://feeds.feedburner.com/TimHarford?format=xml" />
+    </outline>
+  </body>
+</opml>

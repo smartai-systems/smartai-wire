@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Bollywood</title>
+  </head>
+  <body>
+    <outline text="Bollywood" title="Bollywood">
+      <outline type="rss" text="&quot;bollywood&quot; - Google News" title="&quot;bollywood&quot; - Google News" xmlUrl="https://news.google.com/rss/search?q=bollywood&amp;hl=en-US&amp;client=firefox&amp;hs=DJz&amp;rls=com.yahoo:en-US:official&amp;prmd=ivnsu&amp;um=1&amp;ie=UTF-8&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="Bollywood.com" title="Bollywood.com" xmlUrl="https://www.bollywood.com/feed/" />
+      <outline type="rss" text="Featured Movie News | Featured Bollywood News - Bollywood Hungama" title="Featured Movie News | Featured Bollywood News - Bollywood Hungama" xmlUrl="https://www.bollywoodhungama.com/rss/features.xml" />
+      <outline type="rss" text="Latest Bollywood News | Hindi Movie News | Hindi Cinema News | Indian Movies | Films - Bollywood Hungama" title="Latest Bollywood News | Hindi Movie News | Hindi Cinema News | Indian Movies | Films - Bollywood Hungama" xmlUrl="https://www.bollywoodhungama.com/rss/news.xml" />
+    </outline>
+  </body>
+</opml>

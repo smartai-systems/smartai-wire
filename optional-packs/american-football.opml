@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>American football</title>
+  </head>
+  <body>
+    <outline text="American football" title="American football">
+      <outline type="rss" text="Chicago Sun-Times - Chicago Bears news, scores, rumors and updates" title="Chicago Sun-Times - Chicago Bears news, scores, rumors and updates" xmlUrl="https://chicago.suntimes.com/rss/bears/index.xml" />
+      <outline type="rss" text="FFToday: Fantasy Football News" title="FFToday: Fantasy Football News" xmlUrl="https://www.fftoday.com/rss/news.xml" />
+      <outline type="rss" text="New York Giants News, Scores, Stats &amp; Standings | New York Post" title="New York Giants News, Scores, Stats &amp; Standings | New York Post" xmlUrl="https://nypost.com/tag/new-york-giants/feed/" />
+      <outline type="rss" text="New York Jets News, Scores, Stats &amp; Standings | New York Post" title="New York Jets News, Scores, Stats &amp; Standings | New York Post" xmlUrl="https://nypost.com/tag/new-york-jets/feed/" />
+      <outline type="rss" text="NFL Gridiron Gab" title="NFL Gridiron Gab" xmlUrl="https://feeds.feedburner.com/NFLGridironGab?format=xml" />
+      <outline type="rss" text="NYT &gt; Sports &gt; N.F.L." title="NYT &gt; Sports &gt; N.F.L." xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/ProFootball.xml" />
+      <outline type="rss" text="profootballtalk" title="profootballtalk" xmlUrl="https://www.nbcsports.com/profootballtalk.rss" />
+      <outline type="rss" text="The Washington Times stories: Football" title="The Washington Times stories: Football" xmlUrl="https://www.washingtontimes.com/rss/headlines/sports/football/" />
+      <outline type="rss" text="www.espn.com - NFL" title="www.espn.com - NFL" xmlUrl="https://www.espn.com/espn/rss/nfl/news" />
+    </outline>
+  </body>
+</opml>

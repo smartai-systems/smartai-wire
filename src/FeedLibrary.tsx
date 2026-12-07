@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import {
   ArrowLeft,
@@ -23,7 +23,12 @@ type Channel = {
   topics: string[];
   newestItem: string;
 };
-type Catalog = { checkedOn: string; topics: string[]; channels: Channel[] };
+type Catalog = {
+  checkedOn: string;
+  topics: string[];
+  channels: Channel[];
+  families: Record<string, string[]>;
+};
 type Subscription = {
   id: number;
   url: string;
@@ -105,6 +110,7 @@ function PreviewHeadlines({ channel }: { channel: Channel }) {
 }
 
 type Props = {
+  target: { topic: string; url: string } | null;
   feeds: Subscription[];
   saving: boolean;
   onSubscribe: (topic: string, url: string | null) => void;
@@ -113,6 +119,7 @@ type Props = {
 };
 
 export function FeedLibrary({
+  target,
   feeds,
   saving,
   onSubscribe,
@@ -122,7 +129,12 @@ export function FeedLibrary({
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
-  const [chosen, setChosen] = useState("");
+  const [chosen, setChosen] = useState(target?.topic ?? "");
+  const targetRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (catalog && target)
+      targetRow.current?.scrollIntoView({ block: "nearest" });
+  }, [catalog, target]);
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
   useEffect(() => {
@@ -186,7 +198,8 @@ export function FeedLibrary({
           </p>
         </div>
         <button className="button plain" onClick={onBack}>
-          <ArrowLeft size={14} /> Back to reader
+          <ArrowLeft size={14} />{" "}
+          {target ? "Back to results" : "Back to reader"}
         </button>
       </header>
       {error ? (
@@ -226,18 +239,36 @@ export function FeedLibrary({
                 )}
               </label>
               <div className="packList">
-                {packs.map((p) => (
-                  <button
-                    key={p.name}
-                    className="packRow"
-                    aria-current={pack?.name === p.name ? "true" : undefined}
-                    onClick={() => selectPack(p.name)}
-                  >
-                    <span>{p.name}</span>
-                    <small>{p.visible.length}</small>
-                  </button>
-                ))}
+                {["Technology", "Health", "Science"].map((family) => {
+                  const members = packs.filter((p) =>
+                    catalog.families[family]?.includes(p.name),
+                  );
+                  return (
+                    members.length > 0 && (
+                      <section key={family}>
+                        <h3 className="packFamily">{family}</h3>
+                        {members.map((p) => (
+                          <button
+                            key={p.name}
+                            className="packRow"
+                            aria-current={
+                              pack?.name === p.name ? "true" : undefined
+                            }
+                            onClick={() => selectPack(p.name)}
+                          >
+                            <span>{p.name}</span>
+                            <small>{p.visible.length}</small>
+                          </button>
+                        ))}
+                      </section>
+                    )
+                  );
+                })}
               </div>
+              <p className="packImportHint">
+                More topics are in the optional-packs folder beside Wire. Choose
+                Import OPML to add one.
+              </p>
             </section>
             {pack ? (
               <section
@@ -280,7 +311,12 @@ export function FeedLibrary({
                     open = channel.url === expanded;
                   return (
                     <div
-                      className={"catalogChannel" + (open ? " expanded" : "")}
+                      ref={channel.url === target?.url ? targetRow : undefined}
+                      className={
+                        "catalogChannel" +
+                        (open ? " expanded" : "") +
+                        (channel.url === target?.url ? " targeted" : "")
+                      }
                       key={channel.url}
                     >
                       <div className="channelRow">

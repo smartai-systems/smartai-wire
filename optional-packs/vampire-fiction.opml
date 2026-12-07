@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Vampire fiction</title>
+  </head>
+  <body>
+    <outline text="Vampire fiction" title="Vampire fiction">
+      <outline type="rss" text="&quot;Vampire Book&quot; - Google News" title="&quot;Vampire Book&quot; - Google News" xmlUrl="https://news.google.com/rss/search?um=1&amp;hl=en-US&amp;q=Vampire+Book&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="&quot;vampires&quot; - Google News" title="&quot;vampires&quot; - Google News" xmlUrl="https://news.google.com/rss/search?pz=1&amp;hl=en-US&amp;q=vampires&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="NYT &gt; Vampires" title="NYT &gt; Vampires" xmlUrl="https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/vampires/rss.xml" />
+      <outline type="rss" text="true-blood « WordPress.com Tag Feed" title="true-blood « WordPress.com Tag Feed" xmlUrl="https://wordpress.com/tag/true-blood/feed/" />
+    </outline>
+  </body>
+</opml>

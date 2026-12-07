@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Celebrity news</title>
+  </head>
+  <body>
+    <outline text="Celebrity news" title="Celebrity news">
+      <outline type="rss" text="ABC News: Entertainment" title="ABC News: Entertainment" xmlUrl="https://abcnews.com/abcnews/entertainmentheadlines" />
+      <outline type="rss" text="Arts" title="Arts" xmlUrl="http://feeds.latimes.com/CultureMonster" />
+      <outline type="rss" text="Awards" title="Awards" xmlUrl="http://feeds.latimes.com/newsandbuzz" />
+      <outline type="rss" text="Bossip" title="Bossip" xmlUrl="https://feeds.feedburner.com/bossiprss" />
+      <outline type="rss" text="Breaking Entertainment News on Fox News" title="Breaking Entertainment News on Fox News" xmlUrl="https://moxie.foxnews.com/google-publisher/entertainment.xml" />
+      <outline type="rss" text="BuddyTV" title="BuddyTV" xmlUrl="https://feeds.feedburner.com/buddytv/slyn" />
+      <outline type="rss" text="E! Online (US) - Top Stories" title="E! Online (US) - Top Stories" xmlUrl="https://eol-feeds.eonline.com/rssfeed/us/top_stories" />
+      <outline type="rss" text="Entertainment &amp; Arts" title="Entertainment &amp; Arts" xmlUrl="https://www.latimes.com//entertainment/news/rss2.0.xml" />
+      <outline type="rss" text="Entertainment - CBSNews.com" title="Entertainment - CBSNews.com" xmlUrl="http://feeds.cbsnews.com/CBSNewsEntertainment?format=xml" />
+      <outline type="rss" text="Entertainment - Latest - Google News" title="Entertainment - Latest - Google News" xmlUrl="https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNREpxYW5RU0JXVnVMVlZUR2dKVlV5Z0FQAQ?hl=en-US&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="Go Fug Yourself" title="Go Fug Yourself" xmlUrl="https://feeds2.feedburner.com/celebuzz/Kggb" />
+      <outline type="rss" text="Just Jared – Celebrity News, Entertainment News &amp; Photos" title="Just Jared – Celebrity News, Entertainment News &amp; Photos" xmlUrl="https://feeds2.feedburner.com/justjared/TOvO" />
+      <outline type="rss" text="Latest Entertainment News: Movies, TV, Celebrities &amp; More | New York Post" title="Latest Entertainment News: Movies, TV, Celebrities &amp; More | New York Post" xmlUrl="https://nypost.com/entertainment/feed/" />
+      <outline type="rss" text="Latest from CinemaBlend" title="Latest from CinemaBlend" xmlUrl="https://www.cinemablend.com/feeds.xml" />
+      <outline type="rss" text="RadarOnline" title="RadarOnline" xmlUrl="https://radaronline.com/rss/" />
+      <outline type="rss" text="TMZ.com" title="TMZ.com" xmlUrl="https://www.tmz.com/rss.xml" />
+      <outline type="rss" text="Variety" title="Variety" xmlUrl="https://feeds.feedburner.com/variety/news/frontpage" />
+      <outline type="rss" text="X17 Online" title="X17 Online" xmlUrl="https://x17online.com/atom.xml" />
+    </outline>
+  </body>
+</opml>

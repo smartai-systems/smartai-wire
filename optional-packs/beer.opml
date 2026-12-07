@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Beer</title>
+  </head>
+  <body>
+    <outline text="Beer" title="Beer">
+      <outline type="rss" text="Appellation Beer" title="Appellation Beer" xmlUrl="https://feeds.feedburner.com/AppellationBeerBeerFromAGoodHome?format=xml" />
+      <outline type="rss" text="Northwest Beer Guide - Beer News - The Northwest Beer Guide" title="Northwest Beer Guide - Beer News - The Northwest Beer Guide" xmlUrl="https://feeds.feedburner.com/NorthwestBeerGuideakaThePickledLiver?format=xml" />
+      <outline type="rss" text="NYT &gt; Beer" title="NYT &gt; Beer" xmlUrl="https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/beer/rss.xml" />
+      <outline type="rss" text="The Beer Nut" title="The Beer Nut" xmlUrl="https://thebeernut.blogspot.com/feeds/posts/default?alt=rss" />
+      <outline type="rss" text="The Full Pint – Craft Beer News" title="The Full Pint – Craft Beer News" xmlUrl="https://thefullpint.com/feed/" />
+      <outline type="rss" text="The Washington Beer Blog" title="The Washington Beer Blog" xmlUrl="https://washingtonbeerblog.com/feed/" />
+      <outline type="rss" text="Yours for Good Fermentables ™" title="Yours for Good Fermentables ™" xmlUrl="http://feeds.feedburner.com/yoursforgoodfermentables/VImO" />
+    </outline>
+  </body>
+</opml>

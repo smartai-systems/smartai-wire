@@ -35,6 +35,8 @@ import {
 } from "lucide-react";
 import "./wire.css";
 import { FeedLibrary } from "./FeedLibrary";
+import { SemanticSearch, type SearchHit } from "./SemanticSearch";
+import "./semantic.css";
 
 type Feed = {
   id: number;
@@ -111,7 +113,11 @@ function App() {
   const [manage, setManage] = useState(false),
     [isOnline, setOnline] = useState(navigator.onLine),
     [menu, setMenu] = useState(false);
-  const [browsing, setBrowsing] = useState(false);
+  const [panel, setPanel] = useState<"reader" | "catalog" | "search">("reader");
+  const [channelTarget, setChannelTarget] = useState<{
+    topic: string;
+    url: string;
+  } | null>(null);
   const [subscribing, setSubscribing] = useState(false);
   const [downloads, setDownloads] = useState<number[]>([]);
   const subscriptionPending = useRef(false);
@@ -219,7 +225,7 @@ function App() {
   }, [manage]);
   function selectScope(next: Scope) {
     ++focusTicket.current;
-    setBrowsing(false);
+    setPanel("reader");
     setMenu(false);
     setScope(next);
     setSearch("");
@@ -247,7 +253,7 @@ function App() {
     );
     await refreshMeta();
   }
-  async function pick(c: Card) {
+  async function pick(c: Pick<Card, "id" | "isRead">) {
     const t = ++focusTicket.current;
     try {
       if (!c.isRead) await mark(c.id, true, null);
@@ -275,7 +281,7 @@ function App() {
     const keys = (e: KeyboardEvent) => {
       if (
         manage ||
-        browsing ||
+        panel !== "reader" ||
         e.ctrlKey ||
         e.metaKey ||
         e.altKey ||
@@ -414,7 +420,21 @@ function App() {
   }, [busy, downloads]);
   function browseLibrary() {
     setMenu(false);
-    setBrowsing(true);
+    setChannelTarget(null);
+    setPanel("catalog");
+  }
+  function openMatch(hit: SearchHit) {
+    if (hit.kind === "channel" && hit.topic) {
+      setChannelTarget({ topic: hit.topic, url: hit.key });
+      setPanel("catalog");
+    } else {
+      selectScope({
+        view: hit.savedOnly ? "saved" : "all",
+        feed: hit.savedOnly ? null : hit.feedId,
+      });
+      if (hit.kind === "story")
+        void pick({ id: Number(hit.key), isRead: false });
+    }
   }
   async function importFile(f: File) {
     await task(async () => {
@@ -431,10 +451,12 @@ function App() {
       const report = await invoke<ImportResult>("import_opml", { xml });
       selectScope(initialScope);
       await refreshMeta();
-      await updateFeeds(
-        report.ids,
-        `Imported ${report.added} new, ${report.existing} already in your library${report.skipped ? ", " + report.skipped + " invalid" : ""}.`,
-      );
+      const summary = `Imported ${report.added} new, ${report.existing} already in your library${report.skipped ? ", " + report.skipped + " invalid" : ""}.`;
+      if (navigator.onLine) {
+        await updateFeeds(report.ids, summary);
+      } else {
+        setNotice(summary + " Refresh when online to download stories.");
+      }
     });
   }
   async function edition(on: boolean) {
@@ -504,7 +526,13 @@ function App() {
         <button onClick={() => setMenu(!menu)}>
           <ListFilter size={15} /> Library
         </button>
-        <span>{browsing ? "Feed library" : label}</span>
+        <span>
+          {panel === "catalog"
+            ? "Feed library"
+            : panel === "search"
+              ? "Semantic search"
+              : label}
+        </span>
       </div>
       <div className="workspace">
         <aside className={"sidebar" + (menu ? " show" : "")}>
@@ -536,7 +564,9 @@ function App() {
                 key={s.view}
                 className={
                   "sideRow " +
-                  (!browsing && scope.feed === null && scope.view === s.view
+                  (panel === "reader" &&
+                  scope.feed === null &&
+                  scope.view === s.view
                     ? "current"
                     : "")
                 }
@@ -548,12 +578,23 @@ function App() {
               </button>
             ))}
             <button
-              className={"sideRow" + (browsing ? " current" : "")}
+              className={"sideRow" + (panel === "catalog" ? " current" : "")}
               onClick={browseLibrary}
-              aria-current={browsing ? "page" : undefined}
+              aria-current={panel === "catalog" ? "page" : undefined}
             >
               <LibraryBig size={17} />
               <span>Feed library</span>
+            </button>
+            <button
+              className={"sideRow" + (panel === "search" ? " current" : "")}
+              aria-current={panel === "search" ? "page" : undefined}
+              onClick={() => {
+                setPanel("search");
+                setMenu(false);
+              }}
+            >
+              <Search size={17} />
+              <span>Semantic search</span>
             </button>
             <div className="sideHeading">
               <h2 className="eyebrow">Editions</h2>
@@ -562,7 +603,9 @@ function App() {
               <button
                 className={
                   "sideRow " +
-                  (!browsing && scope.feed === frontier.id ? "current" : "")
+                  (panel === "reader" && scope.feed === frontier.id
+                    ? "current"
+                    : "")
                 }
                 onClick={() => selectScope({ view: "all", feed: frontier.id })}
               >
@@ -610,7 +653,9 @@ function App() {
                     <button
                       className={
                         "sourceRow " +
-                        (!browsing && scope.feed === f.id ? "current" : "")
+                        (panel === "reader" && scope.feed === f.id
+                          ? "current"
+                          : "")
                       }
                       key={f.id}
                       onClick={() => selectScope({ view: "all", feed: f.id })}
@@ -633,13 +678,19 @@ function App() {
             Sources{statusErrors > 0 && <small>{statusErrors} alerts</small>}
           </button>
         </aside>
-        {browsing ? (
+        <SemanticSearch
+          active={panel === "search"}
+          revision={revision}
+          onOpen={openMatch}
+        />
+        {panel === "search" ? null : panel === "catalog" ? (
           <FeedLibrary
+            target={channelTarget}
             feeds={lib.feeds}
             saving={subscribing || !ready}
             onSubscribe={(topic, url) => void subscribe(topic, url)}
             onRead={(feed) => selectScope({ view: "all", feed })}
-            onBack={() => setBrowsing(false)}
+            onBack={() => setPanel(channelTarget ? "search" : "reader")}
           />
         ) : welcome ? (
           <main className="welcome">

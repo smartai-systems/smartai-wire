@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Rock music</title>
+  </head>
+  <body>
+    <outline text="Rock music" title="Rock music">
+      <outline type="rss" text="BRING BACK GLAM!" title="BRING BACK GLAM!" xmlUrl="https://www.bringbackglam.com/journal?format=rss" />
+      <outline type="rss" text="Decibel Magazine" title="Decibel Magazine" xmlUrl="https://feeds.feedburner.com/DecibelMagazine?format=xml" />
+      <outline type="rss" text="Feed Me Indie - The Best New Music from Indie Rock Cafe" title="Feed Me Indie - The Best New Music from Indie Rock Cafe" xmlUrl="https://feeds.feedburner.com/indierockcafe/ycjD?format=xml" />
+      <outline type="rss" text="Lefsetz Letter" title="Lefsetz Letter" xmlUrl="https://lefsetz.com/wordpress/feed/" />
+      <outline type="rss" text="Metal Odyssey &gt; Heavy Metal Music Blog" title="Metal Odyssey &gt; Heavy Metal Music Blog" xmlUrl="https://metalodyssey.net/feed/" />
+      <outline type="rss" text="MetalSucks" title="MetalSucks" xmlUrl="https://feeds.feedburner.com/Metalsucks?format=xml" />
+      <outline type="rss" text="MetalUnderground.com" title="MetalUnderground.com" xmlUrl="https://feeds.feedburner.com/metalunderground" />
+      <outline type="rss" text="Real Rock News" title="Real Rock News" xmlUrl="https://feeds.feedburner.com/RealRockNews" />
+      <outline type="rss" text="Slicing Up Eyeballs" title="Slicing Up Eyeballs" xmlUrl="https://feeds.feedburner.com/SlicingUpEyeballs?format=xml" />
+      <outline type="rss" text="The Genghis &amp; Ragman Show" title="The Genghis &amp; Ragman Show" xmlUrl="http://therighttorock.com/journal/rss.xml" />
+      <outline type="rss" text="The Metal Files" title="The Metal Files" xmlUrl="https://themetalfiles.com/feed/" />
+      <outline type="rss" text="The Ripple Effect" title="The Ripple Effect" xmlUrl="https://ripplemusic.blogspot.com/feeds/posts/default?alt=rss" />
+    </outline>
+  </body>
+</opml>

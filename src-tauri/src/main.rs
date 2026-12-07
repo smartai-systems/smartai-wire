@@ -1,6 +1,7 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 mod catalog;
 mod content;
+mod semantic;
 mod store;
 
 use reqwest::{header, Client, StatusCode};
@@ -15,6 +16,8 @@ use tauri_plugin_opener::OpenerExt;
 type Reply<T> = Result<T, String>;
 struct Wire {
     db: Mutex<Connection>,
+    directory: PathBuf,
+    search_index: Mutex<Option<semantic::Index>>,
     catalog: catalog::Catalog,
     http: Client,
     active: Mutex<HashSet<i64>>,
@@ -44,6 +47,30 @@ fn import_opml(state: State<Wire>, xml: String) -> Reply<store::ImportReport> {
 #[tauri::command]
 fn feed_catalog(state: State<Wire>) -> Reply<serde_json::Value> {
     serde_json::to_value(&state.catalog).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn semantic_search(
+    app: tauri::AppHandle,
+    query: String,
+    kind: String,
+) -> Reply<Vec<semantic::Hit>> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = app.state::<Wire>();
+        let mut index = state
+            .search_index
+            .lock()
+            .map_err(|_| "Local search is unavailable.")?;
+        if index.is_none() {
+            *index = Some(semantic::Index::open(&state.directory)?);
+        }
+        index
+            .as_mut()
+            .unwrap()
+            .search(&state.catalog, &query, &kind)
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
@@ -270,6 +297,8 @@ fn main() {
                 .build()?;
             app.manage(Wire {
                 db: Mutex::new(db),
+                directory: dir,
+                search_index: Mutex::new(None),
                 catalog: catalog::Catalog::bundled().map_err(std::io::Error::other)?,
                 http,
                 active: Mutex::new(HashSet::new()),
@@ -279,6 +308,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             library,
             feed_catalog,
+            semantic_search,
             subscribe_catalog,
             preview_channel,
             import_opml,

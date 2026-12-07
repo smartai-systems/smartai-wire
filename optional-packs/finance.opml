@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Finance</title>
+  </head>
+  <body>
+    <outline text="Finance" title="Finance">
+      <outline type="rss" text="24/7 Wall St." title="24/7 Wall St." xmlUrl="https://247wallst.com/feed/" />
+      <outline type="rss" text="Abnormal Returns" title="Abnormal Returns" xmlUrl="https://abnormalreturns.com/feed/" />
+      <outline type="rss" text="All Articles on Seeking Alpha" title="All Articles on Seeking Alpha" xmlUrl="https://seekingalpha.com/feed.xml" />
+      <outline type="rss" text="Breaking News on Seeking Alpha" title="Breaking News on Seeking Alpha" xmlUrl="https://seekingalpha.com/market_currents.xml" />
+      <outline type="rss" text="Forbes - Business" title="Forbes - Business" xmlUrl="https://www.forbes.com/business/feed" />
+      <outline type="rss" text="Long Investing Ideas from Seeking Alpha" title="Long Investing Ideas from Seeking Alpha" xmlUrl="https://seekingalpha.com/tag/long-ideas.xml" />
+      <outline type="rss" text="Peridot Capitalist Blog Post Archive - Peridot Capital Management LLC" title="Peridot Capitalist Blog Post Archive - Peridot Capital Management LLC" xmlUrl="https://feeds.feedburner.com/PeridotCapitalist" />
+      <outline type="rss" text="Wall Street Breakfast on Seeking Alpha" title="Wall Street Breakfast on Seeking Alpha" xmlUrl="https://seekingalpha.com/tag/wall-street-breakfast.xml" />
+    </outline>
+  </body>
+</opml>

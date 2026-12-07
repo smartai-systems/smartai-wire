@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Noir culture</title>
+  </head>
+  <body>
+    <outline text="Noir culture" title="Noir culture">
+      <outline type="rss" text="Coco &amp; Creme" title="Coco &amp; Creme" xmlUrl="https://cocoandcreme.com/feed" />
+      <outline type="rss" text="CurlyNikki" title="CurlyNikki" xmlUrl="https://feeds.feedburner.com/curlynikki/rUHt?format=xml" />
+      <outline type="rss" text="Daily Front Row" title="Daily Front Row" xmlUrl="https://fashionweekdaily.com/feed/" />
+      <outline type="rss" text="Fashion Bomb Daily" title="Fashion Bomb Daily" xmlUrl="https://feeds.feedburner.com/fashionbombdaily" />
+    </outline>
+  </body>
+</opml>

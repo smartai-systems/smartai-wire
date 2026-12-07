@@ -4,19 +4,24 @@ SmartAI Wire is a local RSS, RDF and Atom reader for Windows, built with Tauri, 
 
 ## Try the reader
 
-1. Open **Feed library**. Search the 37 topic packs by topic, channel name or address. Expand a channel to preview up to three headlines. **Subscribe** adds one channel and **Subscribe to pack** adds the full topic folder. Existing subscriptions keep their titles, stories and folders. You can also use **Import OPML** to bring subscriptions from another reader.
+1. Open **Feed library** to browse 12 topic packs in Technology, Health and Science. Expand a channel to preview up to three headlines. **Subscribe** adds one channel and **Subscribe to pack** adds the full topic folder. You can also use **Import OPML** to bring subscriptions from another reader.
 2. Select a headline to read its cached text. Choose **Save story** to add it to **Saved**. Disconnect and reopen Wire to read, search, or save downloaded stories offline. A publisher that sends only a summary or headline supplies that much for offline use. **Open original** opens its website in your browser.
 3. Choose **Add The Frontier** to download the current edition. Refresh to fetch a new edition. Saved summaries survive an edition change or **Sources → Remove edition**.
+4. Open **Semantic search**, enter a phrase such as “how the brain forms memories” and press Enter. Choose **Everything**, **Catalog channels**, **My feeds** or **Downloaded stories**. A channel result opens its catalog entry. A feed or story result opens the reader.
 
 Use **/** to search the current view, **J** and **K** to move between stories, and **S** to toggle the current story's saved status.
 
-The bundled catalog includes 369 channels. Browsing and subscribing work offline. A preview uses downloaded stories when available and otherwise contacts the publisher. Newly added subscriptions refresh while online. Use **Refresh** after reconnecting and **Sources** to see any publisher errors.
+The built-in catalog includes 138 distinct channels. The other 231 channels from the original catalog are available in 32 [optional OPML files](optional-packs/). Choose **Import OPML** and select a file from the `optional-packs` folder beside the Windows executable. Your existing subscriptions, including feeds outside the built-in topics, stay in your library and remain searchable.
+
+Browsing and subscribing work offline. A preview uses downloaded stories when available and otherwise contacts the publisher. Newly added subscriptions refresh while online. Use **Refresh** after reconnecting and **Sources** to see any publisher errors.
 
 ## Data and source
 
 The SQLite library is stored in `%LOCALAPPDATA%\systems.smartai.wire\wire.sqlite3`. It holds subscriptions, folders, cached text, read and saved flags, and a full-text search index. The app opens directly from this library on subsequent launches. To make a library backup, close Wire and copy the library directory.
 
-The [local similarity-search experiment](experiments/similarity.md) uses a separate SQLite vector index for catalog channels, subscribed feeds and downloaded stories.
+**Semantic search** runs on your CPU using an English-language embedding model built into the executable. The first search indexes the catalog and your library on a background thread. Later searches reuse the vectors and reconcile library changes. Queries stay in memory. The local `wire-semantic.sqlite3` file holds 256-dimensional vectors, source keys and content fingerprints. You can close Wire and delete that file to rebuild it on the next search.
+
+Channel embeddings use the title and topic labels. Subscriptions use the name, folders, known catalog topics and up to five recent headlines. Stories use the title, publisher and downloaded text, including saved summaries from older Frontier editions. SQLite ranks each selected scope by cosine similarity and returns up to 40 matches. Use the story list’s keyword search for exact names or phrases.
 
 For a separate test library, launch from PowerShell in this directory.
 
@@ -34,8 +39,10 @@ Install Node.js with npm, the Rust MSVC toolchain, Visual Studio C++ Build Tools
 .\build-windows.ps1
 ```
 
-The script installs the locked JavaScript dependencies, type-checks the interface, builds the embedded assets, and compiles the release executable into `windows/SmartAI Wire.exe`. Close any running copy before replacing the executable.
+The script downloads the pinned Potion model and tokenizer at build time, verifies their SHA-256 digests, installs the locked JavaScript dependencies, type-checks the interface, and compiles the release executable into `windows/SmartAI Wire.exe`. It places the optional OPML files and model notice beside the executable. Close any running copy before replacing the executable.
 
-To develop interactively after installing the dependencies, use `npm run tauri dev`. To run the Rust regression tests after building the interface, use `cargo test --locked --manifest-path src-tauri/Cargo.toml --features custom-protocol`.
+To develop interactively, run `.\prepare-model.ps1` once, install the JavaScript dependencies, then use `npm run tauri dev`. To provision the model from a local copy, use `.\prepare-model.ps1 -SourceDirectory <folder>`. To run the Rust regression tests after building the interface, use `cargo test --locked --manifest-path src-tauri/Cargo.toml --features custom-protocol`.
 
 The [MIT license](LICENSE) applies to the project's original code. Publishers retain their rights in syndicated content.
+
+The desktop encoder uses Minish Lab’s [Potion Base 8M model](https://huggingface.co/minishlab/potion-base-8M) under the [MIT model notice](MODEL-LICENSE.txt).

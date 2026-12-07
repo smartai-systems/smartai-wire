@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Other channels from Technology</title>
+  </head>
+  <body>
+    <outline text="Other channels from Technology" title="Other channels from Technology">
+      <outline type="rss" text="100-downloads" title="100-downloads" xmlUrl="https://feeds.feedburner.com/100-downloads_new" />
+      <outline type="rss" text="Boing Boing" title="Boing Boing" xmlUrl="https://boingboing.net/feed" />
+      <outline type="rss" text="CAGcast" title="CAGcast" xmlUrl="https://www.cheapassgamer.com/podcast/cagcast.xml" />
+      <outline type="rss" text="Grumpy Gamer" title="Grumpy Gamer" xmlUrl="https://grumpygamer.com/rss2.0" />
+      <outline type="rss" text="Headlines RSS feed - ModDB" title="Headlines RSS feed - ModDB" xmlUrl="https://rss.moddb.com/headlines/feed/rss.xml" />
+      <outline type="rss" text="howto « WordPress.com Tag Feed" title="howto « WordPress.com Tag Feed" xmlUrl="https://wordpress.com/tag/howto/feed/" />
+      <outline type="rss" text="Mashable" title="Mashable" xmlUrl="https://feeds.feedburner.com/Mashable" />
+      <outline type="rss" text="One Man's Blog" title="One Man's Blog" xmlUrl="https://feeds.feedburner.com/OneMansBlog" />
+      <outline type="rss" text="PlayStation.Blog" title="PlayStation.Blog" xmlUrl="https://feeds.feedburner.com/PSBlog" />
+      <outline type="rss" text="scot hacker's foobar blog" title="scot hacker's foobar blog" xmlUrl="https://blog.birdhouse.org/feed/" />
+      <outline type="rss" text="TED Talks Daily" title="TED Talks Daily" xmlUrl="https://feeds.feedburner.com/TEDTalks_video" />
+      <outline type="rss" text="The Blog Herald" title="The Blog Herald" xmlUrl="https://blogherald.com/feed/" />
+      <outline type="rss" text="This Week in Fun (Audio)" title="This Week in Fun (Audio)" xmlUrl="https://feeds.twit.tv/twif.xml" />
+      <outline type="rss" text="XBOX Wire" title="XBOX Wire" xmlUrl="https://feeds.feedburner.com/MajorNelson" />
+      <outline type="rss" text="Yanko Design" title="Yanko Design" xmlUrl="https://www.yankodesign.com/feed/" />
+    </outline>
+  </body>
+</opml>

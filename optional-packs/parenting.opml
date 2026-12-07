@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Parenting</title>
+  </head>
+  <body>
+    <outline text="Parenting" title="Parenting">
+      <outline type="rss" text="Celebrity Baby Scoop" title="Celebrity Baby Scoop" xmlUrl="https://www.celebritybabyscoop.com/sitemap.rss" />
+      <outline type="rss" text="Cool Mom Picks" title="Cool Mom Picks" xmlUrl="https://feeds.feedburner.com/CoolMomPicks" />
+      <outline type="rss" text="POPSUGAR Family" title="POPSUGAR Family" xmlUrl="https://feeds.feedburner.com/lilsugar" />
+      <outline type="rss" text="Trekaroo Family Travel Blog" title="Trekaroo Family Travel Blog" xmlUrl="https://blog.trekaroo.com/feed/" />
+      <outline type="rss" text="Weelicious" title="Weelicious" xmlUrl="https://weelicious.com/feed/" />
+    </outline>
+  </body>
+</opml>

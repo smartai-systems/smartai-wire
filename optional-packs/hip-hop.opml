@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Hip-hop</title>
+  </head>
+  <body>
+    <outline text="Hip-hop" title="Hip-hop">
+      <outline type="rss" text="Bossip" title="Bossip" xmlUrl="https://feeds.feedburner.com/bossiprss" />
+      <outline type="rss" text="AllHipHop" title="AllHipHop" xmlUrl="https://allhiphop.com/feed/" />
+      <outline type="rss" text="Ballerstatus" title="Ballerstatus" xmlUrl="https://feeds.feedburner.com/Ballerstatuscom?format=xml" />
+      <outline type="rss" text="Global Grind" title="Global Grind" xmlUrl="https://globalgrind.com/feed/" />
+      <outline type="rss" text="Hip-Hop News, Rap Music - XXL" title="Hip-Hop News, Rap Music - XXL" xmlUrl="https://www.xxlmag.com/feed/" />
+      <outline type="rss" text="Rap Radar" title="Rap Radar" xmlUrl="https://rapradar.com/feed/" />
+      <outline type="rss" text="Sandra Rose" title="Sandra Rose" xmlUrl="https://sandrarose.com/feed/" />
+      <outline type="rss" text="The FADER" title="The FADER" xmlUrl="https://feeds.feedburner.com/TheFaderMagazine/" />
+      <outline type="rss" text="unkut.com – A Tribute To Ignorance (Remix)" title="unkut.com – A Tribute To Ignorance (Remix)" xmlUrl="https://unkut.com/feed/" />
+    </outline>
+  </body>
+</opml>

@@ -9,6 +9,10 @@
 !/package-lock.json
 !/tsconfig.json
 !/build-windows.ps1
+!/prepare-model.ps1
+!/MODEL-LICENSE.txt
+!/optional-packs/
+!/optional-packs/*.opml
 !/src/
 !/src/*.tsx
 !/src/*.css

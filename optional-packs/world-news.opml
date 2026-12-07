@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>World news</title>
+  </head>
+  <body>
+    <outline text="World news" title="World news">
+      <outline type="rss" text="ABC News: Top Stories" title="ABC News: Top Stories" xmlUrl="https://abcnews.com/abcnews/topstories" />
+      <outline type="rss" text="Home - CBSNews.com" title="Home - CBSNews.com" xmlUrl="http://feeds.cbsnews.com/CBSNewsMain" />
+      <outline type="rss" text="&quot;terror&quot; - Google News" title="&quot;terror&quot; - Google News" xmlUrl="https://news.google.com/rss/search?pz=1&amp;cf=all&amp;hl=en-US&amp;q=terror&amp;cf=all&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="&quot;terrorism&quot; - Google News" title="&quot;terrorism&quot; - Google News" xmlUrl="https://news.google.com/rss/search?pz=1&amp;cf=all&amp;hl=en-US&amp;q=terrorism&amp;cf=all&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="BBC News — World" title="BBC News — World" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" />
+      <outline type="rss" text="Middle East &amp; Africa" title="Middle East &amp; Africa" xmlUrl="https://www.economist.com/middle-east-and-africa/rss.xml" />
+      <outline type="rss" text="NYT &gt; World News" title="NYT &gt; World News" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/World.xml" />
+      <outline type="rss" text="World &amp; Nation" title="World &amp; Nation" xmlUrl="https://www.latimes.com//news/nationworld/nation/rss2.0.xml" />
+    </outline>
+  </body>
+</opml>

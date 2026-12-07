@@ -6,8 +6,9 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "camelCase")]
 pub struct Catalog {
     checked_on: String,
+    families: std::collections::BTreeMap<String, Vec<String>>,
     topics: Vec<String>,
-    channels: Vec<Channel>,
+    pub channels: Vec<Channel>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -16,7 +17,7 @@ pub struct Channel {
     pub title: String,
     pub url: String,
     format: String,
-    topics: Vec<String>,
+    pub topics: Vec<String>,
     newest_item: String,
 }
 

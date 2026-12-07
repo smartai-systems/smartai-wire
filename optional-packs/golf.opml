@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Golf</title>
+  </head>
+  <body>
+    <outline text="Golf" title="Golf">
+      <outline type="rss" text="Golf" title="Golf" xmlUrl="https://www.latimes.com//sports/golf/rss2.0.xml" />
+      <outline type="rss" text="Hooked On Golf Blog" title="Hooked On Golf Blog" xmlUrl="https://feeds.feedburner.com/hookedongolfblog/kkFm?format=xml" />
+      <outline type="rss" text="NYT &gt; Sports &gt; Golf" title="NYT &gt; Sports &gt; Golf" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/Golf.xml" />
+      <outline type="rss" text="Yardbarker: Golf" title="Yardbarker: Golf" xmlUrl="https://www.yardbarker.com/rss/sport/7" />
+    </outline>
+  </body>
+</opml>

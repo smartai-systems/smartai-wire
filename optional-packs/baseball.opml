@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Baseball</title>
+  </head>
+  <body>
+    <outline text="Baseball" title="Baseball">
+      <outline type="rss" text="Angels News" title="Angels News" xmlUrl="https://www.mlb.com/angels/feeds/news/rss.xml" />
+      <outline type="rss" text="Astros News" title="Astros News" xmlUrl="https://www.mlb.com/astros/feeds/news/rss.xml" />
+      <outline type="rss" text="Athletics News" title="Athletics News" xmlUrl="https://www.mlb.com/athletics/feeds/news/rss.xml" />
+      <outline type="rss" text="baseballmusings.com" title="baseballmusings.com" xmlUrl="http://www.baseballmusings.com/?feed=rss2" />
+      <outline type="rss" text="Blue Jays News" title="Blue Jays News" xmlUrl="https://www.mlb.com/bluejays/feeds/news/rss.xml" />
+      <outline type="rss" text="Braves News" title="Braves News" xmlUrl="https://www.mlb.com/braves/feeds/news/rss.xml" />
+      <outline type="rss" text="Cardinals News" title="Cardinals News" xmlUrl="https://www.mlb.com/cardinals/feeds/news/rss.xml" />
+      <outline type="rss" text="Cubs News" title="Cubs News" xmlUrl="https://www.mlb.com/cubs/feeds/news/rss.xml" />
+      <outline type="rss" text="D-backs News" title="D-backs News" xmlUrl="https://www.mlb.com/dbacks/feeds/news/rss.xml" />
+      <outline type="rss" text="Dodgers News" title="Dodgers News" xmlUrl="https://www.mlb.com/dodgers/feeds/news/rss.xml" />
+      <outline type="rss" text="FanGraphs Baseball" title="FanGraphs Baseball" xmlUrl="https://blogs.fangraphs.com/feed/" />
+      <outline type="rss" text="Giants News" title="Giants News" xmlUrl="https://www.mlb.com/giants/feeds/news/rss.xml" />
+      <outline type="rss" text="Guardians News" title="Guardians News" xmlUrl="https://www.mlb.com/guardians/feeds/news/rss.xml" />
+      <outline type="rss" text="Mariners News" title="Mariners News" xmlUrl="https://www.mlb.com/mariners/feeds/news/rss.xml" />
+      <outline type="rss" text="Marlins News" title="Marlins News" xmlUrl="https://www.mlb.com/marlins/feeds/news/rss.xml" />
+      <outline type="rss" text="Mets News" title="Mets News" xmlUrl="https://www.mlb.com/mets/feeds/news/rss.xml" />
+      <outline type="rss" text="MLB News" title="MLB News" xmlUrl="https://www.mlb.com/feeds/news/rss.xml" />
+      <outline type="rss" text="MLB Trade Rumors" title="MLB Trade Rumors" xmlUrl="https://feeds.feedburner.com/MlbTradeRumors" />
+      <outline type="rss" text="Nationals Baseball" title="Nationals Baseball" xmlUrl="https://natsbaseball.blogspot.com/feeds/posts/default?alt=rss" />
+      <outline type="rss" text="Nationals News" title="Nationals News" xmlUrl="https://www.mlb.com/nationals/feeds/news/rss.xml" />
+      <outline type="rss" text="NYT &gt; Sports &gt; Baseball" title="NYT &gt; Sports &gt; Baseball" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/Baseball.xml" />
+      <outline type="rss" text="Orioles News" title="Orioles News" xmlUrl="https://www.mlb.com/orioles/feeds/news/rss.xml" />
+      <outline type="rss" text="Padres News" title="Padres News" xmlUrl="https://www.mlb.com/padres/feeds/news/rss.xml" />
+      <outline type="rss" text="Phillies News" title="Phillies News" xmlUrl="https://www.mlb.com/phillies/feeds/news/rss.xml" />
+      <outline type="rss" text="Pirates News" title="Pirates News" xmlUrl="https://www.mlb.com/pirates/feeds/news/rss.xml" />
+      <outline type="rss" text="Rangers News" title="Rangers News" xmlUrl="https://www.mlb.com/rangers/feeds/news/rss.xml" />
+      <outline type="rss" text="Rays News" title="Rays News" xmlUrl="https://www.mlb.com/rays/feeds/news/rss.xml" />
+      <outline type="rss" text="Red Sox News" title="Red Sox News" xmlUrl="https://www.mlb.com/redsox/feeds/news/rss.xml" />
+      <outline type="rss" text="Reds News" title="Reds News" xmlUrl="https://www.mlb.com/reds/feeds/news/rss.xml" />
+      <outline type="rss" text="Rockies News" title="Rockies News" xmlUrl="https://www.mlb.com/rockies/feeds/news/rss.xml" />
+      <outline type="rss" text="Royals News" title="Royals News" xmlUrl="https://www.mlb.com/royals/feeds/news/rss.xml" />
+      <outline type="rss" text="Tigers News" title="Tigers News" xmlUrl="https://www.mlb.com/tigers/feeds/news/rss.xml" />
+      <outline type="rss" text="Twins News" title="Twins News" xmlUrl="https://www.mlb.com/twins/feeds/news/rss.xml" />
+      <outline type="rss" text="Venom Strikes Feed" title="Venom Strikes Feed" xmlUrl="https://venomstrikes.com/feed" />
+      <outline type="rss" text="White Sox News" title="White Sox News" xmlUrl="https://www.mlb.com/whitesox/feeds/news/rss.xml" />
+      <outline type="rss" text="www.espn.com - MLB" title="www.espn.com - MLB" xmlUrl="https://www.espn.com/espn/rss/mlb/news" />
+      <outline type="rss" text="Yankees News" title="Yankees News" xmlUrl="https://www.mlb.com/yankees/feeds/news/rss.xml" />
+    </outline>
+  </body>
+</opml>

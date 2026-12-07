@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Other channels from Neuroscience</title>
+  </head>
+  <body>
+    <outline text="Other channels from Neuroscience" title="Other channels from Neuroscience">
+      <outline type="rss" text="Neuromarketing" title="Neuromarketing" xmlUrl="https://feeds.feedblitz.com/neuromarketing" />
+    </outline>
+  </body>
+</opml>

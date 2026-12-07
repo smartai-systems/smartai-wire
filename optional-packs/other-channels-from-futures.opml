@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Other channels from Futures</title>
+  </head>
+  <body>
+    <outline text="Other channels from Futures" title="Other channels from Futures">
+      <outline type="rss" text="LessWrong" title="LessWrong" xmlUrl="https://www.lesswrong.com/feed.xml" />
+    </outline>
+  </body>
+</opml>

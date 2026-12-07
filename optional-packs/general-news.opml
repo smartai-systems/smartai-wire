@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>General news</title>
+  </head>
+  <body>
+    <outline text="General news" title="General news">
+      <outline type="rss" text="NBC News Top Stories" title="NBC News Top Stories" xmlUrl="https://feeds.nbcnews.com/nbcnews/public/news" />
+      <outline type="rss" text="NYT &gt; Top Stories" title="NYT &gt; Top Stories" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml" />
+      <outline type="rss" text="Latest Political News on Fox News" title="Latest Political News on Fox News" xmlUrl="https://moxie.foxnews.com/google-publisher/politics.xml" />
+      <outline type="rss" text="ABC News: Top Stories" title="ABC News: Top Stories" xmlUrl="https://abcnews.com/abcnews/topstories" />
+      <outline type="rss" text="BBC News — US &amp; Canada" title="BBC News — US &amp; Canada" xmlUrl="https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml" />
+      <outline type="rss" text="Boston.com" title="Boston.com" xmlUrl="https://www.boston.com/feed/" />
+      <outline type="rss" text="Fox News — Latest Headlines" title="Fox News — Latest Headlines" xmlUrl="https://moxie.foxnews.com/google-publisher/latest.xml?format=xml" />
+      <outline type="rss" text="Home - CBSNews.com" title="Home - CBSNews.com" xmlUrl="http://feeds.cbsnews.com/CBSNewsMain" />
+      <outline type="rss" text="News from California, across the nation and world - Los Angeles Times" title="News from California, across the nation and world - Los Angeles Times" xmlUrl="https://www.latimes.com//rss2.0.xml" />
+      <outline type="rss" text="Startribune News" title="Startribune News" xmlUrl="https://www.startribune.com/rss?sf=1&amp;s=/" />
+      <outline type="rss" text="Top stories - Google News" title="Top stories - Google News" xmlUrl="https://news.google.com/rss?pz=1&amp;cf=all&amp;hl=en-US&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="USA" title="USA" xmlUrl="https://news.gallup.com/topic/USA.rss" />
+    </outline>
+  </body>
+</opml>

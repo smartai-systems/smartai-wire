@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Politics</title>
+  </head>
+  <body>
+    <outline text="Politics" title="Politics">
+      <outline type="rss" text="NYT &gt; Top Stories" title="NYT &gt; Top Stories" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml" />
+      <outline type="rss" text="&quot;supreme court&quot; - Google News" title="&quot;supreme court&quot; - Google News" xmlUrl="https://news.google.com/rss/search?pz=1&amp;cf=all&amp;hl=en-US&amp;q=supreme+court&amp;cf=all&amp;gl=US&amp;ceid=US:en" />
+      <outline type="rss" text="Drudge Report Feed" title="Drudge Report Feed" xmlUrl="https://feeds.feedburner.com/DrudgeReportFeed" />
+      <outline type="rss" text="L.A. Times - Politics" title="L.A. Times - Politics" xmlUrl="http://feeds.latimes.com/latimes/news/politics" />
+      <outline type="rss" text="Latest Political News on Fox News" title="Latest Political News on Fox News" xmlUrl="https://moxie.foxnews.com/google-publisher/politics.xml" />
+      <outline type="rss" text="LewRockwell" title="LewRockwell" xmlUrl="https://www.lewrockwell.com/feed/" />
+      <outline type="rss" text="NYT &gt; Democratic Party" title="NYT &gt; Democratic Party" xmlUrl="https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/organization/democratic-party/rss.xml" />
+      <outline type="rss" text="NYT &gt; U.S. &gt; Politics" title="NYT &gt; U.S. &gt; Politics" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml" />
+      <outline type="rss" text="Politics - Washington Examiner" title="Politics - Washington Examiner" xmlUrl="https://www.washingtonexaminer.com/section/politics/feed/" />
+      <outline type="rss" text="Politics | The Atlantic" title="Politics | The Atlantic" xmlUrl="https://feeds.feedburner.com/AtlanticPoliticsChannel" />
+      <outline type="rss" text="Power Line" title="Power Line" xmlUrl="https://www.powerlineblog.com/feed/rdf" />
+      <outline type="rss" text="SCOTUSblog" title="SCOTUSblog" xmlUrl="https://www.scotusblog.com/feed/" />
+      <outline type="rss" text="The Hill News" title="The Hill News" xmlUrl="https://thehill.com/feed/?feed=partnerfeed-news-feed&amp;format=rss" />
+      <outline type="rss" text="Timeless" title="Timeless" xmlUrl="https://blogs.loc.gov/loc/feed/" />
+      <outline type="rss" text="TPM – Talking Points Memo" title="TPM – Talking Points Memo" xmlUrl="https://talkingpointsmemo.com/feed" />
+      <outline type="rss" text="UNDERNEWS" title="UNDERNEWS" xmlUrl="http://feeds.feedburner.com/prorevfeed" />
+      <outline type="rss" text="Wonkette" title="Wonkette" xmlUrl="https://www.wonkette.com/feed" />
+    </outline>
+  </body>
+</opml>

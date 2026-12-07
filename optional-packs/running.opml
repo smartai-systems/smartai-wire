@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Running</title>
+  </head>
+  <body>
+    <outline text="Running" title="Running">
+      <outline type="rss" text="Jill Will Run" title="Jill Will Run" xmlUrl="https://feeds.feedburner.com/JillWillRun?format=xml" />
+      <outline type="rss" text="My First 5K and More…" title="My First 5K and More…" xmlUrl="https://myfirst5kandmore.com/feed/" />
+      <outline type="rss" text="Run Bulldog Run" title="Run Bulldog Run" xmlUrl="https://runbulldogrun.com/feed/" />
+      <outline type="rss" text="Running Shoes Guru" title="Running Shoes Guru" xmlUrl="https://www.runningshoesguru.com/feed/" />
+    </outline>
+  </body>
+</opml>

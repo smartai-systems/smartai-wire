@@ -34,8 +34,8 @@ $library = Join-Path $env:LOCALAPPDATA 'systems.smartai.wire\wire.sqlite3'
 
 The index rebuilds in one transaction. It stores the model fingerprint and checks it at query time. Rebuild after refreshing the library to include new or edited stories and remove deleted ones. For this pilot the 256-dimensional float vectors require 1,024 bytes per indexed record, plus SQLite metadata and titles. Topic labels supply most of the signal for channels with short or ambiguous names. Ranking can be weaker for names, acronyms, non-English material and stories whose feeds provide only a headline.
 
-## Desktop integration
+## Desktop implementation
 
-For a desktop version, keep exact publisher names and keyword matches available through FTS5. Add an optional related-results view that combines FTS5 and vector rankings. Index changed items in small background batches keyed by source ID, content hash and model version. Remove vector rows when stories leave the library, and preserve saved stories. Before shipping, measure precision on representative queries, refresh and delete consistency, index size and response time on a typical Windows laptop. The pilot demonstrates feasibility. Search quality and latency at larger library sizes still need measurement.
+The Windows app now includes **Semantic search**. Its Rust encoder embeds the pinned model and tokenizer. SQLite stores the vectors and ranks the selected scope using a native cosine similarity function. It updates changed records on demand and includes all eligible downloaded stories. The story list still supports keyword search through FTS5. See the [desktop reader instructions](../README.md).
 
 The experiment uses the public Potion model and sqlite-vec. The model and its weights are distributed separately. [Model card](https://huggingface.co/minishlab/potion-base-8M) · [sqlite-vec documentation](https://alexgarcia.xyz/sqlite-vec/) · [SQLite FTS5](https://www.sqlite.org/fts5.html)

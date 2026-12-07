@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Jazz</title>
+  </head>
+  <body>
+    <outline text="Jazz" title="Jazz">
+      <outline type="rss" text="All About Jazz Album Reviews" title="All About Jazz Album Reviews" xmlUrl="https://www.allaboutjazz.com/rss_reviews.xml" />
+      <outline type="rss" text="All About Jazz Feature Articles" title="All About Jazz Feature Articles" xmlUrl="https://www.allaboutjazz.com/rss_articles.xml" />
+      <outline type="rss" text="All About Jazz Feature Interviews" title="All About Jazz Feature Interviews" xmlUrl="https://www.allaboutjazz.com/rss_interviews.xml" />
+      <outline type="rss" text="Avant Music News" title="Avant Music News" xmlUrl="https://feeds.feedburner.com/AvantMusicNews" />
+      <outline type="rss" text="burning ambulance" title="burning ambulance" xmlUrl="https://burningambulance.com/feed/" />
+      <outline type="rss" text="Canberra Jazz blog" title="Canberra Jazz blog" xmlUrl="https://canberrajazz.blogspot.com/feeds/posts/default" />
+      <outline type="rss" text="CapitalBop" title="CapitalBop" xmlUrl="https://feeds.feedburner.com/capitalbop/feed?format=xml" />
+      <outline type="rss" text="Commander Trombone" title="Commander Trombone" xmlUrl="https://www.commandertrombone.com/feed/" />
+      <outline type="rss" text="ContemporaryJazz.com" title="ContemporaryJazz.com" xmlUrl="https://contemporaryjazz.com/feed" />
+      <outline type="rss" text="JAZZ LIVES" title="JAZZ LIVES" xmlUrl="https://jazzlives.wordpress.com/feed/" />
+      <outline type="rss" text="NYT &gt; Arts &gt; Music" title="NYT &gt; Arts &gt; Music" xmlUrl="https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/jazz/rss.xml" />
+      <outline type="rss" text="Open Sky Jazz" title="Open Sky Jazz" xmlUrl="https://www.openskyjazz.com/feed/" />
+      <outline type="rss" text="Podcast Archives - The Jazz Session" title="Podcast Archives - The Jazz Session" xmlUrl="https://thejazzsession.com/category/podcast/feed/" />
+      <outline type="rss" text="The Free Jazz Collective" title="The Free Jazz Collective" xmlUrl="https://feeds.feedburner.com/blogspot/ozzV?format=xml" />
+    </outline>
+  </body>
+</opml>

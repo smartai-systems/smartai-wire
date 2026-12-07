@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath $PSScriptRoot
 try {
+    & ./prepare-model.ps1
     & npm.cmd ci --ignore-scripts --no-audit --no-fund
     if ($LASTEXITCODE -ne 0) { throw 'Could not install the locked JavaScript dependencies.' }
     & node node_modules/esbuild/install.js
@@ -14,6 +15,8 @@ try {
     New-Item -ItemType Directory -Path windows -Force | Out-Null
     $targetRoot = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { 'src-tauri/target' }
     Copy-Item -LiteralPath (Join-Path $targetRoot 'release/smartai-wire.exe') -Destination 'windows/SmartAI Wire.exe' -Force
+    Copy-Item -LiteralPath 'optional-packs' -Destination 'windows' -Recurse -Force
+    Copy-Item -LiteralPath 'MODEL-LICENSE.txt' -Destination 'windows' -Force
     Get-Item -LiteralPath 'windows/SmartAI Wire.exe'
 } finally {
     Pop-Location
