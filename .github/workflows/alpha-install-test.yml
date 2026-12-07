@@ -1,0 +1,21 @@
+name: Windows alpha installer test
+on:
+  push:
+    branches: [vm-test/windows-alpha-1]
+    paths: ['.github/workflows/alpha-install-test.yml', 'vm-test/**']
+permissions:
+  contents: read
+jobs:
+  alpha:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Establish a clean WebView2 baseline and install the published alpha
+        shell: pwsh
+        run: ./vm-test/install.ps1
+      - name: Subscribe, save and find the story after an offline restart
+        shell: pwsh
+        run: node vm-test/reader.cjs
