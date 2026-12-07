@@ -1,0 +1,84 @@
+$ErrorActionPreference='Stop'
+if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_ACTIONS -ne 'true') {throw 'Disposable Windows runner required'}
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Windows.Forms
+$library=Join-Path $env:RUNNER_TEMP 'wire-desktop-test'
+if(Test-Path $library){throw 'A fresh profile is required'}
+$exe=$env:WIRE_EXE
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--force-renderer-accessibility'
+$tree=[System.Windows.Automation.TreeScope]::Descendants
+function Open-Wire {
+  $script:reader=Start-Process -FilePath $exe -ArgumentList '--library-dir', ('"'+$library+'"') -PassThru
+  for($i=0;$i -lt 100;$i++){$reader.Refresh();if($reader.MainWindowHandle -ne 0){break};if($reader.HasExited){throw "Wire exited: $($reader.ExitCode)"};Start-Sleep -Milliseconds 200}
+  $script:window=[System.Windows.Automation.AutomationElement]::FromHandle($reader.MainWindowHandle)
+  "Wire process $($reader.Id), desktop session $($reader.SessionId), window '$($reader.MainWindowTitle)'"
+}
+function Close-Wire {if($reader -and !$reader.HasExited){if(!$reader.CloseMainWindow() -or !$reader.WaitForExit(12000)){throw 'Wire did not close gracefully'}}}
+function Element([string]$name,[string]$kind='',[switch]$Contains){
+  $condition=if(!$kind){[System.Windows.Automation.Condition]::TrueCondition}else{[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::$kind)}
+  if (!$Contains){$condition=[System.Windows.Automation.AndCondition]::new($condition,[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,$name))}
+  for($n=0;$n -lt 55;$n++){
+    if($Contains){$found=$window.FindAll($tree,$condition) | Where-Object {$_.Current.Name -and $_.Current.Name.Contains($name)} | Select-Object -First 1}
+    else{$found=$window.FindFirst($tree,$condition)}
+    if($found -and $found.Current.IsEnabled){return $found}
+    Start-Sleep -Milliseconds 400
+  }
+  $labels=($window.FindAll($tree,[System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object {$_.Current.Name} | Where-Object {$_} | Select-Object -First 75) -join ' | '
+  throw "Missing '$name' ($kind). Visible controls: $labels"
+}
+function Press($element){
+  try{$element.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()}
+  catch{$element.SetFocus();[System.Windows.Forms.SendKeys]::SendWait('{SPACE}')}
+}
+function Enter-Text($element,[string]$value){
+  $element.SetFocus()
+  $element.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($value)
+}
+function Stories {
+  $script=@'
+import json,sqlite3,sys,pathlib
+p=pathlib.Path(sys.argv[1]).as_uri()+"?mode=ro"
+c=sqlite3.connect(p,uri=True)
+print(json.dumps([dict(title=r[0],saved=bool(r[1]),body=r[2][:70]) for r in c.execute("select s.title,s.saved,s.body from story s join feed f on f.id=s.feed where f.url='https://go.dev/blog/feed.atom' order by s.id")]))
+'@
+  $raw=$script | python - (Join-Path $library 'wire.sqlite3')
+  if($LASTEXITCODE){throw 'Library inspection failed'}
+  return ($raw|ConvertFrom-Json)
+}
+$nics=@()
+try{
+  Open-Wire
+  Press (Element 'Feed library' 'Button')
+  Enter-Text (Element 'Search packs or channels' 'Edit') 'Go Blog'
+  Press (Element 'Subscribe to Go Blog' 'Button')
+  Press (Element 'Read stories from Go Blog' 'Button')
+  Press (Element 'Read first story' 'Button')
+  Press (Element 'Save story' 'Button')
+  for($i=0;$i -lt 30;$i++){$rows=@(Stories);$saved=$rows|Where-Object saved|Select-Object -First 1;if($saved){break};Start-Sleep -Milliseconds 300}
+  if(!$saved -or !$saved.body){throw 'The saved public feed item or its text was missing'}
+  "PASS Catalog subscription downloaded $($rows.Count) public Go Blog stories; saved '$($saved.title)' with cached text."
+  Close-Wire
+  $nics=@(Get-NetAdapter | Where-Object Status -eq Up)
+  if(!$nics.Count){throw 'No online network adapter to disconnect'}
+  foreach($nic in $nics){Disable-NetAdapter -Name $nic.Name -Confirm:$false}
+  if(@(Get-NetAdapter|Where-Object Status -eq Up).Count){throw 'VM still has an active network adapter'}
+  'PASS All guest network adapters are down. Restarting the installed app offline.'
+  Open-Wire
+  Press (Element 'Semantic search' 'Button')
+  Press (Element 'Downloaded stories' 'Button')
+  $query='Articles about '+$saved.title
+  Enter-Text (Element 'Search by meaning' 'Edit') $query
+  Press (Element 'Search' 'Button')
+  $hit=Element $saved.title 'Button' -Contains
+  if(!$hit.Current.Name.Contains('Downloaded story')){throw "Unexpected search hit type: $($hit.Current.Name)"}
+  Press $hit
+  $null=Element 'Saved' 'Button'
+  $fragment=(($saved.body -split '\r?\n')[0]).Trim()
+  if($fragment.Length -gt 36){$fragment=$fragment.Substring(0,36)}
+  if(!$fragment){throw 'Missing excerpt'}
+  $null=Element $fragment 'Text' -Contains
+  if(@(Get-NetAdapter|Where-Object Status -eq Up).Count){throw 'Unexpected network reconnection'}
+  "PASS Offline semantic search '$query' found '$($saved.title)'; opened the article and verified its saved control and downloaded text."
+} finally {
+  foreach($nic in $nics){Enable-NetAdapter -Name $nic.Name -Confirm:$false}
+  Close-Wire
+}

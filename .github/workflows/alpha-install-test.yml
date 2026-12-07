@@ -10,12 +10,12 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Establish a clean WebView2 baseline and install the published alpha
         shell: pwsh
         run: ./vm-test/install.ps1
       - name: Subscribe, save and find the story after an offline restart
-        shell: pwsh
-        run: node vm-test/reader.cjs
+        shell: powershell
+        run: ./vm-test/desktop.ps1
