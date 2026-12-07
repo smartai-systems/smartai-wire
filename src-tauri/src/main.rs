@@ -1,0 +1,294 @@
+#![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+mod catalog;
+mod content;
+mod store;
+
+use reqwest::{header, Client, StatusCode};
+use rusqlite::{params, Connection};
+use std::collections::HashSet;
+use std::path::PathBuf;
+use std::sync::{Mutex, MutexGuard};
+use std::time::Duration;
+use tauri::{Manager, State};
+use tauri_plugin_opener::OpenerExt;
+
+type Reply<T> = Result<T, String>;
+struct Wire {
+    db: Mutex<Connection>,
+    catalog: catalog::Catalog,
+    http: Client,
+    active: Mutex<HashSet<i64>>,
+}
+impl Wire {
+    fn db(&self) -> Reply<MutexGuard<'_, Connection>> {
+        self.db
+            .lock()
+            .map_err(|_| "The local library is unavailable.".to_owned())
+    }
+}
+fn explain(error: rusqlite::Error) -> String {
+    format!("Library error: {error}")
+}
+
+#[tauri::command]
+fn library(state: State<Wire>) -> Reply<store::Library> {
+    let db = state.db()?;
+    store::library(&db).map_err(explain)
+}
+#[tauri::command]
+fn import_opml(state: State<Wire>, xml: String) -> Reply<store::ImportReport> {
+    let (feeds, skipped) = content::opml(&xml)?;
+    let mut db = state.db()?;
+    store::import(&mut db, feeds, skipped).map_err(explain)
+}
+#[tauri::command]
+fn feed_catalog(state: State<Wire>) -> Reply<serde_json::Value> {
+    serde_json::to_value(&state.catalog).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn subscribe_catalog(
+    state: State<Wire>,
+    topic: String,
+    url: Option<String>,
+) -> Reply<store::ImportReport> {
+    let feeds = state.catalog.subscriptions(&topic, url.as_deref())?;
+    let mut db = state.db()?;
+    store::import(&mut db, feeds, 0).map_err(explain)
+}
+
+#[tauri::command]
+async fn preview_channel(state: State<'_, Wire>, url: String) -> Reply<catalog::Preview> {
+    let channel = state.catalog.channel(&url)?;
+    let cached = {
+        let db = state.db()?;
+        catalog::cached_headlines(&db, &channel.url).map_err(explain)?
+    };
+    if !cached.is_empty() {
+        return Ok(catalog::Preview {
+            cached: true,
+            headlines: cached,
+        });
+    }
+    let response = send_request(state.http.get(&channel.url)).await?;
+    let final_url = response.url().clone();
+    let body = feed_body(response).await?;
+    let mut stories = content::rss(&body, &final_url, &channel.title)?;
+    stories.sort_by_key(|s| std::cmp::Reverse(s.published));
+    let headlines = stories
+        .into_iter()
+        .take(3)
+        .map(|s| catalog::Headline {
+            title: s.title,
+            published: s.published,
+            excerpt: catalog::excerpt(&s.body),
+        })
+        .collect();
+    Ok(catalog::Preview {
+        cached: false,
+        headlines,
+    })
+}
+#[tauri::command]
+fn set_frontier(state: State<Wire>, enabled: bool) -> Reply<i64> {
+    let mut db = state.db()?;
+    store::set_frontier(&mut db, enabled).map_err(explain)
+}
+#[tauri::command]
+fn list_stories(
+    state: State<Wire>,
+    view: String,
+    feed: Option<i64>,
+    search: String,
+    offset: usize,
+) -> Reply<store::Page> {
+    let db = state.db()?;
+    store::list(&db, &view, feed, &search, offset).map_err(explain)
+}
+#[tauri::command]
+fn get_story(state: State<Wire>, id: i64) -> Reply<store::Article> {
+    let db = state.db()?;
+    store::article(&db, id).map_err(explain)
+}
+#[tauri::command]
+fn set_story_flags(
+    state: State<Wire>,
+    id: i64,
+    read: Option<bool>,
+    saved: Option<bool>,
+) -> Reply<()> {
+    let db = state.db()?;
+    store::flags(&db, id, read, saved).map_err(explain)
+}
+#[tauri::command]
+fn open_original(app: tauri::AppHandle, state: State<Wire>, id: i64) -> Reply<()> {
+    let raw: Option<String> = state
+        .db()?
+        .query_row("SELECT link FROM story WHERE id=?", [id], |r| r.get(0))
+        .map_err(explain)?;
+    let url = raw
+        .and_then(|u| content::web_url(&u, None))
+        .ok_or("This story has no publisher link.")?;
+    app.opener()
+        .open_url(url.as_str(), None::<&str>)
+        .map_err(|_| "Could not open the default browser.".to_owned())
+}
+
+struct RefreshGuard<'a> {
+    wire: &'a Wire,
+    id: i64,
+}
+impl Drop for RefreshGuard<'_> {
+    fn drop(&mut self) {
+        if let Ok(mut ids) = self.wire.active.lock() {
+            ids.remove(&self.id);
+        }
+    }
+}
+async fn fetch(state: &Wire, t: &store::Target) -> Reply<()> {
+    let mut req = state.http.get(&t.url);
+    if let Some(v) = &t.etag {
+        req = req.header(header::IF_NONE_MATCH, v);
+    }
+    if let Some(v) = &t.modified {
+        req = req.header(header::IF_MODIFIED_SINCE, v);
+    }
+    let res = send_request(req).await?;
+    if res.status() == StatusCode::NOT_MODIFIED {
+        state
+            .db()?
+            .execute(
+                "UPDATE feed SET checked=?,error=NULL WHERE id=? AND epoch=?",
+                params![chrono::Utc::now().timestamp(), t.id, t.epoch],
+            )
+            .map_err(explain)?;
+        return Ok(());
+    }
+    let header_value = |name| {
+        res.headers()
+            .get(name)
+            .and_then(|v| v.to_str().ok())
+            .map(str::to_owned)
+    };
+    let etag = header_value(header::ETAG);
+    let modified = header_value(header::LAST_MODIFIED);
+    let url = res.url().clone();
+    let body = feed_body(res).await?;
+    let (stamp, stories) = if t.edition {
+        let (s, items) = content::frontier(&body)?;
+        (Some(s), items)
+    } else {
+        (None, content::rss(&body, &url, &t.name)?)
+    };
+    let mut db = state.db()?;
+    store::commit_feed(
+        &mut db,
+        t,
+        &stories,
+        stamp,
+        etag.as_deref(),
+        modified.as_deref(),
+    )
+    .map_err(explain)
+}
+async fn send_request(request: reqwest::RequestBuilder) -> Reply<reqwest::Response> {
+    request.send().await.map_err(|e| {
+        if e.is_timeout() {
+            "The publisher timed out. Try again later.".into()
+        } else {
+            "Could not reach the publisher. Check the connection or feed address.".into()
+        }
+    })
+}
+async fn feed_body(mut response: reqwest::Response) -> Reply<Vec<u8>> {
+    if !response.status().is_success() {
+        return Err(format!(
+            "The publisher returned HTTP {}.",
+            response.status().as_u16()
+        ));
+    }
+    let mut body = Vec::new();
+    while let Some(chunk) = response
+        .chunk()
+        .await
+        .map_err(|_| "The feed download was interrupted.")?
+    {
+        if body.len() + chunk.len() > 12_000_000 {
+            return Err("The feed is larger than the 12 MB download limit.".into());
+        }
+        body.extend_from_slice(&chunk);
+    }
+    Ok(body)
+}
+#[tauri::command]
+async fn refresh_feed(state: State<'_, Wire>, id: i64) -> Reply<()> {
+    if !state
+        .active
+        .lock()
+        .map_err(|_| "Refresh unavailable.")?
+        .insert(id)
+    {
+        return Err("This feed is already refreshing.".into());
+    }
+    let _guard = RefreshGuard { wire: &state, id };
+    let t = {
+        let db = state.db()?;
+        store::target(&db, id).map_err(explain)?
+    };
+    let result = fetch(&state, &t).await;
+    if let Err(msg) = &result {
+        state
+            .db()?
+            .execute(
+                "UPDATE feed SET error=? WHERE id=? AND epoch=?",
+                params![msg, id, t.epoch],
+            )
+            .map_err(explain)?;
+    }
+    result
+}
+fn main() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
+        .setup(|app| {
+            let mut args = std::env::args_os().skip(1);
+            let dir = if let Some(value) = args
+                .find(|v| v == "--library-dir")
+                .and_then(|_| args.next())
+            {
+                PathBuf::from(value)
+            } else {
+                app.path().app_local_data_dir()?
+            };
+            std::fs::create_dir_all(&dir)?;
+            let db = store::open(&dir.join("wire.sqlite3"))?;
+            let http = Client::builder()
+                .user_agent("SmartAI-Wire/0.1 (+https://smartai.systems)")
+                .connect_timeout(Duration::from_secs(8))
+                .timeout(Duration::from_secs(22))
+                .redirect(reqwest::redirect::Policy::limited(8))
+                .build()?;
+            app.manage(Wire {
+                db: Mutex::new(db),
+                catalog: catalog::Catalog::bundled().map_err(std::io::Error::other)?,
+                http,
+                active: Mutex::new(HashSet::new()),
+            });
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            library,
+            feed_catalog,
+            subscribe_catalog,
+            preview_channel,
+            import_opml,
+            set_frontier,
+            list_stories,
+            get_story,
+            set_story_flags,
+            refresh_feed,
+            open_original
+        ])
+        .run(tauri::generate_context!())
+        .expect("SmartAI Wire could not start");
+}

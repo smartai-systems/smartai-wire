@@ -1,0 +1,3393 @@
+{
+  "checkedOn": "2026-12-07",
+  "topics": [
+    "AI and technology",
+    "American football",
+    "Baseball",
+    "Beer",
+    "Biotechnology",
+    "Bollywood",
+    "Celebrity news",
+    "Economics",
+    "Engineering blogs",
+    "Fashion",
+    "Finance",
+    "Food",
+    "Futures",
+    "General news",
+    "Golf",
+    "Health",
+    "Hip-hop",
+    "Jazz",
+    "Nanotechnology",
+    "Neuroscience",
+    "Noir culture",
+    "Parenting",
+    "Politics",
+    "Psychology",
+    "Rock music",
+    "Running",
+    "Rutgers",
+    "Sexual health",
+    "Space",
+    "Tattoo culture",
+    "Technology",
+    "Travel",
+    "US news",
+    "Vampire fiction",
+    "Wine",
+    "World news",
+    "Yoga"
+  ],
+  "channels": [
+    {
+      "title": "AI News & Artificial Intelligence | TechCrunch",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "format": "RSS",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Ars Technica",
+      "url": "https://arstechnica.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Artificial intelligence – MIT Technology Review",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "format": "RSS",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "format": "RSS",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/feed/",
+      "format": "Atom",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Tech | The Verge",
+      "url": "https://www.theverge.com/rss/tech/index.xml",
+      "format": "Atom",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Berkeley Artificial Intelligence Research Blog",
+      "url": "https://bair.berkeley.edu/blog/feed.xml",
+      "format": "RSS",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "www.theregister.com - Articles",
+      "url": "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&query=(tag:software+AND+tag:%22ai+and+ml%22)",
+      "format": "RSS",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Chicago Sun-Times - Chicago Bears news, scores, rumors and updates",
+      "url": "https://chicago.suntimes.com/rss/bears/index.xml",
+      "format": "Atom",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "FFToday: Fantasy Football News",
+      "url": "https://www.fftoday.com/rss/news.xml",
+      "format": "RSS",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "New York Giants News, Scores, Stats & Standings | New York Post",
+      "url": "https://nypost.com/tag/new-york-giants/feed/",
+      "format": "RSS",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "New York Jets News, Scores, Stats & Standings | New York Post",
+      "url": "https://nypost.com/tag/new-york-jets/feed/",
+      "format": "RSS",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "NFL Gridiron Gab",
+      "url": "https://feeds.feedburner.com/NFLGridironGab?format=xml",
+      "format": "RSS",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-11-11"
+    },
+    {
+      "title": "NYT > Sports > N.F.L.",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/ProFootball.xml",
+      "format": "RSS",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-11-25"
+    },
+    {
+      "title": "profootballtalk",
+      "url": "https://www.nbcsports.com/profootballtalk.rss",
+      "format": "RSS",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Washington Times stories: Football",
+      "url": "https://www.washingtontimes.com/rss/headlines/sports/football/",
+      "format": "RSS",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "www.espn.com - NFL",
+      "url": "https://www.espn.com/espn/rss/nfl/news",
+      "format": "RSS",
+      "topics": [
+        "American football"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Angels News",
+      "url": "https://www.mlb.com/angels/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Astros News",
+      "url": "https://www.mlb.com/astros/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Athletics News",
+      "url": "https://www.mlb.com/athletics/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "baseballmusings.com",
+      "url": "http://www.baseballmusings.com/?feed=rss2",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Blue Jays News",
+      "url": "https://www.mlb.com/bluejays/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Braves News",
+      "url": "https://www.mlb.com/braves/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Cardinals News",
+      "url": "https://www.mlb.com/cardinals/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Cubs News",
+      "url": "https://www.mlb.com/cubs/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "D-backs News",
+      "url": "https://www.mlb.com/dbacks/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "Dodgers News",
+      "url": "https://www.mlb.com/dodgers/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "FanGraphs Baseball",
+      "url": "https://blogs.fangraphs.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Giants News",
+      "url": "https://www.mlb.com/giants/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Guardians News",
+      "url": "https://www.mlb.com/guardians/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Mariners News",
+      "url": "https://www.mlb.com/mariners/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Marlins News",
+      "url": "https://www.mlb.com/marlins/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Mets News",
+      "url": "https://www.mlb.com/mets/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "MLB News",
+      "url": "https://www.mlb.com/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "MLB Trade Rumors",
+      "url": "https://feeds.feedburner.com/MlbTradeRumors",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Nationals Baseball",
+      "url": "https://natsbaseball.blogspot.com/feeds/posts/default?alt=rss",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Nationals News",
+      "url": "https://www.mlb.com/nationals/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Sports > Baseball",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Baseball.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-11-20"
+    },
+    {
+      "title": "Orioles News",
+      "url": "https://www.mlb.com/orioles/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Padres News",
+      "url": "https://www.mlb.com/padres/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Phillies News",
+      "url": "https://www.mlb.com/phillies/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Pirates News",
+      "url": "https://www.mlb.com/pirates/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Rangers News",
+      "url": "https://www.mlb.com/rangers/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Rays News",
+      "url": "https://www.mlb.com/rays/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Red Sox News",
+      "url": "https://www.mlb.com/redsox/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Reds News",
+      "url": "https://www.mlb.com/reds/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Rockies News",
+      "url": "https://www.mlb.com/rockies/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Royals News",
+      "url": "https://www.mlb.com/royals/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Tigers News",
+      "url": "https://www.mlb.com/tigers/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Twins News",
+      "url": "https://www.mlb.com/twins/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Venom Strikes Feed",
+      "url": "https://venomstrikes.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-11-18"
+    },
+    {
+      "title": "White Sox News",
+      "url": "https://www.mlb.com/whitesox/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "www.espn.com - MLB",
+      "url": "https://www.espn.com/espn/rss/mlb/news",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Yankees News",
+      "url": "https://www.mlb.com/yankees/feeds/news/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Baseball"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Appellation Beer",
+      "url": "https://feeds.feedburner.com/AppellationBeerBeerFromAGoodHome?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Beer"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Northwest Beer Guide - Beer News - The Northwest Beer Guide",
+      "url": "https://feeds.feedburner.com/NorthwestBeerGuideakaThePickledLiver?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Beer"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "NYT > Beer",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/beer/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Beer"
+      ],
+      "newestItem": "2026-12-01"
+    },
+    {
+      "title": "The Beer Nut",
+      "url": "https://thebeernut.blogspot.com/feeds/posts/default?alt=rss",
+      "format": "RSS",
+      "topics": [
+        "Beer"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Full Pint – Craft Beer News",
+      "url": "https://thefullpint.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Beer"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Washington Beer Blog",
+      "url": "https://washingtonbeerblog.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Beer"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Yours for Good Fermentables ™",
+      "url": "http://feeds.feedburner.com/yoursforgoodfermentables/VImO",
+      "format": "Atom",
+      "topics": [
+        "Beer"
+      ],
+      "newestItem": "2026-11-29"
+    },
+    {
+      "title": "BioCentury",
+      "url": "https://www.biocentury.com/rss/BioCentury.xml",
+      "format": "RSS",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "Biotechnology News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/plants_animals/biotechnology.xml",
+      "format": "RSS",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Computational Biology News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/computational_biology.xml",
+      "format": "RSS",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-11-23"
+    },
+    {
+      "title": "Genetics News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/plants_animals/genetics.xml",
+      "format": "RSS",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "IEEE Spectrum — Biomedical",
+      "url": "https://feeds.feedburner.com/IeeeSpectrumBiomedical?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-11-27"
+    },
+    {
+      "title": "Nature Biotechnology",
+      "url": "https://www.nature.com/nbt.rss",
+      "format": "RDF",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "PLOS Computational Biology: New Articles",
+      "url": "http://feeds.plos.org/ploscompbiol/NewArticles",
+      "format": "Atom",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "PLOS Genetics: New Articles",
+      "url": "http://feeds.plos.org/plosgenetics/NewArticles?format=xml",
+      "format": "Atom",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "The DNA Exchange",
+      "url": "https://thednaexchange.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-11-10"
+    },
+    {
+      "title": "\"bollywood\" - Google News",
+      "url": "https://news.google.com/rss/search?q=bollywood&hl=en-US&client=firefox&hs=DJz&rls=com.yahoo:en-US:official&prmd=ivnsu&um=1&ie=UTF-8&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Bollywood"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Bollywood.com",
+      "url": "https://www.bollywood.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Bollywood"
+      ],
+      "newestItem": "2026-11-05"
+    },
+    {
+      "title": "Featured Movie News | Featured Bollywood News - Bollywood Hungama",
+      "url": "https://www.bollywoodhungama.com/rss/features.xml",
+      "format": "RSS",
+      "topics": [
+        "Bollywood"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Latest Bollywood News | Hindi Movie News | Hindi Cinema News | Indian Movies | Films - Bollywood Hungama",
+      "url": "https://www.bollywoodhungama.com/rss/news.xml",
+      "format": "RSS",
+      "topics": [
+        "Bollywood"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "ABC News: Entertainment",
+      "url": "https://abcnews.com/abcnews/entertainmentheadlines",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Arts",
+      "url": "http://feeds.latimes.com/CultureMonster",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Awards",
+      "url": "http://feeds.latimes.com/newsandbuzz",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Bossip",
+      "url": "https://feeds.feedburner.com/bossiprss",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news",
+        "Hip-hop"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Breaking Entertainment News on Fox News",
+      "url": "https://moxie.foxnews.com/google-publisher/entertainment.xml",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "BuddyTV",
+      "url": "https://feeds.feedburner.com/buddytv/slyn",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-11-14"
+    },
+    {
+      "title": "E! Online (US) - Top Stories",
+      "url": "https://eol-feeds.eonline.com/rssfeed/us/top_stories",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Entertainment & Arts",
+      "url": "https://www.latimes.com//entertainment/news/rss2.0.xml",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Entertainment - CBSNews.com",
+      "url": "http://feeds.cbsnews.com/CBSNewsEntertainment?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Entertainment - Latest - Google News",
+      "url": "https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNREpxYW5RU0JXVnVMVlZUR2dKVlV5Z0FQAQ?hl=en-US&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Go Fug Yourself",
+      "url": "https://feeds2.feedburner.com/celebuzz/Kggb",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Just Jared – Celebrity News, Entertainment News & Photos",
+      "url": "https://feeds2.feedburner.com/justjared/TOvO",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Latest Entertainment News: Movies, TV, Celebrities & More | New York Post",
+      "url": "https://nypost.com/entertainment/feed/",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Latest from CinemaBlend",
+      "url": "https://www.cinemablend.com/feeds.xml",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "RadarOnline",
+      "url": "https://radaronline.com/rss/",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "TMZ.com",
+      "url": "https://www.tmz.com/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Variety",
+      "url": "https://feeds.feedburner.com/variety/news/frontpage",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "X17 Online",
+      "url": "https://x17online.com/atom.xml",
+      "format": "RSS",
+      "topics": [
+        "Celebrity news"
+      ],
+      "newestItem": "2026-11-13"
+    },
+    {
+      "title": "\"china economy\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=china+economy&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "\"economy\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=economy&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "BBC News — Economy",
+      "url": "https://feeds.bbci.co.uk/news/business/economy/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Econlib",
+      "url": "https://www.econlib.org/feed/main",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Finance & economics",
+      "url": "https://www.economist.com/finance-and-economics/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Greg Mankiw's Blog",
+      "url": "https://feeds.feedburner.com/blogspot/SOpj",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-09-08"
+    },
+    {
+      "title": "Liberty Street Economics",
+      "url": "https://feeds.feedburner.com/LibertyStreetEconomics?format=xml",
+      "format": "Atom",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-11-02"
+    },
+    {
+      "title": "NYT > Business",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Business > Economy",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Tim Harford",
+      "url": "https://feeds.feedburner.com/TimHarford?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Economics"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "8th Light Insights",
+      "url": "https://8thlight.com/insights/feed/atom.xml",
+      "format": "Atom",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-20"
+    },
+    {
+      "title": "Glam - Fashion, Beauty, Wellness Advice, & Inspiration",
+      "url": "https://www.glam.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Fashion"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Hypebeast",
+      "url": "https://feeds.feedburner.com/hypebeast/feed?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Fashion"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Latest from Who What Wear",
+      "url": "https://www.whowhatwear.com/feeds.xml",
+      "format": "RSS",
+      "topics": [
+        "Fashion"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Style",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml",
+      "format": "RSS",
+      "topics": [
+        "Fashion"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "POPSUGAR Fashion",
+      "url": "https://www.popsugar.com/fashion/posts/feed",
+      "format": "RSS",
+      "topics": [
+        "Fashion"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "WWDRecent Stories",
+      "url": "https://wwd.com/custom-feed/recent-stories/",
+      "format": "RSS",
+      "topics": [
+        "Fashion"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "24/7 Wall St.",
+      "url": "https://247wallst.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Finance"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Abnormal Returns",
+      "url": "https://abnormalreturns.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Finance"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "All Articles on Seeking Alpha",
+      "url": "https://seekingalpha.com/feed.xml",
+      "format": "RSS",
+      "topics": [
+        "Finance"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Breaking News on Seeking Alpha",
+      "url": "https://seekingalpha.com/market_currents.xml",
+      "format": "RSS",
+      "topics": [
+        "Finance"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Forbes - Business",
+      "url": "https://www.forbes.com/business/feed",
+      "format": "RSS",
+      "topics": [
+        "Finance"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Long Investing Ideas from Seeking Alpha",
+      "url": "https://seekingalpha.com/tag/long-ideas.xml",
+      "format": "RSS",
+      "topics": [
+        "Finance"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Peridot Capitalist Blog Post Archive - Peridot Capital Management LLC",
+      "url": "https://feeds.feedburner.com/PeridotCapitalist",
+      "format": "RSS",
+      "topics": [
+        "Finance"
+      ],
+      "newestItem": "2026-07-23"
+    },
+    {
+      "title": "Wall Street Breakfast on Seeking Alpha",
+      "url": "https://seekingalpha.com/tag/wall-street-breakfast.xml",
+      "format": "RSS",
+      "topics": [
+        "Finance"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "101 Cookbooks",
+      "url": "https://www.101cookbooks.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Food"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Lara Ferroni",
+      "url": "https://laraferroni.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Food"
+      ],
+      "newestItem": "2026-09-22"
+    },
+    {
+      "title": "NYT > Food",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/DiningandWine.xml",
+      "format": "RSS",
+      "topics": [
+        "Food",
+        "Wine"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Steamy Kitchen",
+      "url": "https://steamykitchen.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Food"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Tiny Urban Kitchen",
+      "url": "https://tinyurbankitchen.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Food"
+      ],
+      "newestItem": "2026-09-28"
+    },
+    {
+      "title": "Artificial Intelligence News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
+      "format": "RSS",
+      "topics": [
+        "Futures",
+        "Technology"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "AZoNano.com - Nanotechnology News Feed",
+      "url": "https://www.azonano.com/syndication.axd",
+      "format": "RSS",
+      "topics": [
+        "Futures",
+        "Nanotechnology",
+        "Technology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "LessWrong",
+      "url": "https://www.lesswrong.com/feed.xml",
+      "format": "RSS",
+      "topics": [
+        "Futures"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Nanowerk Nanotechnology News",
+      "url": "https://www.nanowerk.com/nwfeed.xml",
+      "format": "RSS",
+      "topics": [
+        "Futures",
+        "Nanotechnology",
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Nanowerk Nanotechnology Research News",
+      "url": "https://www.nanowerk.com/nwfeedres.xml",
+      "format": "RSS",
+      "topics": [
+        "Futures",
+        "Nanotechnology",
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "News - Alcor",
+      "url": "https://www.alcor.org/blog/feed/",
+      "format": "RSS",
+      "topics": [
+        "Futures"
+      ],
+      "newestItem": "2026-12-01"
+    },
+    {
+      "title": "Nuit Blanche",
+      "url": "http://feeds.feedburner.com/blogspot/wCeDd",
+      "format": "Atom",
+      "topics": [
+        "Futures",
+        "Technology"
+      ],
+      "newestItem": "2026-07-11"
+    },
+    {
+      "title": "Robotics Research News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/robotics.xml",
+      "format": "RSS",
+      "topics": [
+        "Futures",
+        "Technology"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "SingularityHub",
+      "url": "https://singularityhub.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Futures"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "NBC News Top Stories",
+      "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+      "format": "RSS",
+      "topics": [
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Top Stories",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+      "format": "RSS",
+      "topics": [
+        "General news",
+        "Politics",
+        "US news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Golf",
+      "url": "https://www.latimes.com//sports/golf/rss2.0.xml",
+      "format": "RSS",
+      "topics": [
+        "Golf"
+      ],
+      "newestItem": "2026-11-17"
+    },
+    {
+      "title": "Hooked On Golf Blog",
+      "url": "https://feeds.feedburner.com/hookedongolfblog/kkFm?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Golf"
+      ],
+      "newestItem": "2026-12-01"
+    },
+    {
+      "title": "NYT > Sports > Golf",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Golf.xml",
+      "format": "RSS",
+      "topics": [
+        "Golf"
+      ],
+      "newestItem": "2026-10-19"
+    },
+    {
+      "title": "Yardbarker: Golf",
+      "url": "https://www.yardbarker.com/rss/sport/7",
+      "format": "RSS",
+      "topics": [
+        "Golf"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "ABC News: Health",
+      "url": "https://abcnews.com/abcnews/healthheadlines",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "AllAfrica News: Health and Medicine",
+      "url": "https://allafrica.com/tools/headlines/rdf/health/headlines.rdf",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "AllAfrica News: Malaria",
+      "url": "https://allafrica.com/tools/headlines/rdf/malaria/headlines.rdf",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "American Council on Science and Health",
+      "url": "https://www.acsh.org/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "BBC News — Health",
+      "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Beyond Meds:",
+      "url": "https://beyondmeds.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "Bing: Health",
+      "url": "https://www.bing.com/search?q=Health&go=&qs=n&sk=&sc=8-4&form=QBLH&format=rss",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "DailyMed Drug Label Updates for the last seven days (since Nov 27, 2026 EST)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/rss.cfm",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Drugs.com - Daily MedNews",
+      "url": "https://www.drugs.com/feeds/medical_news.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Health & Medicine News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/health_medicine.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Health - CBSNews.com",
+      "url": "https://www.cbsnews.com/latest/rss/health",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Health - Latest - Google News",
+      "url": "https://news.google.com/rss/topics/CAAqJQgKIh9DQkFTRVFvSUwyMHZNR3QwTlRFU0JXVnVMVlZUS0FBUAE?hl=en-US&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Health News Today on Fox News",
+      "url": "https://moxie.foxnews.com/google-publisher/health.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Health – NBC10 Philadelphia",
+      "url": "https://www.nbcphiladelphia.com/news/health/feed/",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Jonathan Ginsberg's Social Security disability blog",
+      "url": "https://feeds2.feedburner.com/ssdanswers",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-08-26"
+    },
+    {
+      "title": "KevinMD.com",
+      "url": "https://feeds.feedburner.com/KevinMd-MedicalWeblog",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Latest Science News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/?section=Health+%26+Medicine&keyword=",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Mental Health Research News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/mental_health.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-11-25"
+    },
+    {
+      "title": "NYT > Antidepressants",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/antidepressants/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "NYT > Death and Dying",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/death-and-dying/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "NYT > Drugs (Pharmaceuticals)",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/drugs-pharmaceuticals/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "NYT > Health",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Hospitals",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/hospitals/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "NYT > Nursing Homes",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/nursing-homes/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "NYT > Paralysis",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/paralysis/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-11-20"
+    },
+    {
+      "title": "NYT > Teenage Pregnancy",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/teenage-pregnancy/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-07-22"
+    },
+    {
+      "title": "NYT > Viruses",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/viruses/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "NYT > Well",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/section/well/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "AllHipHop",
+      "url": "https://allhiphop.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Hip-hop"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Ballerstatus",
+      "url": "https://feeds.feedburner.com/Ballerstatuscom?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Hip-hop"
+      ],
+      "newestItem": "2026-10-07"
+    },
+    {
+      "title": "Global Grind",
+      "url": "https://globalgrind.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Hip-hop"
+      ],
+      "newestItem": "2026-11-25"
+    },
+    {
+      "title": "Hip-Hop News, Rap Music - XXL",
+      "url": "https://www.xxlmag.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Hip-hop"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Rap Radar",
+      "url": "https://rapradar.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Hip-hop"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Sandra Rose",
+      "url": "https://sandrarose.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Hip-hop"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The FADER",
+      "url": "https://feeds.feedburner.com/TheFaderMagazine/",
+      "format": "RSS",
+      "topics": [
+        "Hip-hop"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "unkut.com – A Tribute To Ignorance (Remix)",
+      "url": "https://unkut.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Hip-hop"
+      ],
+      "newestItem": "2026-07-15"
+    },
+    {
+      "title": "All About Jazz Album Reviews",
+      "url": "https://www.allaboutjazz.com/rss_reviews.xml",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "All About Jazz Feature Articles",
+      "url": "https://www.allaboutjazz.com/rss_articles.xml",
+      "format": "Atom",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "All About Jazz Feature Interviews",
+      "url": "https://www.allaboutjazz.com/rss_interviews.xml",
+      "format": "Atom",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Avant Music News",
+      "url": "https://feeds.feedburner.com/AvantMusicNews",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "burning ambulance",
+      "url": "https://burningambulance.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Canberra Jazz blog",
+      "url": "https://canberrajazz.blogspot.com/feeds/posts/default",
+      "format": "Atom",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "CapitalBop",
+      "url": "https://feeds.feedburner.com/capitalbop/feed?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "Commander Trombone",
+      "url": "https://www.commandertrombone.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-10-17"
+    },
+    {
+      "title": "ContemporaryJazz.com",
+      "url": "https://contemporaryjazz.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-11-30"
+    },
+    {
+      "title": "JAZZ LIVES",
+      "url": "https://jazzlives.wordpress.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Arts > Music",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/jazz/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Open Sky Jazz",
+      "url": "https://www.openskyjazz.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-10-12"
+    },
+    {
+      "title": "Podcast Archives - The Jazz Session",
+      "url": "https://thejazzsession.com/category/podcast/feed/",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-07-17"
+    },
+    {
+      "title": "The Free Jazz Collective",
+      "url": "https://feeds.feedburner.com/blogspot/ozzV?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Jazz"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Nanotechnology News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/matter_energy/nanotechnology.xml",
+      "format": "RSS",
+      "topics": [
+        "Nanotechnology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Beautiful Minds",
+      "url": "https://www.psychologytoday.com/us/blog/beautiful-minds/feed",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-10-12"
+    },
+    {
+      "title": "Deric's MindBlog",
+      "url": "https://feeds.feedburner.com/Mindblog",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "IQ's Corner",
+      "url": "http://www.iqscorner.com/feeds/posts/default?alt=rss",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-11-19"
+    },
+    {
+      "title": "Left Brain Right Brain",
+      "url": "https://feeds.feedburner.com/LeftBrain/rightBrain?format=xml",
+      "format": "Atom",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-08-11"
+    },
+    {
+      "title": "Memory News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/memory.xml",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-11-25"
+    },
+    {
+      "title": "Mind & Brain News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain.xml",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "NeuroLogica Blog",
+      "url": "https://theness.com/neurologicablog/feed/",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Neuromarketing",
+      "url": "https://feeds.feedblitz.com/neuromarketing",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-08-26"
+    },
+    {
+      "title": "Neuroscience News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Neuroscience News Updates",
+      "url": "https://feeds.feedburner.com/neuroscience-rss-feeds-neuroscience-news",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NIMH News Feed",
+      "url": "https://www.nimh.nih.gov/site-info/index-rss.atom",
+      "format": "Atom",
+      "topics": [
+        "Neuroscience",
+        "Psychology"
+      ],
+      "newestItem": "2026-09-15"
+    },
+    {
+      "title": "The Neurocritic",
+      "url": "https://neurocritic.blogspot.com/feeds/posts/default?alt=rss",
+      "format": "RSS",
+      "topics": [
+        "Neuroscience"
+      ],
+      "newestItem": "2026-09-21"
+    },
+    {
+      "title": "Coco & Creme",
+      "url": "https://cocoandcreme.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Noir culture"
+      ],
+      "newestItem": "2026-11-18"
+    },
+    {
+      "title": "CurlyNikki",
+      "url": "https://feeds.feedburner.com/curlynikki/rUHt?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Noir culture"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Daily Front Row",
+      "url": "https://fashionweekdaily.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Noir culture"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Fashion Bomb Daily",
+      "url": "https://feeds.feedburner.com/fashionbombdaily",
+      "format": "RSS",
+      "topics": [
+        "Noir culture"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "Celebrity Baby Scoop",
+      "url": "https://www.celebritybabyscoop.com/sitemap.rss",
+      "format": "RSS",
+      "topics": [
+        "Parenting"
+      ],
+      "newestItem": "2026-11-19"
+    },
+    {
+      "title": "Cool Mom Picks",
+      "url": "https://feeds.feedburner.com/CoolMomPicks",
+      "format": "RSS",
+      "topics": [
+        "Parenting"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "POPSUGAR Family",
+      "url": "https://feeds.feedburner.com/lilsugar",
+      "format": "RSS",
+      "topics": [
+        "Parenting"
+      ],
+      "newestItem": "2026-11-24"
+    },
+    {
+      "title": "Trekaroo Family Travel Blog",
+      "url": "https://blog.trekaroo.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Parenting"
+      ],
+      "newestItem": "2026-07-19"
+    },
+    {
+      "title": "Weelicious",
+      "url": "https://weelicious.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Parenting"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "\"supreme court\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=supreme+court&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Drudge Report Feed",
+      "url": "https://feeds.feedburner.com/DrudgeReportFeed",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "L.A. Times - Politics",
+      "url": "http://feeds.latimes.com/latimes/news/politics",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Latest Political News on Fox News",
+      "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+      "format": "RSS",
+      "topics": [
+        "Politics",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "LewRockwell",
+      "url": "https://www.lewrockwell.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Democratic Party",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/organization/democratic-party/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > U.S. > Politics",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Politics - Washington Examiner",
+      "url": "https://www.washingtonexaminer.com/section/politics/feed/",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Politics | The Atlantic",
+      "url": "https://feeds.feedburner.com/AtlanticPoliticsChannel",
+      "format": "Atom",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Power Line",
+      "url": "https://www.powerlineblog.com/feed/rdf",
+      "format": "RDF",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "SCOTUSblog",
+      "url": "https://www.scotusblog.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Hill News",
+      "url": "https://thehill.com/feed/?feed=partnerfeed-news-feed&format=rss",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Timeless",
+      "url": "https://blogs.loc.gov/loc/feed/",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "TPM – Talking Points Memo",
+      "url": "https://talkingpointsmemo.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "UNDERNEWS",
+      "url": "http://feeds.feedburner.com/prorevfeed",
+      "format": "Atom",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Wonkette",
+      "url": "https://www.wonkette.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Politics"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "idle thoughts",
+      "url": "https://martingevans.blogspot.com/feeds/posts/default?alt=rss",
+      "format": "RSS",
+      "topics": [
+        "Psychology"
+      ],
+      "newestItem": "2026-11-23"
+    },
+    {
+      "title": "PsyBlog",
+      "url": "https://www.spring.org.uk/feed",
+      "format": "RSS",
+      "topics": [
+        "Psychology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Psychiatry News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/psychiatry.xml",
+      "format": "RSS",
+      "topics": [
+        "Psychology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Psychology Research News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/psychology.xml",
+      "format": "RSS",
+      "topics": [
+        "Psychology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Psychology Today: The Latest",
+      "url": "https://www.psychologytoday.com/us/front/feed",
+      "format": "RSS",
+      "topics": [
+        "Psychology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "BRING BACK GLAM!",
+      "url": "https://www.bringbackglam.com/journal?format=rss",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Decibel Magazine",
+      "url": "https://feeds.feedburner.com/DecibelMagazine?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Feed Me Indie - The Best New Music from Indie Rock Cafe",
+      "url": "https://feeds.feedburner.com/indierockcafe/ycjD?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Lefsetz Letter",
+      "url": "https://lefsetz.com/wordpress/feed/",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Metal Odyssey > Heavy Metal Music Blog",
+      "url": "https://metalodyssey.net/feed/",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "MetalSucks",
+      "url": "https://feeds.feedburner.com/Metalsucks?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "MetalUnderground.com",
+      "url": "https://feeds.feedburner.com/metalunderground",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Real Rock News",
+      "url": "https://feeds.feedburner.com/RealRockNews",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Slicing Up Eyeballs",
+      "url": "https://feeds.feedburner.com/SlicingUpEyeballs?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Genghis & Ragman Show",
+      "url": "http://therighttorock.com/journal/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "The Metal Files",
+      "url": "https://themetalfiles.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-06-11"
+    },
+    {
+      "title": "The Ripple Effect",
+      "url": "https://ripplemusic.blogspot.com/feeds/posts/default?alt=rss",
+      "format": "RSS",
+      "topics": [
+        "Rock music"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Jill Will Run",
+      "url": "https://feeds.feedburner.com/JillWillRun?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Running"
+      ],
+      "newestItem": "2026-11-28"
+    },
+    {
+      "title": "My First 5K and More…",
+      "url": "https://myfirst5kandmore.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Running"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Run Bulldog Run",
+      "url": "https://runbulldogrun.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Running"
+      ],
+      "newestItem": "2026-11-16"
+    },
+    {
+      "title": "Running Shoes Guru",
+      "url": "https://www.runningshoesguru.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Running"
+      ],
+      "newestItem": "2026-06-28"
+    },
+    {
+      "title": "\"rutgers+university\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=rutgers%2Buniversity&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Rutgers"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Gleaner",
+      "url": "https://gleaner.rutgers.edu/feed/",
+      "format": "RSS",
+      "topics": [
+        "Rutgers"
+      ],
+      "newestItem": "2026-11-23"
+    },
+    {
+      "title": "\"sexual health\" - Google News",
+      "url": "https://news.google.com/rss/search?hl=en-US&gl=US&q=sexual+health&um=1&ie=UTF-8&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Sexual health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Sex",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/sex/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Sexual health"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Sexual Health News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/health_medicine/sexual_health.xml",
+      "format": "RSS",
+      "topics": [
+        "Sexual health"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "\"space\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=space&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "365 Days of Astronomy - Weekly Edition",
+      "url": "https://feeds2.feedburner.com/52WeeksofAstronomy",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-11-23"
+    },
+    {
+      "title": "Aeronautics – NASA",
+      "url": "https://www.nasa.gov/aeronautics/feed/",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "AeroSpace News | #AeroSpaceNews",
+      "url": "https://feeds.feedburner.com/airline_news_space_news_blog",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "Andrew H. Jaffe",
+      "url": "https://feeds.feedburner.com/AJaffeMews",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-11-12"
+    },
+    {
+      "title": "Astronomy Cast",
+      "url": "https://www.astronomycast.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-11-24"
+    },
+    {
+      "title": "Astronomy News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/space_time/astronomy.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Astrophysics News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/space_time/astrophysics.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Bing: space",
+      "url": "https://www.bing.com/search?q=space&go=&qs=n&sk=&sc=8-4&form=QBLH&format=rss",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Black Holes News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/space_time/black_holes.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "Blog - NSS",
+      "url": "https://nss.org/category/blog/feed/",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Cosmology News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/space_time/cosmology.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "ESA Space News",
+      "url": "https://www.esa.int/rss/latest-news-homepage.rss",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "ESO Top News",
+      "url": "https://feeds.feedburner.com/EsoTopNews",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-11-26"
+    },
+    {
+      "title": "Galaxy Zoo",
+      "url": "https://feeds.feedburner.com/GalaxyZooBlog",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "Goddard Space Flight Center – NASA",
+      "url": "https://www.nasa.gov/centers-and-facilities/goddard/feed/",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Latest from Space.com",
+      "url": "https://www.space.com/feeds.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NASA Image of the Day",
+      "url": "https://www.nasa.gov/feeds/iotd-feed",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "NASA — Recently Published",
+      "url": "https://www.nasa.gov/feed/",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Science > Space & Cosmos",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Space.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "Observing the Earth",
+      "url": "https://www.esa.int/rss/earth-observation-programmes.rss",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "One Astronomer's Noise…",
+      "url": "https://noisyastronomer.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-11-25"
+    },
+    {
+      "title": "Planetary Radio: Space Exploration, Astronomy and Science",
+      "url": "https://www.omnycontent.com/d/playlist/d95da206-8ee8-4ba5-ba8d-ad1200b4e5a4/cf13d5f5-6040-458d-ab5a-ad200189747d/b75c9f7f-4a63-438e-b506-ad2001897499/podcast.rss",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Solar System News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/space_time/solar_system.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Space & Time News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/space_time.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Space Daily",
+      "url": "https://spacedaily.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Space Missions News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/space_time/space_missions.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Space Science",
+      "url": "https://www.esa.int/rss/science.rss",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Space | The Guardian",
+      "url": "https://www.theguardian.com/science/space/rss",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Planetary Society Articles",
+      "url": "https://www.planetary.org/rss/articles",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Universe Today",
+      "url": "https://www.universetoday.com/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Space"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "\"tattoo\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=tattoo&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Tattoo culture"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "News – BME: Body Modification Ezine",
+      "url": "https://feeds.feedburner.com/bme/WGtE?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Tattoo culture"
+      ],
+      "newestItem": "2026-11-23"
+    },
+    {
+      "title": "\"technology\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=technology&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": ".NET Rocks!",
+      "url": "https://www.spreaker.com/show/5634793/episodes/feed?show=dotnetrocks",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "100-downloads",
+      "url": "https://feeds.feedburner.com/100-downloads_new",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "2600 - 2600: The Hacker Quarterly",
+      "url": "https://www.2600.com/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "BBC News — Technology",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Boing Boing",
+      "url": "https://boingboing.net/feed",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "CAGcast",
+      "url": "https://www.cheapassgamer.com/podcast/cagcast.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-03"
+    },
+    {
+      "title": "Computer Science News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/computer_science.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Computers & Math News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "Deeplinks",
+      "url": "https://www.eff.org/rss/updates.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "Encryption News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/encryption.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-11-29"
+    },
+    {
+      "title": "Energy News",
+      "url": "https://www.energy.gov/rss/energygov/2193718",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-01"
+    },
+    {
+      "title": "Energy Technology News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/matter_energy/energy_technology.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-05"
+    },
+    {
+      "title": "Engadget - Technology News & Expert Reviews",
+      "url": "https://www.engadget.com/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "eWeek",
+      "url": "https://www.eweek.com/feed/",
+      "format": "Atom",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "ExtremeTech",
+      "url": "https://feeds.feedburner.com/ziffdavis/extremetech",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Feed: All Latest",
+      "url": "https://www.wired.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Gizmodo",
+      "url": "https://gizmodo.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Grumpy Gamer",
+      "url": "https://grumpygamer.com/rss2.0",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-07-30"
+    },
+    {
+      "title": "Hackaday",
+      "url": "https://hackaday.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Hacking News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/hacking.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "Headlines RSS feed - ModDB",
+      "url": "https://rss.moddb.com/headlines/feed/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "howto « WordPress.com Tag Feed",
+      "url": "https://wordpress.com/tag/howto/feed/",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "iMore - The #1 iPhone, iPad, and iPod touch blog",
+      "url": "https://feeds.feedburner.com/TheIphoneBlog",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "IntoMobile",
+      "url": "https://feeds.feedburner.com/IntoMobile",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Mac Support",
+      "url": "https://macosx.com/forums/-/index.rss?type=RSS2",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-11-20"
+    },
+    {
+      "title": "Machine Learning (Theory)",
+      "url": "https://hunch.net/?feed=rss2",
+      "format": "RSS",
+      "topics": [
+        "Futures",
+        "Technology"
+      ],
+      "newestItem": "2026-11-06"
+    },
+    {
+      "title": "Mashable",
+      "url": "https://feeds.feedburner.com/Mashable",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Technology",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Official jQuery Blog",
+      "url": "https://feeds.feedburner.com/jquery",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-11-17"
+    },
+    {
+      "title": "OLED-Info - OLED industry portal",
+      "url": "https://feeds.feedburner.com/oled-info",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "One Man's Blog",
+      "url": "https://feeds.feedburner.com/OneMansBlog",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "PlayStation.Blog",
+      "url": "https://feeds.feedburner.com/PSBlog",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Quantum Computers News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/quantum_computers.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-11-24"
+    },
+    {
+      "title": "Robot Central",
+      "url": "https://feeds.feedburner.com/RobotCentral",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-11-24"
+    },
+    {
+      "title": "Ruby News",
+      "url": "https://www.ruby-lang.org/en/feeds/news.rss",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-11-18"
+    },
+    {
+      "title": "scot hacker's foobar blog",
+      "url": "https://blog.birdhouse.org/feed/",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-10-25"
+    },
+    {
+      "title": "Security Now (Audio)",
+      "url": "https://feeds.twit.tv/podcasts/sn.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Slashdot",
+      "url": "https://rss.slashdot.org/Slashdot/slashdot",
+      "format": "RDF",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Software News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/software.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-10-30"
+    },
+    {
+      "title": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Technology",
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Techmeme",
+      "url": "https://www.techmeme.com/feed.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "TechRadar: Software news",
+      "url": "https://feeds.feedburner.com/techradar/software-news",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Techreport",
+      "url": "https://techreport.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "TED Talks Daily",
+      "url": "https://feeds.feedburner.com/TEDTalks_video",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "The Blog Herald",
+      "url": "https://blogherald.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-11-28"
+    },
+    {
+      "title": "This Week in Fun (Audio)",
+      "url": "https://feeds.twit.tv/twif.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-11-27"
+    },
+    {
+      "title": "Ubergizmo",
+      "url": "https://www.ubergizmo.com/rss-ubergizmo/",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Video Games News -- ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/computers_math/video_games.xml",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "XBOX Wire",
+      "url": "https://feeds.feedburner.com/MajorNelson",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Yanko Design",
+      "url": "https://www.yankodesign.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Technology"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "A Luxury Travel Blog",
+      "url": "https://www.aluxurytravelblog.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Travel"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Locationless Living",
+      "url": "https://feeds.feedburner.com/LocationlessLiving?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Travel"
+      ],
+      "newestItem": "2026-07-13"
+    },
+    {
+      "title": "NYT > Travel",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml",
+      "format": "RSS",
+      "topics": [
+        "Travel"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Travel & Experiences",
+      "url": "https://www.latimes.com//travel/rss2.0.xml",
+      "format": "RSS",
+      "topics": [
+        "Travel"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "ABC News: Top Stories",
+      "url": "https://abcnews.com/abcnews/topstories",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "World news",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "BBC News — US & Canada",
+      "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Boston.com",
+      "url": "https://www.boston.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Fox News — Latest Headlines",
+      "url": "https://moxie.foxnews.com/google-publisher/latest.xml?format=xml",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Home - CBSNews.com",
+      "url": "http://feeds.cbsnews.com/CBSNewsMain",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "World news",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "News from California, across the nation and world - Los Angeles Times",
+      "url": "https://www.latimes.com//rss2.0.xml",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Startribune News",
+      "url": "https://www.startribune.com/rss?sf=1&s=/",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Top stories - Google News",
+      "url": "https://news.google.com/rss?pz=1&cf=all&hl=en-US&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "General news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "USA",
+      "url": "https://news.gallup.com/topic/USA.rss",
+      "format": "RSS",
+      "topics": [
+        "US news",
+        "General news"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "\"Vampire Book\" - Google News",
+      "url": "https://news.google.com/rss/search?um=1&hl=en-US&q=Vampire+Book&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Vampire fiction"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "\"vampires\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&hl=en-US&q=vampires&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "Vampire fiction"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > Vampires",
+      "url": "https://www.nytimes.com/svc/collections/v1/publish/www.nytimes.com/topic/subject/vampires/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "Vampire fiction"
+      ],
+      "newestItem": "2026-10-30"
+    },
+    {
+      "title": "true-blood « WordPress.com Tag Feed",
+      "url": "https://wordpress.com/tag/true-blood/feed/",
+      "format": "RSS",
+      "topics": [
+        "Vampire fiction"
+      ],
+      "newestItem": "2026-08-18"
+    },
+    {
+      "title": "1WineDude.com",
+      "url": "https://www.1winedude.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Wine"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Bigger Than Your Head",
+      "url": "https://biggerthanyourhead.substack.com/feed",
+      "format": "RSS",
+      "topics": [
+        "Wine"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Grub Street",
+      "url": "https://feeds.feedburner.com/nymag/grubstreet",
+      "format": "RSS",
+      "topics": [
+        "Wine"
+      ],
+      "newestItem": "2026-12-04"
+    },
+    {
+      "title": "On the Wine Trail in Italy",
+      "url": "https://acevola.blogspot.com/feeds/posts/default?alt=rss",
+      "format": "RSS",
+      "topics": [
+        "Wine"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Palate Press",
+      "url": "https://www.palatepress.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Wine"
+      ],
+      "newestItem": "2026-12-06"
+    },
+    {
+      "title": "Samantha Sans Dosage",
+      "url": "https://sansdosage.blogspot.com/feeds/posts/default?alt=rss",
+      "format": "RSS",
+      "topics": [
+        "Wine"
+      ],
+      "newestItem": "2026-07-06"
+    },
+    {
+      "title": "The Wine Economist",
+      "url": "https://wineeconomist.com/feed/",
+      "format": "RSS",
+      "topics": [
+        "Wine"
+      ],
+      "newestItem": "2026-12-01"
+    },
+    {
+      "title": "Wine, Food, Poetry. What more do you need?",
+      "url": "https://feeds.feedburner.com/NakedWineReviews",
+      "format": "Atom",
+      "topics": [
+        "Wine"
+      ],
+      "newestItem": "2026-06-19"
+    },
+    {
+      "title": "\"terror\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=terror&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "World news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "\"terrorism\" - Google News",
+      "url": "https://news.google.com/rss/search?pz=1&cf=all&hl=en-US&q=terrorism&cf=all&gl=US&ceid=US:en",
+      "format": "RSS",
+      "topics": [
+        "World news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "BBC News — World",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "World news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Middle East & Africa",
+      "url": "https://www.economist.com/middle-east-and-africa/rss.xml",
+      "format": "RSS",
+      "topics": [
+        "World news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "NYT > World News",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+      "format": "RSS",
+      "topics": [
+        "World news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "World & Nation",
+      "url": "https://www.latimes.com//news/nationworld/nation/rss2.0.xml",
+      "format": "RSS",
+      "topics": [
+        "World news"
+      ],
+      "newestItem": "2026-12-07"
+    },
+    {
+      "title": "Anmol Mehta | Mastery of Meditation and Yoga | Free Online Meditation and Yoga",
+      "url": "https://feeds.feedburner.com/anmolmehta/maKB",
+      "format": "RSS",
+      "topics": [
+        "Yoga"
+      ],
+      "newestItem": "2026-06-28"
+    },
+    {
+      "title": "Drishti Yoga and Wellness",
+      "url": "https://drishtiyoga.com/blog/f.rss",
+      "format": "RSS",
+      "topics": [
+        "Yoga"
+      ],
+      "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Yoga For Beginners Blog",
+      "url": "https://feeds.feedburner.com/YogaForLife?format=xml",
+      "format": "RSS",
+      "topics": [
+        "Yoga"
+      ],
+      "newestItem": "2026-07-18"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Public source checkout. Keep local feed archives, user data, environments,
+# package installations and compiled artifacts outside version control.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/index.html
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/build-windows.ps1
+!/src/
+!/src/*.tsx
+!/src/*.css
+!/src-tauri/
+!/src-tauri/Cargo.toml
+!/src-tauri/Cargo.lock
+!/src-tauri/build.rs
+!/src-tauri/tauri.conf.json
+!/src-tauri/catalog.json
+!/src-tauri/src/
+!/src-tauri/src/*.rs
+!/src-tauri/capabilities/
+!/src-tauri/capabilities/default.json
+!/src-tauri/icons/
+!/src-tauri/icons/icon.ico
+!/src-tauri/icons/icon.png
+!/experiments/
+!/experiments/similarity.py
+!/experiments/similarity.md
