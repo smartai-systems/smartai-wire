@@ -2,7 +2,14 @@ import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { ArrowRight, BookOpen, ChevronDown } from "lucide-react";
 
-type Story = { id: number; feed: number; title: string; publisher: string };
+import { PublisherLink } from "./PublisherLink";
+type Story = {
+  id: number;
+  feed: number;
+  title: string;
+  publisher: string;
+  url: string | null;
+};
 type Coverage = {
   name: string;
   current: number;
@@ -39,6 +46,7 @@ function Headlines({
             <span>{s.publisher}</span>
             {s.title}
           </button>
+          {s.url && <PublisherLink url={s.url} title={s.title} compact />}
         </li>
       ))}
     </ul>

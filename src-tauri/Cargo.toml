@@ -1,6 +1,6 @@
 [package]
 name = "smartai-wire"
-version = "0.1.0"
+version = "0.1.0-alpha.1"
 edition = "2021"
 description = "SmartAI Wire offline desktop feed reader"
 

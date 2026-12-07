@@ -67,6 +67,7 @@ impl Catalog {
 
 #[derive(Serialize)]
 pub struct Headline {
+    pub url: Option<String>,
     pub title: String,
     pub published: Option<i64>,
     pub excerpt: String,
@@ -89,12 +90,13 @@ pub fn excerpt(body: &str) -> String {
 
 pub fn cached_headlines(db: &Connection, url: &str) -> rusqlite::Result<Vec<Headline>> {
     let mut stmt = db.prepare(
-        "SELECT s.title,s.published,substr(s.body,1,171)
+        "SELECT s.title,s.published,substr(s.body,1,171),s.link
         FROM story s JOIN feed f ON f.id=s.feed WHERE f.url=? AND f.edition=0
         ORDER BY COALESCE(s.published,s.first_seen) DESC,s.id DESC LIMIT 3",
     )?;
     let rows = stmt.query_map(params![url], |r| {
         Ok(Headline {
+            url: r.get(3)?,
             title: r.get(0)?,
             published: r.get(1)?,
             excerpt: excerpt(&r.get::<_, String>(2)?),

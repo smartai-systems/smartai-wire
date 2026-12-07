@@ -9,7 +9,6 @@ import { createRoot } from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import {
   ArrowDownToLine,
-  ArrowUpRight,
   BookOpen,
   Bookmark,
   ChevronDown,
@@ -40,6 +39,7 @@ import { SemanticSearch, type SearchHit } from "./SemanticSearch";
 import "./semantic.css";
 import { FrontPage } from "./FrontPage";
 import "./front-page.css";
+import { PublisherLink } from "./PublisherLink";
 
 type Feed = {
   pinned: boolean;
@@ -934,6 +934,17 @@ function App() {
                       ? date(article.published)
                       : "Received " + date(article.firstSeen)}
                   </div>
+                  <div className="readerLaunch">
+                    {article.url ? (
+                      <PublisherLink
+                        key={article.id}
+                        url={article.url}
+                        title={article.title}
+                      />
+                    ) : (
+                      <small>This feed entry has no publisher link.</small>
+                    )}
+                  </div>
                   <div className="prose">
                     {article.body ? (
                       article.body
@@ -941,24 +952,11 @@ function App() {
                         .map((p, i) => <p key={i}>{p}</p>)
                     ) : (
                       <p className="muted">
-                        The publisher provided a headline only. Open the
-                        original to read the article online.
+                        The publisher provided a headline only.
                       </p>
                     )}
                   </div>
                   <div className="articleTools">
-                    {article.url && (
-                      <button
-                        className="button primary"
-                        onClick={() =>
-                          void invoke("open_original", {
-                            id: article.id,
-                          }).catch((e) => setNotice(reason(e)))
-                        }
-                      >
-                        Open original <ArrowUpRight size={15} />
-                      </button>
-                    )}
                     <button
                       className="button plain"
                       onClick={() => void flag("read")}

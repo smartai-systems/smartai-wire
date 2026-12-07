@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import "./feed-library.css";
+import { PublisherLink } from "./PublisherLink";
 
 type Channel = {
   title: string;
@@ -37,7 +38,12 @@ type Subscription = {
 };
 type Preview = {
   cached: boolean;
-  headlines: { title: string; published: number | null; excerpt: string }[];
+  headlines: {
+    title: string;
+    published: number | null;
+    excerpt: string;
+    url: string | null;
+  }[];
 };
 
 function PreviewHeadlines({ channel }: { channel: Channel }) {
@@ -97,7 +103,17 @@ function PreviewHeadlines({ channel }: { channel: Channel }) {
                       )}
                     </time>
                   )}
-                  <strong>{item.title}</strong>
+                  <strong>
+                    {item.url ? (
+                      <PublisherLink
+                        url={item.url}
+                        title={item.title}
+                        headline
+                      />
+                    ) : (
+                      item.title
+                    )}
+                  </strong>
                   {item.excerpt && <p>{item.excerpt}</p>}
                 </li>
               ))}

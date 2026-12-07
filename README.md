@@ -4,8 +4,10 @@ SmartAI Wire is a local RSS, RDF and Atom reader for Windows, built with Tauri, 
 
 ## Try the reader
 
+On a Windows 10 or 11 x64 test machine, download the **setup.exe** asset from the [alpha releases](https://github.com/smartai-systems/smartai-wire/releases). Run it under your Windows account, then open **SmartAI Wire** from Start. Setup includes the local search model and optional OPML packs. It can download Microsoft's WebView2 runtime if the computer needs it. The first alpha is unsigned.
+
 1. Open **Feed library** to browse nine topic packs in Technology, Health and Science. Expand a channel to preview up to three headlines. **Subscribe** adds one channel and **Subscribe to pack** adds the full topic folder. You can also use **Import OPML** to bring subscriptions from another reader.
-2. Select a headline to read its cached text. Choose **Save story** to add it to **Saved**. Disconnect and reopen Wire to read, search, or save downloaded stories offline. A publisher that sends only a summary or headline supplies that much for offline use. **Open original** opens its website in your browser.
+2. Select a headline to read its cached text. Choose **Save story** to add it to **Saved**. Disconnect and reopen Wire to read, search, or save downloaded stories offline. A publisher that sends only a summary or headline supplies that much for offline use. Choose **Open in browser** above the story text to visit the publisher. The front page also has a launch arrow beside each linked story, and linked headlines in channel previews open in your default browser.
 3. Choose **Add The Frontier** to download the current edition. Refresh to fetch a new edition. Saved summaries survive an edition change or **Sources → Remove edition**.
 4. Open **Semantic search**, enter a phrase such as “how the brain forms memories” and press Enter. Choose **Everything**, **Catalog channels**, **My feeds** or **Downloaded stories**. A channel result opens its catalog entry. A feed or story result opens the reader.
 
@@ -53,6 +55,8 @@ Install Node.js with npm, the Rust MSVC toolchain, Visual Studio C++ Build Tools
 ```
 
 The script downloads the pinned Potion model and tokenizer at build time, verifies their SHA-256 digests, installs the locked JavaScript dependencies, type-checks the interface, and compiles the release executable into `windows/SmartAI Wire.exe`. It places the optional OPML files and model notice beside the executable. Close any running copy before replacing the executable.
+
+Use `.\build-windows.ps1 -Installer` to build the current-user NSIS installer. The setup executable is written to `src-tauri/target/release/bundle/nsis/` (or the corresponding folder under `CARGO_TARGET_DIR`).
 
 To develop interactively, run `.\prepare-model.ps1` once, install the JavaScript dependencies, then use `npm run tauri dev`. To provision the model from a local copy, use `.\prepare-model.ps1 -SourceDirectory <folder>`. To run the Rust regression tests after building the interface, use `cargo test --locked --manifest-path src-tauri/Cargo.toml --features custom-protocol`.
 

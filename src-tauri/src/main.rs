@@ -126,6 +126,7 @@ async fn preview_channel(state: State<'_, Wire>, url: String) -> Reply<catalog::
         .into_iter()
         .take(3)
         .map(|s| catalog::Headline {
+            url: s.url,
             title: s.title,
             published: s.published,
             excerpt: catalog::excerpt(&s.body),
@@ -173,9 +174,11 @@ fn open_original(app: tauri::AppHandle, state: State<Wire>, id: i64) -> Reply<()
         .db()?
         .query_row("SELECT link FROM story WHERE id=?", [id], |r| r.get(0))
         .map_err(explain)?;
-    let url = raw
-        .and_then(|u| content::web_url(&u, None))
-        .ok_or("This story has no publisher link.")?;
+    open_publisher(app, raw.ok_or("This story has no publisher link.")?)
+}
+#[tauri::command]
+fn open_publisher(app: tauri::AppHandle, url: String) -> Reply<()> {
+    let url = content::web_url(&url, None).ok_or("This story has no usable publisher link.")?;
     app.opener()
         .open_url(url.as_str(), None::<&str>)
         .map_err(|_| "Could not open the default browser.".to_owned())
@@ -339,7 +342,8 @@ fn main() {
             get_story,
             set_story_flags,
             refresh_feed,
-            open_original
+            open_original,
+            open_publisher
         ])
         .run(tauri::generate_context!())
         .expect("SmartAI Wire could not start");

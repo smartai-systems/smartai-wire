@@ -64,6 +64,52 @@
 .briefGroup {
   border-bottom: 1px solid var(--line);
 }
+.briefStories li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.briefStories li > button {
+  min-width: 0;
+  flex: 1;
+}
+.publisherAction a {
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+}
+.publisherShortcut {
+  display: flex;
+  justify-content: center;
+  width: 34px;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.publisherShortcut:hover,
+.publisherHeadline:hover {
+  background: var(--tint);
+}
+.publisherHeadline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.publisherHeadline svg {
+  margin-left: 3px;
+}
+.readerLaunch {
+  margin: 14px 0;
+  color: var(--muted);
+}
+.readerLaunch .button {
+  display: inline-flex;
+  text-decoration: none;
+  color: var(--paper);
+}
+.publisherAction small {
+  display: block;
+  color: var(--ink);
+}
 .briefStories button {
   width: 100%;
   display: grid;
