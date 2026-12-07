@@ -26,8 +26,12 @@ function Element([string]$name,[string]$kind='',[switch]$Contains){
   throw "Missing '$name' ($kind). Visible controls: $labels"
 }
 function Press($element){
+  Write-Host "Activate: $($element.Current.Name)"
   try{$element.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()}
-  catch{$element.SetFocus();[System.Windows.Forms.SendKeys]::SendWait('{SPACE}')}
+  catch{
+    try{$element.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern).Toggle()}
+    catch{$element.SetFocus();[System.Windows.Forms.SendKeys]::SendWait(' ')}
+  }
 }
 function Enter-Text($element,[string]$value){
   $element.SetFocus()
