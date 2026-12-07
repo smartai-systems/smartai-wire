@@ -13,10 +13,10 @@ function Open-Wire {
   "Wire process $($reader.Id), desktop session $($reader.SessionId), window '$($reader.MainWindowTitle)'"
 }
 function Close-Wire {if($reader -and !$reader.HasExited){if(!$reader.CloseMainWindow() -or !$reader.WaitForExit(12000)){throw 'Wire did not close gracefully'}}}
-function Element([string]$name,[string]$kind='',[switch]$Contains){
+function Element([string]$name,[string]$kind='',[switch]$Contains,[int]$Tries=55){
   $condition=if(!$kind){[System.Windows.Automation.Condition]::TrueCondition}else{[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::$kind)}
   if (!$Contains){$condition=[System.Windows.Automation.AndCondition]::new($condition,[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,$name))}
-  for($n=0;$n -lt 55;$n++){
+  for($n=0;$n -lt $Tries;$n++){
     if($Contains){$found=$window.FindAll($tree,$condition) | Where-Object {$_.Current.Name -and $_.Current.Name.Contains($name)} | Select-Object -First 1}
     else{$found=$window.FindFirst($tree,$condition)}
     if($found -and $found.Current.IsEnabled){return $found}
@@ -36,6 +36,15 @@ function Press($element){
 function Enter-Text($element,[string]$value){
   $element.SetFocus()
   $element.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($value)
+}
+function Navigate([string]$name,[string]$expected,[string]$kind){
+  # Accessibility nodes may appear before a newly launched WebView has focus.
+  # Repeat navigation only after observing that its destination hasn't opened.
+  for($attempt=0;$attempt -lt 4;$attempt++){
+    $button=Element $name 'Button'
+    if($attempt -eq 0){Press $button}else{$button.SetFocus();[System.Windows.Forms.SendKeys]::SendWait('{ENTER}')}
+    try{$null=Element $expected $kind -Tries 8;return}catch{if($attempt -eq 3){throw}}
+  }
 }
 function Stories {
   $script=@'
@@ -67,7 +76,13 @@ try{
   if(@(Get-NetAdapter|Where-Object Status -eq Up).Count){throw 'VM still has an active network adapter'}
   'PASS All guest network adapters are down. Restarting the installed app offline.'
   Open-Wire
-  Press (Element 'Semantic search' 'Button')
+  $null=Element 'Saved 1' 'Button'
+  Navigate 'Saved 1' 'Read first story' 'Button'
+  Press (Element 'Read first story' 'Button')
+  $null=Element $saved.title 'Text' -Contains
+  $null=Element 'Saved' 'Button'
+  Write-Host "PASS Found and reopened '$($saved.title)' in Saved after the offline restart."
+  Navigate 'Semantic search' 'Search by meaning' 'Edit'
   Press (Element 'Downloaded stories' 'Button')
   $query='Articles about '+$saved.title
   Enter-Text (Element 'Search by meaning' 'Edit') $query
