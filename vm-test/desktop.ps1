@@ -88,7 +88,7 @@ try{
   Enter-Text (Element 'Search by meaning' 'Edit') $query
   Press (Element 'Search' 'Button')
   $hit=Element $saved.title 'Button' -Contains
-  if(!$hit.Current.Name.Contains('Downloaded story')){throw "Unexpected search hit type: $($hit.Current.Name)"}
+  if($hit.Current.Name -notmatch '^Downloaded story\s'){throw "Unexpected search hit type: $($hit.Current.Name)"}
   Press $hit
   $null=Element 'Saved' 'Button'
   $fragment=(($saved.body -split '\r?\n')[0]).Trim()
