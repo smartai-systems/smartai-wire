@@ -15,6 +15,7 @@ pub fn open(path: &Path) -> DbResult<Connection> {
         id INTEGER PRIMARY KEY, url TEXT NOT NULL, name TEXT NOT NULL, edition INTEGER NOT NULL DEFAULT 0,
         enabled INTEGER NOT NULL DEFAULT 1, epoch INTEGER NOT NULL DEFAULT 0,
         etag TEXT, modified TEXT, checked INTEGER, edition_at INTEGER, error TEXT, UNIQUE(url,edition));
+      CREATE TABLE IF NOT EXISTS pinned_feed(feed INTEGER PRIMARY KEY REFERENCES feed(id) ON DELETE CASCADE);
       CREATE TABLE IF NOT EXISTS folder(feed INTEGER REFERENCES feed(id) ON DELETE CASCADE,
         path TEXT NOT NULL, PRIMARY KEY(feed,path));
       CREATE TABLE IF NOT EXISTS story(id INTEGER PRIMARY KEY, feed INTEGER NOT NULL REFERENCES feed(id),
@@ -100,6 +101,7 @@ pub fn set_frontier(db: &mut Connection, enabled: bool) -> DbResult<i64> {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Feed {
+    pinned: bool,
     id: i64,
     url: String,
     name: String,
@@ -130,13 +132,15 @@ pub fn library(db: &Connection) -> DbResult<Library> {
     }
     let mut sql = db.prepare(
         "SELECT f.id,name,edition,enabled,checked,error,edition_at,
-      (SELECT COUNT(*) FROM story s WHERE s.feed=f.id AND is_read=0 AND in_edition=1), f.url
+      (SELECT COUNT(*) FROM story s WHERE s.feed=f.id AND is_read=0 AND in_edition=1), f.url,
+      EXISTS(SELECT 1 FROM pinned_feed WHERE feed=f.id)
       FROM feed f ORDER BY name COLLATE NOCASE,id",
     )?;
     let feeds = sql
         .query_map([], |r| {
             let id = r.get(0)?;
             Ok(Feed {
+                pinned: r.get(9)?,
                 id,
                 name: r.get(1)?,
                 edition: r.get(2)?,

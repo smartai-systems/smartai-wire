@@ -1,4 +1,5 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+mod briefing;
 mod catalog;
 mod content;
 mod semantic;
@@ -37,6 +38,25 @@ fn explain(error: rusqlite::Error) -> String {
 fn library(state: State<Wire>) -> Reply<store::Library> {
     let db = state.db()?;
     store::library(&db).map_err(explain)
+}
+#[tauri::command]
+fn set_feed_pin(state: State<Wire>, id: i64, pinned: bool) -> Reply<()> {
+    let db = state.db()?;
+    if pinned {
+        db.execute("INSERT OR IGNORE INTO pinned_feed SELECT id FROM feed WHERE id=? AND enabled AND NOT edition",[id])
+    } else { db.execute("DELETE FROM pinned_feed WHERE feed=?",[id]) }.map_err(explain)?;
+    Ok(())
+}
+#[tauri::command]
+async fn local_briefing(state: State<'_, Wire>) -> Reply<briefing::Briefing> {
+    let path = state.directory.join("wire.sqlite3");
+    tauri::async_runtime::spawn_blocking(move || {
+        let db = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+            .map_err(explain)?;
+        briefing::load(&db, chrono::Utc::now().timestamp()).map_err(explain)
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 #[tauri::command]
 fn import_opml(state: State<Wire>, xml: String) -> Reply<store::ImportReport> {
@@ -307,6 +327,8 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             library,
+            set_feed_pin,
+            local_briefing,
             feed_catalog,
             semantic_search,
             subscribe_catalog,

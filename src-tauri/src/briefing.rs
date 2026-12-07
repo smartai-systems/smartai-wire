@@ -1,0 +1,307 @@
+use rusqlite::{params, Connection};
+use serde::Serialize;
+use std::collections::{BTreeMap, HashSet};
+
+const WEEK: i64 = 7 * 86400;
+const SUBJECTS: &[(&str, &[&str])] = &[
+    (
+        "Artificial intelligence",
+        &[
+            "ai",
+            "artificial intelligence",
+            "machine learning",
+            "llm",
+            "neural network",
+            "llms",
+        ],
+    ),
+    (
+        "Space exploration",
+        &[
+            "astronaut",
+            "astronauts",
+            "spacecraft",
+            "nasa",
+            "lunar",
+            "mars",
+            "satellite",
+            "satellites",
+            "telescope",
+        ],
+    ),
+    (
+        "Climate and energy",
+        &[
+            "climate",
+            "warming",
+            "renewable",
+            "solar power",
+            "emissions",
+            "battery",
+            "batteries",
+        ],
+    ),
+    (
+        "Brain and behavior",
+        &[
+            "brain",
+            "memory",
+            "cognition",
+            "neuroscience",
+            "psychology",
+            "mental health",
+            "depression",
+        ],
+    ),
+    (
+        "Genetics",
+        &[
+            "gene", "genes", "genome", "genetics", "genomic", "dna", "crispr",
+        ],
+    ),
+    (
+        "Public health",
+        &[
+            "vaccine",
+            "vaccines",
+            "public health",
+            "outbreak",
+            "epidemic",
+            "pandemic",
+        ],
+    ),
+    (
+        "Cancer research",
+        &["cancer", "oncology", "tumor", "tumour", "leukemia"],
+    ),
+    (
+        "Computing hardware",
+        &[
+            "chip",
+            "chips",
+            "semiconductor",
+            "semiconductors",
+            "processor",
+            "processors",
+            "gpu",
+        ],
+    ),
+    (
+        "Cybersecurity",
+        &[
+            "cybersecurity",
+            "ransomware",
+            "malware",
+            "data breach",
+            "phishing",
+        ],
+    ),
+    ("Quantum science", &["quantum", "qubit", "qubits"]),
+    ("Robotics", &["robot", "robots", "robotic", "robotics"]),
+    (
+        "Software development",
+        &[
+            "software",
+            "compiler",
+            "open source",
+            "programming",
+            "developer",
+            "developers",
+        ],
+    ),
+    (
+        "Physics",
+        &[
+            "particle",
+            "particles",
+            "physics",
+            "superconductor",
+            "superconductivity",
+            "photon",
+        ],
+    ),
+    (
+        "Ecology",
+        &[
+            "biodiversity",
+            "ecosystem",
+            "ecosystems",
+            "wildlife",
+            "conservation",
+            "ecology",
+        ],
+    ),
+];
+const PLACES: &[(&str, &[&str])] = &[
+    (
+        "United States",
+        &[
+            "united states",
+            "washington dc",
+            "california",
+            "new york",
+            "usa",
+        ],
+    ),
+    ("China", &["china", "beijing", "shanghai"]),
+    ("India", &["india", "new delhi", "bengaluru"]),
+    (
+        "United Kingdom",
+        &["united kingdom", "britain", "england", "scotland", "london"],
+    ),
+    ("Japan", &["japan", "tokyo"]),
+    ("Germany", &["germany", "berlin"]),
+    ("France", &["france", "paris"]),
+    ("Canada", &["canada", "ottawa", "toronto"]),
+    ("Australia", &["australia", "sydney"]),
+    ("Brazil", &["brazil", "brasilia"]),
+    ("South Korea", &["south korea", "seoul"]),
+    ("South Africa", &["south africa", "cape town"]),
+    ("Ukraine", &["ukraine", "kyiv"]),
+    ("Mexico", &["mexico"]),
+    ("Kenya", &["kenya", "nairobi"]),
+    ("Indonesia", &["indonesia", "jakarta"]),
+    ("Nigeria", &["nigeria", "lagos"]),
+    ("European Union", &["european union"]),
+    ("Taiwan", &["taiwan", "taipei"]),
+];
+#[derive(Serialize, Clone)]
+pub struct Headline {
+    id: i64,
+    feed: i64,
+    title: String,
+    publisher: String,
+}
+#[derive(Default, Serialize)]
+pub struct Coverage {
+    name: String,
+    current: usize,
+    previous: usize,
+    examples: Vec<Headline>,
+}
+#[derive(Default, Serialize)]
+pub struct Briefing {
+    activity: [usize; 7],
+    stories: usize,
+    previous: usize,
+    sources: usize,
+    subjects: Vec<Coverage>,
+    places: Vec<Coverage>,
+    latest: Vec<Headline>,
+}
+fn named(text: &str, phrase: &str) -> bool {
+    text.match_indices(phrase).any(|(i, _)| {
+        text.as_bytes()
+            .get(i.wrapping_sub(1))
+            .is_none_or(|b| *b == b' ')
+            && text
+                .as_bytes()
+                .get(i + phrase.len())
+                .is_none_or(|b| *b == b' ')
+    })
+}
+fn record(
+    groups: &mut BTreeMap<&'static str, Coverage>,
+    rules: &'static [(&str, &[&str])],
+    text: &str,
+    story: &Headline,
+    current: bool,
+) {
+    for &(name, words) in rules {
+        if words.iter().any(|w| named(text, w)) {
+            let group = groups.entry(name).or_insert_with(|| Coverage {
+                name: name.into(),
+                ..Default::default()
+            });
+            if current {
+                group.current += 1;
+                if group.examples.len() < 3 {
+                    group.examples.push(story.clone())
+                }
+            } else {
+                group.previous += 1
+            }
+        }
+    }
+}
+fn ranked(groups: BTreeMap<&str, Coverage>, trend: bool) -> Vec<Coverage> {
+    let mut rows: Vec<_> = groups.into_values().filter(|g| g.current > 0).collect();
+    rows.sort_by_key(|g| {
+        std::cmp::Reverse((
+            if trend {
+                g.current as i64 - g.previous as i64
+            } else {
+                0
+            },
+            g.current,
+        ))
+    });
+    rows.truncate(5);
+    rows
+}
+pub fn load(db: &Connection, now: i64) -> rusqlite::Result<Briefing> {
+    let mut stmt=db.prepare("SELECT s.id,s.feed,s.title,s.publisher,COALESCE(s.published,s.first_seen)
+ FROM story s JOIN feed f ON f.id=s.feed WHERE f.enabled AND s.in_edition AND COALESCE(s.published,s.first_seen) BETWEEN ?1 AND ?2
+ ORDER BY COALESCE(s.published,s.first_seen) DESC,s.id DESC")?;
+    let mut rows = stmt.query(params![now - 2 * WEEK + 1, now])?;
+    let mut b = Briefing::default();
+    let mut feeds = HashSet::new();
+    let mut subjects = BTreeMap::new();
+    let mut places = BTreeMap::new();
+    while let Some(r) = rows.next()? {
+        let h = Headline {
+            id: r.get(0)?,
+            feed: r.get(1)?,
+            title: r.get(2)?,
+            publisher: r.get(3)?,
+        };
+        let current = r.get::<_, i64>(4)? > now - WEEK;
+        if current {
+            let days_ago = ((now - r.get::<_, i64>(4)?) / 86400) as usize;
+            b.activity[6 - days_ago] += 1;
+            b.stories += 1;
+            feeds.insert(h.feed);
+            if b.latest.len() < 5 {
+                b.latest.push(h.clone())
+            }
+        } else {
+            b.previous += 1
+        }
+        let text = h
+            .title
+            .to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join(" ");
+        record(&mut subjects, SUBJECTS, &text, &h, current);
+        record(&mut places, PLACES, &text, &h, current);
+    }
+    b.sources = feeds.len();
+    b.subjects = ranked(subjects, b.previous > 0);
+    b.places = ranked(places, false);
+    Ok(b)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn windows_and_word_boundaries() {
+        let db = crate::store::open(std::path::Path::new(":memory:")).unwrap();
+        db.execute_batch("INSERT INTO feed(id,name,url) VALUES(1,'Bulletin','https://example.org/rss');
+ INSERT INTO story(feed,external_id,title,publisher,body,kind,first_seen) VALUES
+ (1,'a','AI chips in Japan','Bulletin','','rss',1800000),(1,'b','AI and quantum physics','Bulletin','','rss',1195200),
+ (1,'c','Chair repairs','Bulletin','','rss',1799999),(1,'d','Future robots','Bulletin','','rss',1800001);").unwrap();
+        let b = load(&db, 1800000).unwrap();
+        assert_eq!((b.stories, b.previous, b.sources), (2, 1, 1));
+        assert_eq!(b.activity, [0, 0, 0, 0, 0, 0, 2]);
+        let ai = b
+            .subjects
+            .iter()
+            .find(|g| g.name == "Artificial intelligence")
+            .unwrap();
+        assert_eq!((ai.current, ai.previous), (1, 1));
+        assert_eq!(b.places[0].name, "Japan");
+    }
+}

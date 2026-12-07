@@ -4,14 +4,27 @@ SmartAI Wire is a local RSS, RDF and Atom reader for Windows, built with Tauri, 
 
 ## Try the reader
 
-1. Open **Feed library** to browse 12 topic packs in Technology, Health and Science. Expand a channel to preview up to three headlines. **Subscribe** adds one channel and **Subscribe to pack** adds the full topic folder. You can also use **Import OPML** to bring subscriptions from another reader.
+1. Open **Feed library** to browse nine topic packs in Technology, Health and Science. Expand a channel to preview up to three headlines. **Subscribe** adds one channel and **Subscribe to pack** adds the full topic folder. You can also use **Import OPML** to bring subscriptions from another reader.
 2. Select a headline to read its cached text. Choose **Save story** to add it to **Saved**. Disconnect and reopen Wire to read, search, or save downloaded stories offline. A publisher that sends only a summary or headline supplies that much for offline use. **Open original** opens its website in your browser.
 3. Choose **Add The Frontier** to download the current edition. Refresh to fetch a new edition. Saved summaries survive an edition change or **Sources → Remove edition**.
 4. Open **Semantic search**, enter a phrase such as “how the brain forms memories” and press Enter. Choose **Everything**, **Catalog channels**, **My feeds** or **Downloaded stories**. A channel result opens its catalog entry. A feed or story result opens the reader.
 
 Use **/** to search the current view, **J** and **K** to move between stories, and **S** to toggle the current story's saved status.
 
-The built-in catalog includes 138 distinct channels. The other 231 channels from the original catalog are available in 32 [optional OPML files](optional-packs/). Choose **Import OPML** and select a file from the `optional-packs` folder beside the Windows executable. Your existing subscriptions, including feeds outside the built-in topics, stay in your library and remain searchable.
+The built-in catalog includes 240 distinct channels. Another 231 channels from the original catalog are available in 32 [optional OPML files](optional-packs/). Choose **Import OPML** and select a file from the `optional-packs` folder beside the Windows executable. Your existing subscriptions, including feeds outside the built-in topics, stay in your library and remain searchable.
+
+| Technology | Health | Science |
+| --- | --- | --- |
+| Technology · 31 | Health · 31 | General science · 25 |
+| AI and technology · 25 | Mind and brain · 24 | Biotechnology · 24 |
+| Engineering blogs · 28 | | Space · 29 |
+| Emerging technology · 25 | | |
+
+The December 7, 2026 catalog review checked RSS, Atom and RDF responses for dated entries within the past year. Engineering teams and independent science newsrooms complement journal feeds and preprint servers. Robotics and engineering channels can belong to multiple packs. Research sources include the [eLife subject directory](https://elifesciences.org/alerts), [PLOS journal feeds](https://journals.plos.org/plosbiology/s/find-and-read-articles), and [ScienceDaily topic directory](https://www.sciencedaily.com/newsfeeds.htm).
+
+**Front page** opens a local seven-day briefing. Expand a subject or place to read matching headlines. Counts are feed entries, so syndicated stories can appear more than once. Wire uses publication time when available and receipt time otherwise. Subject changes compare against the preceding seven days of your downloaded library. Place counts use a small English-language dictionary of country, region and city names in headlines.
+
+To keep a subscription one click away, open it and choose **Pin feed**. It appears in **Pinned feeds** in the sidebar. **Unpin feed** removes the shortcut.
 
 Browsing and subscribing work offline. A preview uses downloaded stories when available and otherwise contacts the publisher. Newly added subscriptions refresh while online. Use **Refresh** after reconnecting and **Sources** to see any publisher errors.
 

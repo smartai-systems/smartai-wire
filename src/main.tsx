@@ -25,6 +25,7 @@ import {
   ListFilter,
   LoaderCircle,
   Newspaper,
+  Pin,
   Plus,
   RefreshCw,
   Rss,
@@ -37,8 +38,11 @@ import "./wire.css";
 import { FeedLibrary } from "./FeedLibrary";
 import { SemanticSearch, type SearchHit } from "./SemanticSearch";
 import "./semantic.css";
+import { FrontPage } from "./FrontPage";
+import "./front-page.css";
 
 type Feed = {
+  pinned: boolean;
   id: number;
   url: string;
   name: string;
@@ -113,7 +117,9 @@ function App() {
   const [manage, setManage] = useState(false),
     [isOnline, setOnline] = useState(navigator.onLine),
     [menu, setMenu] = useState(false);
-  const [panel, setPanel] = useState<"reader" | "catalog" | "search">("reader");
+  const [panel, setPanel] = useState<"home" | "reader" | "catalog" | "search">(
+    "home",
+  );
   const [channelTarget, setChannelTarget] = useState<{
     topic: string;
     url: string;
@@ -475,7 +481,10 @@ function App() {
   }
   const refresh = () =>
     task(() =>
-      updateFeeds(source ? [source.id] : enabled.map((f) => f.id), ""),
+      updateFeeds(
+        panel === "reader" && source ? [source.id] : enabled.map((f) => f.id),
+        "",
+      ),
     );
   const welcome = ready && !enabled.length && !lib.saved;
   const statusErrors = enabled.filter((f) => f.error).length;
@@ -531,13 +540,25 @@ function App() {
             ? "Feed library"
             : panel === "search"
               ? "Semantic search"
-              : label}
+              : panel === "home"
+                ? "Front page"
+                : label}
         </span>
       </div>
       <div className="workspace">
         <aside className={"sidebar" + (menu ? " show" : "")}>
           <div className="sideScroll">
             <h2 className="eyebrow">Library</h2>
+            <button
+              className={"sideRow" + (panel === "home" ? " current" : "")}
+              onClick={() => {
+                setPanel("home");
+                setMenu(false);
+              }}
+            >
+              <Newspaper size={17} />
+              <span>Front page</span>
+            </button>
             {(
               [
                 {
@@ -596,6 +617,31 @@ function App() {
               <Search size={17} />
               <span>Semantic search</span>
             </button>
+            {lib.feeds.some((f) => f.enabled && f.pinned) && (
+              <section aria-label="Pinned feeds">
+                <div className="sideHeading">
+                  <h2 className="eyebrow">Pinned feeds</h2>
+                </div>
+                {lib.feeds
+                  .filter((f) => f.enabled && f.pinned)
+                  .map((f) => (
+                    <button
+                      key={f.id}
+                      className={
+                        "sideRow" +
+                        (panel === "reader" && scope.feed === f.id
+                          ? " current"
+                          : "")
+                      }
+                      onClick={() => selectScope({ view: "all", feed: f.id })}
+                    >
+                      <Pin size={14} />
+                      <span>{f.name}</span>
+                      <small>{f.unread}</small>
+                    </button>
+                  ))}
+              </section>
+            )}
             <div className="sideHeading">
               <h2 className="eyebrow">Editions</h2>
             </div>
@@ -683,7 +729,17 @@ function App() {
           revision={revision}
           onOpen={openMatch}
         />
-        {panel === "search" ? null : panel === "catalog" ? (
+        {panel === "home" ? (
+          <FrontPage
+            revision={revision}
+            onBrowse={browseLibrary}
+            onImport={() => file.current?.click()}
+            onRead={(s) => {
+              selectScope({ view: "all", feed: s.feed });
+              void pick({ id: s.id, isRead: false });
+            }}
+          />
+        ) : panel === "search" ? null : panel === "catalog" ? (
           <FeedLibrary
             target={channelTarget}
             feeds={lib.feeds}
@@ -759,6 +815,23 @@ function App() {
                       : "Personal library"}
                 </div>
                 <h1>{label}</h1>
+                {source && !source.edition && (
+                  <button
+                    className="button plain"
+                    aria-pressed={source.pinned}
+                    onClick={() =>
+                      void invoke("set_feed_pin", {
+                        id: source.id,
+                        pinned: !source.pinned,
+                      })
+                        .then(refreshMeta)
+                        .catch((e) => setNotice(reason(e)))
+                    }
+                  >
+                    <Pin size={14} />
+                    {source.pinned ? "Unpin feed" : "Pin feed"}
+                  </button>
+                )}
                 <div className="search">
                   <Search size={15} />
                   <input

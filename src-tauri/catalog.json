@@ -2,36 +2,30 @@
   "checkedOn": "2026-12-07",
   "families": {
     "Technology": [
-      "AI and technology",
       "Technology",
+      "AI and technology",
       "Engineering blogs",
       "Emerging technology"
     ],
     "Health": [
       "Health",
-      "Psychology",
-      "Sexual health"
+      "Mind and brain"
     ],
     "Science": [
       "General science",
       "Biotechnology",
-      "Nanotechnology",
-      "Neuroscience",
       "Space"
     ]
   },
   "topics": [
-    "AI and technology",
     "Technology",
+    "AI and technology",
     "Engineering blogs",
     "Emerging technology",
     "Health",
-    "Psychology",
-    "Sexual health",
+    "Mind and brain",
     "General science",
     "Biotechnology",
-    "Nanotechnology",
-    "Neuroscience",
     "Space"
   ],
   "channels": [
@@ -49,7 +43,7 @@
       "url": "https://arstechnica.com/feed/",
       "format": "RSS",
       "topics": [
-        "AI and technology"
+        "Technology"
       ],
       "newestItem": "2026-12-07"
     },
@@ -69,15 +63,6 @@
       "topics": [
         "AI and technology"
       ],
-      "newestItem": "2026-12-03"
-    },
-    {
-      "title": "NVIDIA Technical Blog",
-      "url": "https://developer.nvidia.com/blog/feed/",
-      "format": "Atom",
-      "topics": [
-        "AI and technology"
-      ],
       "newestItem": "2026-12-07"
     },
     {
@@ -85,7 +70,7 @@
       "url": "https://www.theverge.com/rss/tech/index.xml",
       "format": "Atom",
       "topics": [
-        "AI and technology"
+        "Technology"
       ],
       "newestItem": "2026-12-07"
     },
@@ -103,7 +88,7 @@
       "url": "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&query=(tag:software+AND+tag:%22ai+and+ml%22)",
       "format": "RSS",
       "topics": [
-        "AI and technology"
+        "Technology"
       ],
       "newestItem": "2026-12-04"
     },
@@ -114,7 +99,7 @@
       "topics": [
         "Biotechnology"
       ],
-      "newestItem": "2026-12-05"
+      "newestItem": "2026-12-04"
     },
     {
       "title": "Biotechnology News -- ScienceDaily",
@@ -151,15 +136,6 @@
         "Biotechnology"
       ],
       "newestItem": "2026-11-27"
-    },
-    {
-      "title": "Nature Biotechnology",
-      "url": "https://www.nature.com/nbt.rss",
-      "format": "RDF",
-      "topics": [
-        "Biotechnology"
-      ],
-      "newestItem": "2026-12-03"
     },
     {
       "title": "PLOS Computational Biology: New Articles",
@@ -202,8 +178,7 @@
       "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
       "format": "RSS",
       "topics": [
-        "Emerging technology",
-        "Technology"
+        "AI and technology"
       ],
       "newestItem": "2026-12-02"
     },
@@ -212,9 +187,7 @@
       "url": "https://www.azonano.com/syndication.axd",
       "format": "RSS",
       "topics": [
-        "Emerging technology",
-        "Nanotechnology",
-        "Technology"
+        "Emerging technology"
       ],
       "newestItem": "2026-12-04"
     },
@@ -223,20 +196,7 @@
       "url": "https://www.nanowerk.com/nwfeed.xml",
       "format": "RSS",
       "topics": [
-        "Emerging technology",
-        "Nanotechnology",
-        "Technology"
-      ],
-      "newestItem": "2026-12-07"
-    },
-    {
-      "title": "Nanowerk Nanotechnology Research News",
-      "url": "https://www.nanowerk.com/nwfeedres.xml",
-      "format": "RSS",
-      "topics": [
-        "Emerging technology",
-        "Nanotechnology",
-        "Technology"
+        "Emerging technology"
       ],
       "newestItem": "2026-12-07"
     },
@@ -254,8 +214,7 @@
       "url": "http://feeds.feedburner.com/blogspot/wCeDd",
       "format": "Atom",
       "topics": [
-        "Emerging technology",
-        "Technology"
+        "AI and technology"
       ],
       "newestItem": "2026-07-11"
     },
@@ -264,8 +223,7 @@
       "url": "https://www.sciencedaily.com/rss/computers_math/robotics.xml",
       "format": "RSS",
       "topics": [
-        "Emerging technology",
-        "Technology"
+        "Emerging technology"
       ],
       "newestItem": "2026-12-05"
     },
@@ -429,7 +387,7 @@
       "topics": [
         "Health"
       ],
-      "newestItem": "2026-11-25"
+      "newestItem": "2026-11-24"
     },
     {
       "title": "NYT > Antidepressants",
@@ -526,7 +484,7 @@
       "url": "https://www.sciencedaily.com/rss/matter_energy/nanotechnology.xml",
       "format": "RSS",
       "topics": [
-        "Nanotechnology"
+        "Emerging technology"
       ],
       "newestItem": "2026-12-07"
     },
@@ -535,7 +493,7 @@
       "url": "https://www.psychologytoday.com/us/blog/beautiful-minds/feed",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
       "newestItem": "2026-10-12"
     },
@@ -544,7 +502,7 @@
       "url": "https://feeds.feedburner.com/Mindblog",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
       "newestItem": "2026-12-07"
     },
@@ -553,7 +511,7 @@
       "url": "http://www.iqscorner.com/feeds/posts/default?alt=rss",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
       "newestItem": "2026-11-19"
     },
@@ -562,7 +520,7 @@
       "url": "https://feeds.feedburner.com/LeftBrain/rightBrain?format=xml",
       "format": "Atom",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
       "newestItem": "2026-08-11"
     },
@@ -571,7 +529,7 @@
       "url": "https://www.sciencedaily.com/rss/mind_brain/memory.xml",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
       "newestItem": "2026-11-25"
     },
@@ -580,16 +538,16 @@
       "url": "https://www.sciencedaily.com/rss/mind_brain.xml",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
-      "newestItem": "2026-12-06"
+      "newestItem": "2026-12-05"
     },
     {
       "title": "NeuroLogica Blog",
       "url": "https://theness.com/neurologicablog/feed/",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
       "newestItem": "2026-12-07"
     },
@@ -598,16 +556,16 @@
       "url": "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
-      "newestItem": "2026-12-06"
+      "newestItem": "2026-12-05"
     },
     {
       "title": "Neuroscience News Updates",
       "url": "https://feeds.feedburner.com/neuroscience-rss-feeds-neuroscience-news",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
       "newestItem": "2026-12-07"
     },
@@ -616,8 +574,7 @@
       "url": "https://www.nimh.nih.gov/site-info/index-rss.atom",
       "format": "Atom",
       "topics": [
-        "Neuroscience",
-        "Psychology"
+        "Mind and brain"
       ],
       "newestItem": "2026-09-15"
     },
@@ -626,7 +583,7 @@
       "url": "https://neurocritic.blogspot.com/feeds/posts/default?alt=rss",
       "format": "RSS",
       "topics": [
-        "Neuroscience"
+        "Mind and brain"
       ],
       "newestItem": "2026-09-21"
     },
@@ -635,7 +592,7 @@
       "url": "https://www.spring.org.uk/feed",
       "format": "RSS",
       "topics": [
-        "Psychology"
+        "Mind and brain"
       ],
       "newestItem": "2026-12-07"
     },
@@ -644,7 +601,7 @@
       "url": "https://www.sciencedaily.com/rss/mind_brain/psychiatry.xml",
       "format": "RSS",
       "topics": [
-        "Psychology"
+        "Mind and brain"
       ],
       "newestItem": "2026-12-04"
     },
@@ -653,16 +610,16 @@
       "url": "https://www.sciencedaily.com/rss/mind_brain/psychology.xml",
       "format": "RSS",
       "topics": [
-        "Psychology"
+        "Mind and brain"
       ],
-      "newestItem": "2026-12-04"
+      "newestItem": "2026-12-03"
     },
     {
       "title": "Psychology Today: The Latest",
       "url": "https://www.psychologytoday.com/us/front/feed",
       "format": "RSS",
       "topics": [
-        "Psychology"
+        "Mind and brain"
       ],
       "newestItem": "2026-12-07"
     },
@@ -671,7 +628,7 @@
       "url": "https://news.google.com/rss/search?hl=en-US&gl=US&q=sexual+health&um=1&ie=UTF-8&ceid=US:en",
       "format": "RSS",
       "topics": [
-        "Sexual health"
+        "Health"
       ],
       "newestItem": "2026-12-07"
     },
@@ -680,7 +637,7 @@
       "url": "https://www.sciencedaily.com/rss/health_medicine/sexual_health.xml",
       "format": "RSS",
       "topics": [
-        "Sexual health"
+        "Health"
       ],
       "newestItem": "2026-12-07"
     },
@@ -741,15 +698,6 @@
     {
       "title": "Astronomy News -- ScienceDaily",
       "url": "https://www.sciencedaily.com/rss/space_time/astronomy.xml",
-      "format": "RSS",
-      "topics": [
-        "Space"
-      ],
-      "newestItem": "2026-12-07"
-    },
-    {
-      "title": "Astrophysics News -- ScienceDaily",
-      "url": "https://www.sciencedaily.com/rss/space_time/astrophysics.xml",
       "format": "RSS",
       "topics": [
         "Space"
@@ -901,15 +849,6 @@
       "newestItem": "2026-12-07"
     },
     {
-      "title": "Space & Time News -- ScienceDaily",
-      "url": "https://www.sciencedaily.com/rss/space_time.xml",
-      "format": "RSS",
-      "topics": [
-        "Space"
-      ],
-      "newestItem": "2026-12-07"
-    },
-    {
       "title": "Space Daily",
       "url": "https://spacedaily.com/feed/",
       "format": "RSS",
@@ -977,7 +916,7 @@
       "url": "https://www.spreaker.com/show/5634793/episodes/feed?show=dotnetrocks",
       "format": "RSS",
       "topics": [
-        "Technology"
+        "Engineering blogs"
       ],
       "newestItem": "2026-12-03"
     },
@@ -1049,7 +988,7 @@
       "url": "https://www.sciencedaily.com/rss/matter_energy/energy_technology.xml",
       "format": "RSS",
       "topics": [
-        "Technology"
+        "Emerging technology"
       ],
       "newestItem": "2026-12-05"
     },
@@ -1148,8 +1087,7 @@
       "url": "https://hunch.net/?feed=rss2",
       "format": "RSS",
       "topics": [
-        "Emerging technology",
-        "Technology"
+        "AI and technology"
       ],
       "newestItem": "2026-11-06"
     },
@@ -1167,7 +1105,7 @@
       "url": "https://feeds.feedburner.com/jquery",
       "format": "RSS",
       "topics": [
-        "Technology"
+        "Engineering blogs"
       ],
       "newestItem": "2026-11-17"
     },
@@ -1176,7 +1114,7 @@
       "url": "https://feeds.feedburner.com/oled-info",
       "format": "RSS",
       "topics": [
-        "Technology"
+        "Emerging technology"
       ],
       "newestItem": "2026-12-07"
     },
@@ -1185,16 +1123,16 @@
       "url": "https://www.sciencedaily.com/rss/computers_math/quantum_computers.xml",
       "format": "RSS",
       "topics": [
-        "Technology"
+        "Emerging technology"
       ],
-      "newestItem": "2026-11-24"
+      "newestItem": "2026-11-23"
     },
     {
       "title": "Robot Central",
       "url": "https://feeds.feedburner.com/RobotCentral",
       "format": "RSS",
       "topics": [
-        "Technology"
+        "Emerging technology"
       ],
       "newestItem": "2026-11-24"
     },
@@ -1203,7 +1141,7 @@
       "url": "https://www.ruby-lang.org/en/feeds/news.rss",
       "format": "RSS",
       "topics": [
-        "Technology"
+        "Engineering blogs"
       ],
       "newestItem": "2026-11-18"
     },
@@ -1214,7 +1152,7 @@
       "topics": [
         "Technology"
       ],
-      "newestItem": "2026-12-02"
+      "newestItem": "2026-12-01"
     },
     {
       "title": "Slashdot",
@@ -1239,8 +1177,7 @@
       "url": "https://techcrunch.com/feed/",
       "format": "RSS",
       "topics": [
-        "Technology",
-        "AI and technology"
+        "Technology"
       ],
       "newestItem": "2026-12-07"
     },
@@ -1288,6 +1225,971 @@
         "Technology"
       ],
       "newestItem": "2026-12-02"
+    },
+    {
+      "title": "Cloudflare",
+      "url": "https://blog.cloudflare.com/rss/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-03",
+      "format": "RSS"
+    },
+    {
+      "title": "Slack Engineering",
+      "url": "https://slack.engineering/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-07-14",
+      "format": "RSS"
+    },
+    {
+      "title": "Dropbox Tech",
+      "url": "https://dropbox.tech/feed",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-05",
+      "format": "RSS"
+    },
+    {
+      "title": "GitHub Engineering",
+      "url": "https://github.blog/engineering/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Meta Engineering",
+      "url": "https://engineering.fb.com/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Netflix TechBlog",
+      "url": "https://netflixtechblog.com/feed",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Mozilla Hacks",
+      "url": "https://hacks.mozilla.org/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-08-24",
+      "format": "RSS"
+    },
+    {
+      "title": "Go Blog",
+      "url": "https://go.dev/blog/feed.atom",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-10",
+      "format": "Atom"
+    },
+    {
+      "title": "Rust Blog",
+      "url": "https://blog.rust-lang.org/feed.xml",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-27",
+      "format": "Atom"
+    },
+    {
+      "title": "Kubernetes Blog",
+      "url": "https://kubernetes.io/feed.xml",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-01",
+      "format": "RSS"
+    },
+    {
+      "title": "WebKit",
+      "url": "https://webkit.org/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-18",
+      "format": "RSS"
+    },
+    {
+      "title": "Chromium Blog",
+      "url": "https://blog.chromium.org/feeds/posts/default",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-03-31",
+      "format": "Atom"
+    },
+    {
+      "title": "Martin Fowler",
+      "url": "https://martinfowler.com/feed.atom",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-05",
+      "format": "Atom"
+    },
+    {
+      "title": "AWS Architecture",
+      "url": "https://aws.amazon.com/blogs/architecture/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "PostgreSQL News",
+      "url": "https://www.postgresql.org/news.rss",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Microsoft .NET Blog",
+      "url": "https://devblogs.microsoft.com/dotnet/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "AWS Developer Tools",
+      "url": "https://aws.amazon.com/blogs/developer/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-19",
+      "format": "RSS"
+    },
+    {
+      "title": "JetBrains Platform",
+      "url": "https://blog.jetbrains.com/platform/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-30",
+      "format": "RSS"
+    },
+    {
+      "title": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "topics": [
+        "AI and technology",
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-05",
+      "format": "RSS"
+    },
+    {
+      "title": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-01",
+      "format": "RSS"
+    },
+    {
+      "title": "Machine Learning Mastery",
+      "url": "https://machinelearningmastery.com/feed/",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "The Gradient",
+      "url": "https://thegradient.pub/rss/",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-02-18",
+      "format": "RSS"
+    },
+    {
+      "title": "MIT News — AI",
+      "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "AWS Machine Learning",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-11-30",
+      "format": "RSS"
+    },
+    {
+      "title": "Google Research",
+      "url": "https://research.google/blog/rss/",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "RSS"
+    },
+    {
+      "title": "Simon Willison",
+      "url": "https://simonwillison.net/atom/everything/",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "Atom"
+    },
+    {
+      "title": "AI Trends — IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Science News",
+      "url": "https://www.sciencenews.org/feed",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Quanta Magazine",
+      "url": "https://www.quantamagazine.org/feed/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "ScienceAlert",
+      "url": "https://www.sciencealert.com/feed",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "New Scientist",
+      "url": "https://www.newscientist.com/feed/home/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Scientific American",
+      "url": "https://www.scientificamerican.com/platform/syndication/rss/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Phys.org",
+      "url": "https://phys.org/rss-feed/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Eos",
+      "url": "https://eos.org/feed",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "MIT News — Science",
+      "url": "https://news.mit.edu/rss/school/science",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Science News Explores",
+      "url": "https://www.snexplores.org/feed",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "The Conversation — Science",
+      "url": "https://theconversation.com/us/technology/articles.atom",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "Atom"
+    },
+    {
+      "title": "Smithsonian Science",
+      "url": "https://www.smithsonianmag.com/rss/science-nature/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-11-30",
+      "format": "RSS"
+    },
+    {
+      "title": "Live Science",
+      "url": "https://www.livescience.com/feeds/all",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "EarthSky",
+      "url": "https://earthsky.org/feed/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "The Transmitter",
+      "url": "https://www.thetransmitter.org/feed/",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "PsyPost",
+      "url": "https://www.psypost.org/feed/",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Labiotech",
+      "url": "https://www.labiotech.eu/feed/",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "The Niche",
+      "url": "https://ipscell.com/feed/",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-05",
+      "format": "RSS"
+    },
+    {
+      "title": "IEEE Spectrum Robotics",
+      "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-05",
+      "format": "RSS"
+    },
+    {
+      "title": "The Robot Report",
+      "url": "https://www.therobotreport.com/feed/",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Robohub",
+      "url": "https://robohub.org/feed/",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "RSS"
+    },
+    {
+      "title": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/feed/",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "The Quantum Insider",
+      "url": "https://thequantuminsider.com/feed/",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "3D Printing Industry",
+      "url": "https://3dprintingindustry.com/feed/",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Semiconductor Engineering",
+      "url": "https://semiengineering.com/feed/",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "IEEE Spectrum Semiconductors",
+      "url": "https://spectrum.ieee.org/feeds/topic/semiconductors.rss",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "RSS"
+    },
+    {
+      "title": "STAT",
+      "url": "https://www.statnews.com/feed/",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "KFF Health News",
+      "url": "https://kffhealthnews.org/feed/",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "PLOS Biology",
+      "url": "https://journals.plos.org/plosbiology/feed/atom",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "Atom"
+    },
+    {
+      "title": "PLOS Pathogens",
+      "url": "https://journals.plos.org/plospathogens/feed/atom",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "Atom"
+    },
+    {
+      "title": "PLOS One",
+      "url": "https://journals.plos.org/plosone/feed/atom",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "Atom"
+    },
+    {
+      "title": "PLOS Medicine",
+      "url": "https://journals.plos.org/plosmedicine/feed/atom",
+      "topics": [
+        "Health"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "Atom"
+    },
+    {
+      "title": "arXiv · Artificial intelligence",
+      "url": "https://rss.arxiv.org/rss/cs.AI",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Machine learning",
+      "url": "https://rss.arxiv.org/rss/cs.LG",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Language processing",
+      "url": "https://rss.arxiv.org/rss/cs.CL",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Computer vision",
+      "url": "https://rss.arxiv.org/rss/cs.CV",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Quantum physics",
+      "url": "https://rss.arxiv.org/rss/quant-ph",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Robotics",
+      "url": "https://rss.arxiv.org/rss/cs.RO",
+      "topics": [
+        "Emerging technology",
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Materials science",
+      "url": "https://rss.arxiv.org/rss/cond-mat.mtrl-sci",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Genomics",
+      "url": "https://rss.arxiv.org/rss/q-bio.GN",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Biomolecules",
+      "url": "https://rss.arxiv.org/rss/q-bio.BM",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Quantitative methods in biology",
+      "url": "https://rss.arxiv.org/rss/q-bio.QM",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "arXiv · Neurons and cognition",
+      "url": "https://rss.arxiv.org/rss/q-bio.NC",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Scientific Reports",
+      "url": "https://www.nature.com/srep.rss",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RDF"
+    },
+    {
+      "title": "Nature Materials",
+      "url": "https://www.nature.com/nmat.rss",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RDF"
+    },
+    {
+      "title": "Spotify Engineering",
+      "url": "https://engineering.atspotify.com/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-27",
+      "format": "RSS"
+    },
+    {
+      "title": "Docker Blog",
+      "url": "https://www.docker.com/blog/feed/",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Shopify Engineering",
+      "url": "https://shopify.engineering/blog.atom",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "Atom"
+    },
+    {
+      "title": "Python Insider",
+      "url": "https://blog.python.org/feeds/posts/default",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-11-16",
+      "format": "RSS"
+    },
+    {
+      "title": "Web.dev",
+      "url": "https://web.dev/static/blog/feed.xml",
+      "topics": [
+        "Engineering blogs"
+      ],
+      "newestItem": "2026-10-02",
+      "format": "RSS"
+    },
+    {
+      "title": "AGU blogs",
+      "url": "https://blogs.agu.org/feed/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-02",
+      "format": "RSS"
+    },
+    {
+      "title": "eLife · Biochemistry Chemical Biology",
+      "url": "https://elifesciences.org/rss/subject/biochemistry-chemical-biology.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "eLife · Cell Biology",
+      "url": "https://elifesciences.org/rss/subject/cell-biology.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "eLife · Genetics Genomics",
+      "url": "https://elifesciences.org/rss/subject/genetics-genomics.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "RSS"
+    },
+    {
+      "title": "eLife · Microbiology Infectious Disease",
+      "url": "https://elifesciences.org/rss/subject/microbiology-infectious-disease.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "eLife · Neuroscience",
+      "url": "https://elifesciences.org/rss/subject/neuroscience.xml",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Knowable Magazine",
+      "url": "https://knowablemagazine.org/rss",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-02",
+      "format": "RSS"
+    },
+    {
+      "title": "Chemistry World",
+      "url": "https://www.chemistryworld.com/413.rss",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Physics World",
+      "url": "https://physicsworld.com/feed/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Undark",
+      "url": "https://undark.org/feed/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-11-27",
+      "format": "RSS"
+    },
+    {
+      "title": "IEEE Spectrum Energy",
+      "url": "https://spectrum.ieee.org/feeds/topic/energy.rss",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-01",
+      "format": "RSS"
+    },
+    {
+      "title": "eLife · Computational and Systems Biology",
+      "url": "https://elifesciences.org/rss/subject/computational-systems-biology.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Child Psychology Research — ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/child_psychology.xml",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-03",
+      "format": "RSS"
+    },
+    {
+      "title": "Apple Machine Learning Research",
+      "url": "https://machinelearning.apple.com/rss.xml",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "PyTorch Blog",
+      "url": "https://pytorch.org/blog/feed.xml",
+      "topics": [
+        "AI and technology"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "RSS"
+    },
+    {
+      "title": "Nautilus",
+      "url": "https://nautil.us/feed/",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Chemical & Engineering News",
+      "url": "https://cen.acs.org/feeds/rss/latestnews.xml",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "The Skeptics’ Guide to the Universe",
+      "url": "https://www.theskepticsguide.org/feed/rss.aspx",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-05",
+      "format": "RSS"
+    },
+    {
+      "title": "The Conversation — Environment",
+      "url": "https://theconversation.com/us/environment/articles.atom",
+      "topics": [
+        "General science"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "Atom"
+    },
+    {
+      "title": "eLife · Chromosomes and Gene Expression",
+      "url": "https://elifesciences.org/rss/subject/chromosomes-gene-expression.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "RSS"
+    },
+    {
+      "title": "eLife · Structural Biology",
+      "url": "https://elifesciences.org/rss/subject/structural-biology-molecular-biophysics.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "Cell Biology News — ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/plants_animals/cell_biology.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-12-03",
+      "format": "RSS"
+    },
+    {
+      "title": "Genetic Engineering News — ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/plants_animals/genetically_modified.xml",
+      "topics": [
+        "Biotechnology"
+      ],
+      "newestItem": "2026-11-29",
+      "format": "RSS"
+    },
+    {
+      "title": "eNeuro",
+      "url": "https://www.eneuro.org/rss/current.xml",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "RDF"
+    },
+    {
+      "title": "Social Psychology — ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/social_psychology.xml",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-03",
+      "format": "RSS"
+    },
+    {
+      "title": "Perception — ScienceDaily",
+      "url": "https://www.sciencedaily.com/rss/mind_brain/perception.xml",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-04",
+      "format": "RSS"
+    },
+    {
+      "title": "The Mental Elf",
+      "url": "https://www.nationalelfservice.net/mental-health/feed/",
+      "topics": [
+        "Mind and brain"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "IEEE Spectrum Aerospace",
+      "url": "https://spectrum.ieee.org/feeds/topic/aerospace.rss",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
+    },
+    {
+      "title": "CleanTechnica",
+      "url": "https://cleantechnica.com/feed/",
+      "topics": [
+        "Emerging technology"
+      ],
+      "newestItem": "2026-12-07",
+      "format": "RSS"
     }
   ]
 }

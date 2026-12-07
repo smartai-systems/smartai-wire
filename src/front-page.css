@@ -1,0 +1,117 @@
+.frontPage {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: var(--paper);
+  padding: clamp(20px, 3vw, 48px);
+  color: var(--ink);
+}
+.frontPage header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 18px;
+}
+.frontPage h1 {
+  font: clamp(36px, 5vw, 66px)/1.1 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 8px 0;
+}
+.frontPage h2 {
+  font: 26px/1.1 var(--serif);
+  margin: 0 0 12px;
+}
+.frontPage p,
+.briefStats span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.briefStats {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.briefStats strong {
+  font: 26px var(--serif);
+}
+.briefActivity {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 0 0 0 auto;
+  align-self: center;
+}
+.briefActivity figcaption {
+  font-size: 12px;
+  color: var(--muted);
+}
+.briefColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 48px);
+  padding-top: 22px;
+}
+.briefColumns section {
+  margin-bottom: 30px;
+}
+.briefStories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.briefStories li,
+.briefGroup {
+  border-bottom: 1px solid var(--line);
+}
+.briefStories button {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  padding: 12px 2px;
+  text-align: left;
+  border: 0;
+  background: none;
+  font: 19px/1.25 var(--serif);
+  overflow-wrap: anywhere;
+}
+.briefStories button:hover,
+.briefGroup summary:hover {
+  background: #eef3e9;
+}
+.briefStories button span,
+.briefGroup small {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.briefGroup summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 13px 0;
+}
+.briefGroup summary small {
+  margin-left: auto;
+}
+.briefGroup .briefStories {
+  margin-left: 20px;
+}
+.briefGroup .briefStories button {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.briefEmpty {
+  padding: 36px 0;
+  max-width: 550px;
+}
+.briefEmpty h2 {
+  margin-top: 14px;
+}
+@media (max-width: 1000px) {
+  .briefColumns {
+    grid-template-columns: 1fr;
+  }
+}
