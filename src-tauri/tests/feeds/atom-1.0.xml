@@ -1,0 +1,7 @@
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://reader.example/">
+  <title>Field notes</title><id>urn:field:journal</id><updated>2025-06-01T00:00:00Z</updated>
+  <author><name>Field team</name></author>
+  <entry><id>urn:field:one</id><title>A field report</title><updated>2025-06-01T00:00:00Z</updated>
+    <link href="stories/one"/><summary>Details from the field.</summary>
+  </entry>
+</feed>

@@ -73,6 +73,8 @@ export function AddFeed({
         <div className="addressLine">
           <input
             id="source-address"
+            aria-describedby="source-formats"
+            inputMode="url"
             autoFocus
             autoComplete="off"
             spellCheck={false}
@@ -92,6 +94,7 @@ export function AddFeed({
             Find feeds
           </button>
         </div>
+        <small id="source-formats">RSS 0.91, 0.92 and 2.0 · Atom 1.0 · RDF/XML feeds, including RSS 1.0 and 1.1</small>
       </form>
       {pending && <p role="status">{pending}</p>}
       {error && <p role="alert">{error}</p>}

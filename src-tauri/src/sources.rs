@@ -30,21 +30,20 @@ fn normalize(raw: &str) -> Reply<Url> {
 }
 
 fn feed_candidate(bytes: &[u8], base: &Url, subscription: &Url) -> Option<Candidate> {
-    let feed = feed_rs::parser::Builder::new()
-        .base_uri(Some(base.as_str()))
-        .build()
-        .parse(bytes)
-        .ok()?;
-    let title = feed
-        .title
-        .map(|t| t.content)
-        .filter(|t| !t.trim().is_empty())
-        .unwrap_or_else(|| subscription.host_str().unwrap_or("Feed").into());
-    Some(Candidate {
+    content::with_feed(bytes, base, |feed, _| Candidate {
         url: subscription.to_string(),
-        title,
+        title: feed_title(feed, subscription).to_owned(),
         topic: None,
     })
+    .ok()
+}
+
+fn feed_title<'a>(feed: &'a feed_rs::model::Feed, address: &'a Url) -> &'a str {
+    feed.title
+        .as_ref()
+        .map(|t| t.content.trim())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| address.host_str().unwrap_or("Feed"))
 }
 
 fn feed_mime(value: &str) -> bool {
@@ -105,9 +104,14 @@ fn page_links(bytes: &[u8], base: &Url) -> (Vec<Candidate>, Vec<Url>) {
         if anchor && label.is_empty() {
             label = el.text().collect::<Vec<_>>().join(" ").trim().to_owned();
         }
+        let is_feed_word = |w: &str| {
+            ["rss", "rdf", "atom"]
+                .iter()
+                .any(|x| w.eq_ignore_ascii_case(x))
+        };
         let feed_label = label
             .split(|c: char| !c.is_alphanumeric())
-            .any(|w| w.eq_ignore_ascii_case("rss") || w.eq_ignore_ascii_case("atom"));
+            .any(is_feed_word);
         let xml = path.ends_with(".xml");
         let filename = path.rsplit('/').next().unwrap_or("");
         let utility = filename.starts_with("sitemap")
@@ -115,8 +119,8 @@ fn page_links(bytes: &[u8], base: &Url) -> (Vec<Candidate>, Vec<Url>) {
             || filename.ends_with(".opml.xml");
         let feed_path = path
             .split('/')
-            .any(|part| matches!(part, "feed" | "feeds" | "rss" | "atom"))
-            || matches!(filename, "rss.xml" | "atom.xml" | "feed.xml");
+            .any(|part| matches!(part, "feed" | "feeds" | "rss" | "rdf" | "atom"))
+            || matches!(filename, "rss.xml" | "rdf.xml" | "atom.xml" | "feed.xml");
         // A directory can label a channel by topic and put “RSS” only in its icon.
         let marked_xml = xml
             && !utility
@@ -127,9 +131,7 @@ fn page_links(bytes: &[u8], base: &Url) -> (Vec<Candidate>, Vec<Url>) {
                         .iter()
                         .filter_map(|attr| child.attr(*attr))
                         .flat_map(|value| value.split(|c: char| !c.is_ascii_alphanumeric()))
-                        .any(|word| {
-                            word.eq_ignore_ascii_case("rss") || word.eq_ignore_ascii_case("atom")
-                        })
+                        .any(is_feed_word)
                 }));
         if (anchor || alternate) && (typed || marked_xml || extension) {
             if seen.insert(url.clone()) {
@@ -234,7 +236,10 @@ pub async fn discover_feeds(state: State<'_, Wire>, address: String) -> Reply<Ve
             return Ok(choices);
         }
     }
-    Err("No supported feed was found. Try the publisher’s direct RSS or Atom address.".into())
+    Err(
+        "No supported feed was found. Try the publisher’s direct RSS, Atom, or RDF feed address."
+            .into(),
+    )
 }
 
 fn same_public_page(site: &Url, input: &Url) -> bool {
@@ -258,10 +263,13 @@ pub async fn subscribe_address(
     let res = send_request(state.http.get(url.clone())).await?;
     let final_url = res.url().clone();
     let body = feed_body(res).await?;
-    let title = feed_candidate(&body, &final_url, &url)
-        .ok_or("This address did not return a supported feed.")?
-        .title;
-    let stories = content::rss(&body, &final_url, &title)?;
+    let (title, stories) = content::with_feed(&body, &final_url, |feed, doc| {
+        let title = feed_title(feed, &url);
+        (
+            title.to_owned(),
+            content::stories(feed, doc, &final_url, title),
+        )
+    })?;
     let mut db = state.db()?;
     store::subscribe_download(
         &mut db,
@@ -284,6 +292,89 @@ pub fn unsubscribe_feed(state: State<Wire>, id: i64) -> Reply<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    macro_rules! feed_format {
+        ($test:ident, $file:literal) => {
+            #[test]
+            fn $test() {
+                let bytes = include_bytes!(concat!("../tests/feeds/", $file, ".xml"));
+                // The user's input and the final response can both be extensionless.
+                let address = normalize("reader.example/subscribe?id=7").unwrap();
+                let base = normalize("reader.example/edition").unwrap();
+                let choice = feed_candidate(bytes, &base, &address).expect("direct feed discovery");
+                assert_eq!(choice.title, "Field notes");
+                assert_eq!(choice.url, address.as_str());
+                let stories = content::rss(bytes, &base, &choice.title).expect("subscription");
+                assert_eq!(stories.len(), 1);
+                let story = &stories[0];
+                assert_eq!(story.title, "A field report");
+                assert_eq!(story.body, "Details from the field.");
+                assert_eq!(story.publisher, choice.title);
+                assert_eq!(
+                    story.url.as_deref(),
+                    Some("https://reader.example/stories/one")
+                );
+                assert!(!story.key.is_empty());
+                assert_eq!(
+                    content::rss(bytes, &base, "Refresh").unwrap()[0].key,
+                    story.key
+                );
+            }
+        };
+    }
+
+    feed_format!(rss_091_with_netscape_doctype, "rss-0.91");
+    feed_format!(rss_092, "rss-0.92");
+    feed_format!(rss_20, "rss-2.0");
+    feed_format!(atom_10, "atom-1.0");
+    feed_format!(rdf_rss_10_sequence, "rss-1.0");
+    feed_format!(rdf_11_typed_descriptions, "rdf-1.1");
+    feed_format!(rdf_rss_11_collection, "rss-1.1");
+
+    #[test]
+    fn rdf_membership_orders_and_deduplicates_stories_and_keeps_xml_literals() {
+        let base = normalize("reader.example/journal").unwrap();
+        let xml = br#"<g:RDF xmlns:g="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:s="http://purl.org/rss/1.0/">
+          <s:channel s:title="Field notes"><s:items><g:Seq><g:li g:resource="urn:second"/><g:li g:resource="urn:first"/><g:li g:resource="urn:second"/></g:Seq></s:items></s:channel>
+          <s:item g:about="urn:first" s:title="First" s:link="/one"/>
+          <s:item g:about="urn:second" s:title="Second" s:link="/two"><s:description g:parseType="Literal"><p xmlns="http://www.w3.org/1999/xhtml">Dawn &amp; <b>dusk</b>.</p></s:description></s:item>
+        </g:RDF>"#;
+        assert_eq!(
+            feed_candidate(xml, &base, &base).unwrap().title,
+            "Field notes"
+        );
+        let stories = content::rss(xml, &base, "Field notes").unwrap();
+        assert_eq!(
+            stories.iter().map(|s| s.title.as_str()).collect::<Vec<_>>(),
+            ["Second", "First"]
+        );
+        assert_eq!(stories[0].body, "Dawn & dusk.");
+        assert_eq!(
+            stories[0].url.as_deref(),
+            Some("https://reader.example/two")
+        );
+    }
+
+    #[test]
+    fn discovery_from_websites_accepts_rdf_atom_and_rss_links_without_extensions() {
+        let base = normalize("reader.example").unwrap();
+        let (choices, hints) = page_links(
+            br#"<link rel="alternate" type="application/rdf+xml; charset=utf-8" href="/journal">
+            <link rel="alternate" type="application/atom+xml" href="/bulletin">
+            <link rel="alternate" type="application/rss+xml" href="/edition">
+            <a href="/channel?id=3">RDF 1.1</a>"#,
+            &base,
+        );
+        assert_eq!(
+            choices.iter().map(|c| c.url.as_str()).collect::<Vec<_>>(),
+            [
+                "https://reader.example/journal",
+                "https://reader.example/bulletin",
+                "https://reader.example/edition"
+            ]
+        );
+        assert_eq!(hints, [base.join("/channel?id=3").unwrap()]);
+    }
     #[test]
     fn federal_reserve_table_preserves_labels_resolves_links_and_omits_html_pages() {
         let html = br##"<table><tr><td><a href="/feeds/press_all.xml"><span class="icon icon-RSS icon__xs"></span> All Press Releases</a></td></tr>
@@ -357,8 +448,11 @@ mod tests {
             "<urlset><url><loc>https://example.org</loc></url></urlset>",
             "<opml><body/></opml>",
             "<html><title>RSS</title></html>",
+            r#"<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><r:Description r:about="urn:book"/></r:RDF>"#,
+            r#"<RDF xmlns="urn:unrelated"><channel><title>Wrong vocabulary</title></channel></RDF>"#,
         ] {
             assert!(feed_candidate(bad.as_bytes(), &url, &url).is_none());
+            assert!(content::rss(bad.as_bytes(), &url, "Not news").is_err());
         }
         for good in [
             r#"<feed xmlns="http://www.w3.org/2005/Atom"><id>urn:test</id><title>News</title><updated>2020-01-01T00:00:00Z</updated></feed>"#,

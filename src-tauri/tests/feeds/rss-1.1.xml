@@ -1,0 +1,6 @@
+<s:Channel xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:s="http://purl.org/net/rss1.1#" xml:base="https://reader.example/" r:about="journal">
+  <s:title>Field notes</s:title><s:link>https://reader.example/</s:link><s:description>Field journal</s:description>
+  <s:items r:parseType="Collection">
+    <s:item r:about="stories/one"><s:title>A field report</s:title><s:link>stories/one</s:link><s:description>Details from the field.</s:description></s:item>
+  </s:items>
+</s:Channel>

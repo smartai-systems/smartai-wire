@@ -1,0 +1,10 @@
+<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:s="http://purl.org/rss/1.0/" xml:base="https://reader.example/">
+  <r:Description r:about="journal"><r:type r:resource="http://purl.org/rss/1.0/channel"/>
+    <s:title>Field notes</s:title><s:link r:resource="/"/><s:description>Field journal</s:description>
+    <s:items><r:Seq><r:li r:resource="stories/one"/></r:Seq></s:items>
+  </r:Description>
+  <r:Description r:about="stories/one"><r:type r:resource="http://purl.org/rss/1.0/item"/>
+    <s:title>A field report</s:title><s:link r:resource="stories/one"/>
+    <s:description r:datatype="http://www.w3.org/2001/XMLSchema#string">Details from the field.</s:description>
+  </r:Description>
+</r:RDF>

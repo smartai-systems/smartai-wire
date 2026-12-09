@@ -4,6 +4,7 @@ mod catalog;
 mod content;
 mod export;
 mod metadata;
+mod rdf;
 mod semantic;
 mod sources;
 mod store;

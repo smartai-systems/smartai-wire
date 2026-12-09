@@ -1,0 +1,6 @@
+<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/">
+  <channel r:about="https://reader.example/"><title>Field notes</title><link>https://reader.example/</link><description>Field journal</description>
+    <items><r:Seq><r:li r:resource="https://reader.example/stories/one"/></r:Seq></items>
+  </channel>
+  <item r:about="https://reader.example/stories/one"><title>A field report</title><link>https://reader.example/stories/one</link><description>Details from the field.</description></item>
+</r:RDF>

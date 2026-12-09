@@ -151,7 +151,21 @@ pub(crate) fn plain_text(input: &str) -> String {
     blocks.join("\n\n").chars().take(180_000).collect()
 }
 
-pub fn rss(bytes: &[u8], final_url: &Url, feed_name: &str) -> Result<Vec<Story>, String> {
+fn decode_xml(bytes: &[u8]) -> Option<std::borrow::Cow<'_, str>> {
+    let mut reader = quick_xml::Reader::from_reader(bytes);
+    let _ = reader.read_event();
+    reader.decoder().decode(bytes).ok()
+}
+
+pub fn with_feed<T>(
+    bytes: &[u8],
+    final_url: &Url,
+    read: impl FnOnce(&feed_rs::model::Feed, Option<&roxmltree::Document>) -> T,
+) -> Result<T, String> {
+    let decoded = decode_xml(bytes);
+    let doc = decoded
+        .as_deref()
+        .and_then(|s| roxmltree::Document::parse(s.trim_start_matches('\u{feff}')).ok());
     let parser = feed_rs::parser::Builder::new()
         .base_uri(Some(final_url.as_str()))
         .id_generator(|links, title, base| {
@@ -170,24 +184,42 @@ pub fn rss(bytes: &[u8], final_url: &Url, feed_name: &str) -> Result<Vec<Story>,
             }
         })
         .build();
+    let rdf = doc
+        .as_ref()
+        .map(roxmltree::Document::root_element)
+        .filter(|root| crate::rdf::is_root(*root));
+    let normalized = rdf
+        .map(|root| crate::rdf::feed_xml(root, final_url))
+        .transpose()?;
     let feed = parser
-        .parse(bytes)
-        .map_err(|_| "This address did not return a readable RSS or Atom feed.".to_owned())?;
+        .parse(normalized.as_ref().map_or(bytes, |xml| xml.as_bytes()))
+        .map_err(|_| "This address did not return a readable RSS, Atom, or RDF feed.".to_owned())?;
+    if matches!(feed.feed_type, feed_rs::model::FeedType::RSS1) && rdf.is_none() {
+        return Err("This address did not return an RDF/XML feed with an RSS channel.".into());
+    }
+    Ok(read(&feed, doc.as_ref()))
+}
+
+pub fn rss(bytes: &[u8], final_url: &Url, feed_name: &str) -> Result<Vec<Story>, String> {
+    with_feed(bytes, final_url, |feed, doc| {
+        stories(feed, doc, final_url, feed_name)
+    })
+}
+
+pub fn stories(
+    feed: &feed_rs::model::Feed,
+    doc: Option<&roxmltree::Document>,
+    final_url: &Url,
+    feed_name: &str,
+) -> Vec<Story> {
     let publisher = feed
         .title
         .as_ref()
         .map(|t| t.content.trim())
         .filter(|s| !s.is_empty())
         .unwrap_or(feed_name);
-    let mut reader = quick_xml::Reader::from_reader(bytes);
-    let _ = reader.read_event();
-    let decoded = reader.decoder().decode(bytes).ok();
-    let doc = decoded
-        .as_deref()
-        .and_then(|s| roxmltree::Document::parse(s.trim_start_matches('\u{feff}')).ok());
-    let source = crate::metadata::Source::new(doc.as_ref(), final_url);
-    Ok(feed
-        .entries
+    let source = crate::metadata::Source::new(doc, final_url);
+    feed.entries
         .iter()
         .take(1000)
         .filter(|entry| !entry.id.is_empty())
@@ -227,7 +259,7 @@ pub fn rss(bytes: &[u8], final_url: &Url, feed_name: &str) -> Result<Vec<Story>,
                 .filter(|t| !t.is_empty())
                 .unwrap_or_else(|| "Untitled story".into());
             Story {
-                metadata: source.metadata(&feed, entry, link.as_deref(), final_url),
+                metadata: source.metadata(feed, entry, link.as_deref(), final_url),
                 key: entry.id.clone(),
                 title,
                 url: link,
@@ -237,7 +269,7 @@ pub fn rss(bytes: &[u8], final_url: &Url, feed_name: &str) -> Result<Vec<Story>,
                 kind: "Feed story".into(),
             }
         })
-        .collect())
+        .collect()
 }
 
 #[derive(Deserialize)]

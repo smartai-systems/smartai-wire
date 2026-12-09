@@ -1,4 +1,7 @@
-use crate::content::web_url;
+use crate::{
+    content::web_url,
+    rdf::{self, RDF, RSS1, RSS11},
+};
 use feed_rs::model::{Category, Entry, Feed};
 use roxmltree::{Document, Node};
 use scraper::{Html, Selector};
@@ -8,9 +11,7 @@ use std::sync::LazyLock;
 use url::Url;
 
 const MR: &str = "http://search.yahoo.com/mrss/";
-const RDF: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 const ATOM: &str = "http://www.w3.org/2005/Atom";
-const RSS1: &str = "http://purl.org/rss/1.0/";
 const ENC: &str = "http://purl.oclc.org/net/rss_2.0/enc#";
 const XML: &str = "http://www.w3.org/XML/1998/namespace";
 
@@ -65,9 +66,9 @@ fn named(n: Node, ns: &str, name: &str) -> bool {
 fn standard(n: Node, name: &str) -> bool {
     n.is_element()
         && n.tag_name().name() == name
-        && matches!(n.tag_name().namespace(), None | Some(ATOM | RSS1))
+        && matches!(n.tag_name().namespace(), None | Some(ATOM | RSS1 | RSS11))
 }
-fn resolve(n: Node, raw: &str, base: &Url) -> Option<String> {
+pub(crate) fn resolve(n: Node, raw: &str, base: &Url) -> Option<String> {
     if raw.trim().is_empty() {
         return None;
     }
@@ -179,24 +180,24 @@ impl<'a> Source<'a> {
         let mut nodes = HashMap::new();
         let root = doc.map(Document::root_element);
         let channel = root.and_then(|r| {
-            if standard(r, "feed") {
+            if rdf::is_root(r) {
+                rdf::channel(r)
+            } else if standard(r, "feed") {
                 Some(r)
             } else {
                 r.children().find(|c| standard(*c, "channel"))
             }
         });
-        if let Some(r) = root {
-            let container = if named(r, RDF, "RDF") {
-                Some(r)
+        if let (Some(r), Some(ch)) = (root, channel) {
+            let entries = if rdf::is_root(r) {
+                rdf::items(r, ch, base)
             } else {
-                channel
+                ch.children()
+                    .filter(|n| standard(*n, "item") || standard(*n, "entry"))
+                    .take(10000)
+                    .collect()
             };
-            for n in container
-                .into_iter()
-                .flat_map(|n| n.children())
-                .filter(|n| standard(*n, "item") || standard(*n, "entry"))
-                .take(10000)
-            {
+            for n in entries.into_iter().take(10000) {
                 let mut keys = Vec::new();
                 if let Some(id) = n.attribute((RDF, "about")) {
                     keys.push(format!("id:{id}"));
@@ -212,7 +213,13 @@ impl<'a> Source<'a> {
                     if standard(el, "link")
                         && el.attribute("rel").unwrap_or("alternate") == "alternate"
                     {
-                        if let Some(u) = resolve(el, el.attribute("href").unwrap_or(val), base) {
+                        if let Some(u) = resolve(
+                            el,
+                            el.attribute("href")
+                                .or(el.attribute((RDF, "resource")))
+                                .unwrap_or(val),
+                            base,
+                        ) {
                             keys.push(format!("url:{u}"))
                         }
                     }

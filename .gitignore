@@ -29,6 +29,9 @@
 !/src-tauri/catalog.json
 !/src-tauri/src/
 !/src-tauri/src/*.rs
+!/src-tauri/tests/
+!/src-tauri/tests/feeds/
+!/src-tauri/tests/feeds/*.xml
 !/src-tauri/capabilities/
 !/src-tauri/capabilities/default.json
 !/src-tauri/icons/

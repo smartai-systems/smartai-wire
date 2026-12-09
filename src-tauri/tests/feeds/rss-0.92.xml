@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<rss version="0.92">
+  <channel>
+    <title>Field notes</title><link>https://reader.example/</link><description>Field journal</description><language>en</language>
+    <item><title>A field report</title><link>https://reader.example/stories/one</link><description>Details from the field.</description><enclosure url="https://reader.example/one.mp3" length="1234" type="audio/mpeg"/></item>
+  </channel>
+</rss>
