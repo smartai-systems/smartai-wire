@@ -2,5 +2,5 @@
   "identifier": "main-window",
   "description": "Local reader window",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["reader-commands"]
 }

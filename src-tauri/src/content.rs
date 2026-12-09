@@ -25,14 +25,23 @@ pub struct Story {
 }
 
 pub fn web_url(raw: &str, base: Option<&Url>) -> Option<Url> {
+    if raw.len() > crate::security::MAX_URL_BYTES || raw.chars().any(char::is_control) {
+        return None;
+    }
     let url = Url::options().base_url(base).parse(raw.trim()).ok()?;
-    (matches!(url.scheme(), "https" | "http") && url.has_host()).then_some(url)
+    (matches!(url.scheme(), "https" | "http")
+        && url.has_host()
+        && url.username().is_empty()
+        && url.password().is_none()
+        && url.as_str().len() <= crate::security::MAX_URL_BYTES)
+        .then_some(url)
 }
 
 pub fn opml(xml: &str) -> Result<(Vec<Subscription>, usize), String> {
     if xml.len() > 8_000_000 {
         return Err("This OPML file exceeds 8 MB.".into());
     }
+    crate::security::check_xml(xml.trim_start_matches('\u{feff}'))?;
     let doc = roxmltree::Document::parse(xml.trim_start_matches('\u{feff}'))
         .map_err(|e| format!("Cannot read this OPML file: {e}"))?;
     let root = doc.root_element();
@@ -58,6 +67,7 @@ pub fn opml(xml: &str) -> Result<(Vec<Subscription>, usize), String> {
     };
     let mut feeds = Vec::new();
     let mut skipped = 0;
+    let mut expanded_bytes = 0usize;
     for n in body.unwrap().descendants().filter(|n| outline(*n)) {
         let Some(raw) = attribute(n, "xmlUrl") else {
             if attribute(n, "type")
@@ -71,6 +81,9 @@ pub fn opml(xml: &str) -> Result<(Vec<Subscription>, usize), String> {
             skipped += 1;
             continue;
         };
+        if feeds.len() >= 10_000 {
+            return Err("Import at most 10,000 feeds at a time.".into());
+        }
         url.set_fragment(None);
         let mut folder: Vec<String> = n
             .ancestors()
@@ -86,6 +99,11 @@ pub fn opml(xml: &str) -> Result<(Vec<Subscription>, usize), String> {
         } else {
             title
         };
+        expanded_bytes +=
+            title.len() + url.as_str().len() + folder.iter().map(String::len).sum::<usize>();
+        if expanded_bytes > 8_000_000 {
+            return Err("Expanded OPML folder paths exceed the import limit.".into());
+        }
         feeds.push(Subscription {
             url: url.to_string(),
             title,
@@ -100,8 +118,13 @@ pub fn opml(xml: &str) -> Result<(Vec<Subscription>, usize), String> {
     Ok((feeds, skipped))
 }
 
+pub(crate) fn html_fragment(input: &str) -> Html {
+    let end = input.floor_char_boundary(input.len().min(512_000));
+    Html::parse_fragment(&input[..end])
+}
+
 pub(crate) fn plain_text(input: &str) -> String {
-    let fragment = Html::parse_fragment(input);
+    let fragment = html_fragment(input);
     let mut blocks = Vec::new();
     let mut line = String::new();
     let flush = |s: &mut String, out: &mut Vec<String>| {
@@ -112,17 +135,26 @@ pub(crate) fn plain_text(input: &str) -> String {
         s.clear();
     };
     // Node traversal keeps inline text together and preserves paragraph boundaries.
+    let mut hidden = 0usize;
     for edge in fragment.tree.root().traverse() {
         use ego_tree::iter::Edge;
         let (n, open) = match edge {
             Edge::Open(n) => (n, true),
             Edge::Close(n) => (n, false),
         };
-        if n.ancestors().any(|a| {
-            a.value()
-                .as_element()
-                .is_some_and(|e| matches!(e.name(), "script" | "style" | "noscript" | "template"))
+        if n.value().as_element().is_some_and(|e| {
+            matches!(
+                e.name(),
+                "script" | "style" | "noscript" | "template" | "iframe" | "object"
+            )
         }) {
+            if open {
+                hidden += 1
+            } else {
+                hidden -= 1
+            }
+        }
+        if hidden > 0 {
             continue;
         }
         match n.value() {
@@ -162,7 +194,18 @@ pub fn with_feed<T>(
     final_url: &Url,
     read: impl FnOnce(&feed_rs::model::Feed, Option<&roxmltree::Document>) -> T,
 ) -> Result<T, String> {
+    if bytes.len() > crate::security::MAX_FEED_BYTES {
+        return Err("Feed exceeds the 12 MB limit.".into());
+    }
     let decoded = decode_xml(bytes);
+    let source = decoded
+        .as_deref()
+        .ok_or("Could not decode the feed text.")?
+        .trim_start_matches('\u{feff}')
+        .trim_start();
+    if !source.starts_with('{') {
+        crate::security::check_xml(source)?;
+    }
     let doc = decoded
         .as_deref()
         .and_then(|s| roxmltree::Document::parse(s.trim_start_matches('\u{feff}')).ok());

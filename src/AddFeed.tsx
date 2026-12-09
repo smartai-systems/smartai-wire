@@ -75,6 +75,7 @@ export function AddFeed({
             id="source-address"
             aria-describedby="source-formats"
             inputMode="url"
+            maxLength={8192}
             autoFocus
             autoComplete="off"
             spellCheck={false}

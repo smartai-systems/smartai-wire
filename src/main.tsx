@@ -1000,6 +1000,7 @@ function App() {
                     }}
                     title="Type #topic and press Enter to filter by an exact topic"
                     placeholder="Search stories or #topic ↵"
+                    maxLength={2048}
                     aria-label="Search stories"
                   />
                   {search ? (

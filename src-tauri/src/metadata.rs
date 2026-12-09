@@ -4,7 +4,7 @@ use crate::{
 };
 use feed_rs::model::{Category, Entry, Feed};
 use roxmltree::{Document, Node};
-use scraper::{Html, Selector};
+use scraper::Selector;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
@@ -106,7 +106,7 @@ fn inline_images(html: &str, base: &Url) -> Vec<Asset> {
     static IMAGES: LazyLock<Selector> = LazyLock::new(|| Selector::parse("img[src]").unwrap());
     static CAPTION: LazyLock<Selector> = LazyLock::new(|| Selector::parse("figcaption").unwrap());
     static LINKS: LazyLock<Selector> = LazyLock::new(|| Selector::parse("a[href]").unwrap());
-    let fragment = Html::parse_fragment(html);
+    let fragment = crate::content::html_fragment(html);
     let mut out = Vec::new();
     for image in fragment.select(&IMAGES) {
         if ["height", "width"].iter().any(|k| {

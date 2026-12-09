@@ -194,6 +194,8 @@ Choose **Sources → Export feeds** for subscriptions, or **Feed library → Exp
 
 ## Data and source
 
+Wire treats publisher content as untrusted. See the [desktop security review](SECURITY.md) for the reader’s navigation, network, preview and local-storage boundaries.
+
 In the current source build, choose **Refresh** to collect publisher media and topics for existing subscriptions. The **Auto-load media** switch in the top bar starts on. Publisher images load at their natural size and shrink to fit narrower panes. Audio and video players load metadata and wait for you to press play. Turn the switch off to load individual media manually. The caption shows available credits, rights notices, and license links. Story text, topic labels, and attribution stay in the local library for offline reading. Media playback requires access to the media host.
 
 Click a story or channel topic to filter downloaded stories. You can also enter an exact topic such as `#Space science` in **Search stories** and press Enter. Enter ordinary search terms with the chip active to narrow the results further. Click the × on the chip to clear it.

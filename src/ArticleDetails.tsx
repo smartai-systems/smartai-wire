@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { PublisherLink } from "./PublisherLink";
+import { convertFileSrc } from "@tauri-apps/api/core";
+import { PublisherLink, publisherUrl } from "./PublisherLink";
 import { useAutoLoadMedia } from "./MediaPreference";
 import "./article-details.css";
 
@@ -29,7 +30,12 @@ function MediaFigure({ asset, autoLoad }: { asset: Asset; autoLoad: boolean }) {
   const [state, setState] = useState<"idle" | "loading" | "failed">(
     autoLoad ? "loading" : "idle",
   );
-  const host = new URL(asset.url).hostname;
+  const source = publisherUrl(asset.url);
+  if (!source) return null;
+  const host = source.hostname;
+  const preview = new URL(convertFileSrc("preview", "wire-media"));
+  preview.searchParams.set("kind", asset.kind);
+  preview.searchParams.set("url", source.href);
   const name =
     asset.title ||
     {
@@ -45,14 +51,14 @@ function MediaFigure({ asset, autoLoad }: { asset: Asset; autoLoad: boolean }) {
         (state === "loading" ? (
           asset.kind === "image" ? (
             <img
-              src={asset.url}
+              src={preview.href}
               alt={name}
               referrerPolicy="no-referrer"
               onError={fail}
             />
           ) : asset.kind === "audio" ? (
             <audio
-              src={asset.url}
+              src={preview.href}
               controls
               preload="metadata"
               aria-label={name}
@@ -60,7 +66,7 @@ function MediaFigure({ asset, autoLoad }: { asset: Asset; autoLoad: boolean }) {
             />
           ) : (
             <video
-              src={asset.url}
+              src={preview.href}
               controls
               playsInline
               preload="metadata"

@@ -7,8 +7,15 @@ use std::path::Path;
 type DbResult<T> = rusqlite::Result<T>;
 pub const PAGE: usize = 60;
 
+pub fn protect_connection(db: &Connection) -> DbResult<()> {
+    db.set_db_config(rusqlite::config::DbConfig::SQLITE_DBCONFIG_DEFENSIVE, true)?;
+    db.pragma_update(None, "trusted_schema", false)?;
+    Ok(())
+}
+
 pub fn open(path: &Path) -> DbResult<Connection> {
     let mut db = Connection::open(path)?;
+    protect_connection(&db)?;
     db.busy_timeout(std::time::Duration::from_secs(10))?;
     db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
       CREATE TABLE IF NOT EXISTS feed(
@@ -240,7 +247,8 @@ pub fn list(
         _ => "f.enabled AND s.in_edition",
     };
     let terms: Vec<_> = search
-        .split_whitespace()
+        .split(|c: char| c.is_whitespace() || c.is_control())
+        .filter(|s| !s.is_empty())
         .take(16)
         .map(|w| {
             format!(
@@ -257,15 +265,14 @@ pub fn list(
         .push_str(" ORDER BY COALESCE(s.published,s.first_seen) DESC,s.id DESC LIMIT ?2 OFFSET ?3");
     let mut stmt = db.prepare(&query)?;
     let tag = tag.map(|s| s.trim().to_lowercase());
+    let limit = (PAGE + 1) as i64;
+    let offset = i64::try_from(offset).unwrap_or(i64::MAX);
     let mut stories = if terms.is_empty() {
-        stmt.query_map(params![feed, PAGE + 1, offset, tag], card)?
+        stmt.query_map(params![feed, limit, offset, tag], card)?
             .collect::<DbResult<Vec<_>>>()?
     } else {
-        stmt.query_map(
-            params![feed, PAGE + 1, offset, tag, terms.join(" AND ")],
-            card,
-        )?
-        .collect::<DbResult<Vec<_>>>()?
+        stmt.query_map(params![feed, limit, offset, tag, terms.join(" AND ")], card)?
+            .collect::<DbResult<Vec<_>>>()?
     };
     let has_more = stories.len() > PAGE;
     stories.truncate(PAGE);
@@ -451,6 +458,38 @@ fn commit_in(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn search_treats_reader_text_and_tags_as_data() {
+        let mut db = open(Path::new(":memory:")).unwrap();
+        let url = url::Url::parse("https://publisher.example/feed").unwrap();
+        let mut stories = crate::content::rss(b"<rss version='2.0'><channel><title>Notes</title><item><title>Field guide</title><link>https://publisher.example/one</link></item><item><title>Other news</title><link>https://publisher.example/two</link></item></channel></rss>", &url, "Notes").unwrap();
+        stories[0]
+            .metadata
+            .story_tags
+            .push("Editor's choice".into());
+        let feed = Subscription {
+            url: url.to_string(),
+            title: "Editor's news".into(),
+            folder: vec![],
+        };
+        subscribe_download(&mut db, feed, &stories).unwrap();
+        assert!(list(&db, "all", None, "field OR other", None, 0)
+            .unwrap()
+            .stories
+            .is_empty());
+        assert_eq!(
+            list(&db, "all", None, "\"field\"", Some("Editor's choice"), 0)
+                .unwrap()
+                .stories
+                .len(),
+            1
+        );
+        assert_eq!(
+            list(&db, "all", None, "", None, 0).unwrap().stories.len(),
+            2
+        );
+    }
 
     #[test]
     fn unsubscribe_and_resubscribe_preserve_saved_and_reject_stale_refresh() {

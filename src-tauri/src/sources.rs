@@ -15,6 +15,9 @@ pub struct Candidate {
 }
 
 fn normalize(raw: &str) -> Reply<Url> {
+    if raw.len() > crate::security::MAX_URL_BYTES {
+        return Err("Feed address is too long.".into());
+    }
     let raw = raw.trim();
     if raw.is_empty() || raw.chars().any(char::is_whitespace) {
         return Err("Enter a feed or website address.".into());
@@ -76,6 +79,9 @@ fn page_links(bytes: &[u8], base: &Url) -> (Vec<Candidate>, Vec<Url>) {
     let mut hints = Vec::new();
     let icons = Selector::parse("[class], [alt], [aria-label], use").unwrap();
     for el in doc.select(&Selector::parse("link[href], a[href]").unwrap()) {
+        if choices.len() >= 2000 {
+            break;
+        }
         let href = el.attr("href").unwrap().trim();
         if href.is_empty() || href.starts_with('#') {
             continue;
@@ -84,6 +90,9 @@ fn page_links(bytes: &[u8], base: &Url) -> (Vec<Candidate>, Vec<Url>) {
             continue;
         };
         url.set_fragment(None);
+        if !crate::network::advertised_address(base, &url) {
+            continue;
+        }
         let typed = feed_mime(el.attr("type").unwrap_or(""));
         let alternate = el
             .attr("rel")
@@ -193,11 +202,22 @@ pub async fn discover_feeds(state: State<'_, Wire>, address: String) -> Reply<Ve
             topic: channel.topics.first().cloned(),
         }]);
     }
-    let res = send_request(state.http.get(url.clone())).await?;
+    let res = send_request(state.http.get(&url)?).await?;
     let base = res.url().clone();
+    let declared_feed = res
+        .headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(feed_mime);
     let body = feed_body(res).await?;
     if let Some(feed) = feed_candidate(&body, &base, &url) {
         return Ok(vec![feed]);
+    }
+    if declared_feed {
+        return Err("The publisher returned an unreadable or unsupported feed.".into());
+    }
+    if body.len() > 2_000_000 {
+        return Err("This page is too large for discovery. Enter the direct feed URL.".into());
     }
     let (mut choices, hints) = page_links(&body, &base);
     let deadline = Instant::now() + Duration::from_secs(12);
@@ -216,7 +236,7 @@ pub async fn discover_feeds(state: State<'_, Wire>, address: String) -> Reply<Ve
             }
             let request = state
                 .http
-                .get(address.clone())
+                .get(&address)?
                 .timeout(remaining.min(Duration::from_secs(5)));
             let Ok(res) = send_request(request).await else {
                 continue;
@@ -260,7 +280,7 @@ pub async fn subscribe_address(
     address: String,
 ) -> Reply<store::ImportReport> {
     let url = normalize(&address)?;
-    let res = send_request(state.http.get(url.clone())).await?;
+    let res = send_request(state.http.get(&url)?).await?;
     let final_url = res.url().clone();
     let body = feed_body(res).await?;
     let (title, stories) = content::with_feed(&body, &final_url, |feed, doc| {

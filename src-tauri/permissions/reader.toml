@@ -1,0 +1,10 @@
+[[permission]]
+identifier = "reader-commands"
+description = "Wire operations for the local main reader window."
+commands.allow = [
+    "library", "set_feed_pin", "local_briefing", "feed_catalog", "semantic_search",
+    "discover_feeds", "subscribe_address", "unsubscribe_feed", "save_opml",
+    "subscribe_catalog", "preview_channel", "preview_opml", "import_opml",
+    "set_frontier", "list_stories", "get_story", "set_story_flags", "refresh_feed",
+    "open_original", "open_publisher", "open_feedback",
+]

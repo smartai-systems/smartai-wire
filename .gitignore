@@ -3,6 +3,7 @@
 *
 !/.gitignore
 !/README.md
+!/SECURITY.md
 !/LICENSE
 !/public/
 !/public/smartai-logo.png
@@ -34,6 +35,8 @@
 !/src-tauri/tests/feeds/*.xml
 !/src-tauri/capabilities/
 !/src-tauri/capabilities/default.json
+!/src-tauri/permissions/
+!/src-tauri/permissions/reader.toml
 !/src-tauri/icons/
 !/src-tauri/icons/icon.ico
 !/src-tauri/icons/icon.png

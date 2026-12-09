@@ -152,7 +152,7 @@ mod tests {
         )
         .unwrap();
         assert!(repeated.ids.contains(&existing) && !repeated.new_ids.contains(&existing));
-        let (name, folders): (String, usize) = db
+        let (name, folders): (String, i64) = db
             .query_row(
                 "SELECT name,(SELECT count(*) FROM folder WHERE feed=f.id) FROM feed f WHERE id=?",
                 [existing],
@@ -160,7 +160,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(name, "Personal title");
-        assert_eq!(folders, 1 + c.topics.len());
+        assert_eq!(folders, 1 + c.topics.len() as i64);
         assert!(catalog.subscriptions("unknown", None).is_err());
         assert!(catalog
             .subscriptions(&c.topics[0], Some("https://example.org/"))

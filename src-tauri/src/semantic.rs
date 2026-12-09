@@ -110,6 +110,7 @@ pub struct Index {
 impl Index {
     pub fn open(dir: &Path) -> Result<Self, String> {
         let db = Connection::open(dir.join("wire-semantic.sqlite3")).map_err(crate::explain)?;
+        crate::store::protect_connection(&db).map_err(crate::explain)?;
         db.busy_timeout(std::time::Duration::from_secs(10))
             .map_err(crate::explain)?;
         db.execute(
@@ -125,7 +126,9 @@ impl Index {
         db.create_scalar_function(
             "wire_similarity",
             2,
-            FunctionFlags::SQLITE_DETERMINISTIC | FunctionFlags::SQLITE_UTF8,
+            FunctionFlags::SQLITE_DETERMINISTIC
+                | FunctionFlags::SQLITE_UTF8
+                | FunctionFlags::SQLITE_DIRECTONLY,
             |ctx| {
                 let a = ctx.get_raw(0).as_blob()?;
                 let b = ctx.get_raw(1).as_blob()?;
@@ -432,7 +435,7 @@ mod tests {
                 .search(&catalog, "cardiac surgery", "story")
                 .unwrap();
             assert!(hits.iter().all(|h| h.key != "1"));
-            let cached: usize = reopened
+            let cached: i64 = reopened
                 .db
                 .query_row(
                     "SELECT count(*) FROM embedding WHERE kind='story'",

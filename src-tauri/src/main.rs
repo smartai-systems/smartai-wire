@@ -3,18 +3,20 @@ mod briefing;
 mod catalog;
 mod content;
 mod export;
+mod media;
 mod metadata;
+mod network;
 mod rdf;
+mod security;
 mod semantic;
 mod sources;
 mod store;
 
-use reqwest::{header, Client, StatusCode};
+use reqwest::{header, StatusCode};
 use rusqlite::{params, Connection};
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::{Mutex, MutexGuard};
-use std::time::Duration;
 use tauri::{Manager, State};
 use tauri_plugin_opener::OpenerExt;
 
@@ -24,7 +26,7 @@ struct Wire {
     directory: PathBuf,
     search_index: Mutex<Option<semantic::Index>>,
     catalog: catalog::Catalog,
-    http: Client,
+    http: network::FeedHttp,
     active: Mutex<HashSet<i64>>,
 }
 impl Wire {
@@ -57,6 +59,7 @@ async fn local_briefing(state: State<'_, Wire>) -> Reply<briefing::Briefing> {
     tauri::async_runtime::spawn_blocking(move || {
         let db = Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
             .map_err(explain)?;
+        store::protect_connection(&db).map_err(explain)?;
         briefing::load(&db, chrono::Utc::now().timestamp()).map_err(explain)
     })
     .await
@@ -74,6 +77,9 @@ fn import_opml(
 ) -> Reply<store::ImportReport> {
     let (mut feeds, skipped) = content::opml(&xml)?;
     if let Some(urls) = selected_urls {
+        if urls.len() > 10_000 {
+            return Err("Import at most 10,000 feeds at a time.".into());
+        }
         let selected: HashSet<_> = urls.into_iter().collect();
         feeds.retain(|f| selected.contains(&f.url));
         if feeds.is_empty() {
@@ -136,7 +142,8 @@ async fn preview_channel(state: State<'_, Wire>, url: String) -> Reply<catalog::
             headlines: cached,
         });
     }
-    let response = send_request(state.http.get(&channel.url)).await?;
+    let url = content::web_url(&channel.url, None).ok_or("Invalid catalog address.")?;
+    let response = send_request(state.http.get(&url)?).await?;
     let final_url = response.url().clone();
     let body = feed_body(response).await?;
     let mut stories = content::rss(&body, &final_url, &channel.title)?;
@@ -171,6 +178,13 @@ fn list_stories(
     tag: Option<String>,
     offset: usize,
 ) -> Reply<store::Page> {
+    if search.len() > security::MAX_QUERY_BYTES
+        || tag
+            .as_ref()
+            .is_some_and(|t| t.len() > security::MAX_QUERY_BYTES)
+    {
+        return Err("Search text is too long.".into());
+    }
     let db = state.db()?;
     store::list(&db, &view, feed, &search, tag.as_deref(), offset).map_err(explain)
 }
@@ -224,7 +238,9 @@ impl Drop for RefreshGuard<'_> {
     }
 }
 async fn fetch(state: &Wire, t: &store::Target) -> Reply<()> {
-    let mut req = state.http.get(&t.url);
+    let url = content::web_url(&t.url, None)
+        .ok_or("This subscription needs a usable HTTP or HTTPS feed URL.")?;
+    let mut req = state.http.get(&url)?;
     if let Some(v) = &t.etag {
         req = req.header(header::IF_NONE_MATCH, v);
     }
@@ -291,7 +307,7 @@ async fn feed_body(mut response: reqwest::Response) -> Reply<Vec<u8>> {
         .await
         .map_err(|_| "The feed download was interrupted.")?
     {
-        if body.len() + chunk.len() > 12_000_000 {
+        if body.len() + chunk.len() > security::MAX_FEED_BYTES {
             return Err("The feed is larger than the 12 MB download limit.".into());
         }
         body.extend_from_slice(&chunk);
@@ -346,12 +362,37 @@ fn set_taskbar_icon(window: &tauri::WebviewWindow) -> tauri::Result<()> {
 
 fn main() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
-        .setup(|app| {
-            #[cfg(windows)]
-            if let Some(window) = app.get_webview_window("main") {
-                set_taskbar_icon(&window)?;
+        .register_asynchronous_uri_scheme_protocol("wire-media", |context, request, responder| {
+            if context.webview_label() != "main" {
+                responder.respond(
+                    tauri::http::Response::builder()
+                        .status(403)
+                        .body(Vec::<u8>::new())
+                        .unwrap(),
+                );
+                return;
             }
+            let app = context.app_handle().clone();
+            tauri::async_runtime::spawn(async move {
+                let state = app.state::<Wire>();
+                let response =
+                    media::preview(&state.http, request)
+                        .await
+                        .unwrap_or_else(|status| {
+                            tauri::http::Response::builder()
+                                .status(status)
+                                .body(Vec::new())
+                                .unwrap()
+                        });
+                responder.respond(response);
+            });
+        })
+        .plugin(
+            tauri_plugin_opener::Builder::new()
+                .open_js_links_on_click(false)
+                .build(),
+        )
+        .setup(|app| {
             let mut args = std::env::args_os().skip(1);
             let dir = if let Some(value) = args
                 .find(|v| v == "--library-dir")
@@ -363,12 +404,7 @@ fn main() {
             };
             std::fs::create_dir_all(&dir)?;
             let db = store::open(&dir.join("wire.sqlite3"))?;
-            let http = Client::builder()
-                .user_agent("SmartAI-Wire/0.1 (+https://smartai.systems)")
-                .connect_timeout(Duration::from_secs(8))
-                .timeout(Duration::from_secs(22))
-                .redirect(reqwest::redirect::Policy::limited(8))
-                .build()?;
+            let http = network::FeedHttp::new()?;
             app.manage(Wire {
                 db: Mutex::new(db),
                 directory: dir,
@@ -377,6 +413,14 @@ fn main() {
                 http,
                 active: Mutex::new(HashSet::new()),
             });
+            let config = &app.config().app.windows[0];
+            let window = tauri::WebviewWindowBuilder::from_config(app, config)?
+                .on_navigation(security::reader_navigation)
+                .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
+                .on_download(|_, _| false)
+                .build()?;
+            #[cfg(windows)]
+            set_taskbar_icon(&window)?;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
