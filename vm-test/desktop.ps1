@@ -13,9 +13,14 @@ function Open-Wire {
   "Wire process $($reader.Id), desktop session $($reader.SessionId), window '$($reader.MainWindowTitle)'"
 }
 function Close-Wire {if($reader -and !$reader.HasExited){if(!$reader.CloseMainWindow() -or !$reader.WaitForExit(12000)){throw 'Wire did not close gracefully'}}}
-function Element([string]$name,[string]$kind='',[switch]$Contains,[int]$Tries=55){
+function Element([string]$name,[string]$kind='',[switch]$Contains,[int]$Tries=55,[string]$Alternative=''){
   $condition=if(!$kind){[System.Windows.Automation.Condition]::TrueCondition}else{[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::$kind)}
-  if (!$Contains){$condition=[System.Windows.Automation.AndCondition]::new($condition,[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,$name))}
+  if (!$Contains){
+    $prop=[System.Windows.Automation.AutomationElement]::NameProperty
+    $byName=[System.Windows.Automation.PropertyCondition]::new($prop,$name)
+    if($Alternative){$byName=[System.Windows.Automation.OrCondition]::new($byName,[System.Windows.Automation.PropertyCondition]::new($prop,$Alternative))}
+    $condition=[System.Windows.Automation.AndCondition]::new($condition,$byName)
+  }
   for($n=0;$n -lt $Tries;$n++){
     if($Contains){$found=$window.FindAll($tree,$condition) | Where-Object {$_.Current.Name -and $_.Current.Name.Contains($name)} | Select-Object -First 1}
     else{$found=$window.FindFirst($tree,$condition)}
@@ -64,7 +69,9 @@ try{
   Enter-Text (Element 'Search packs or channels' 'Edit') 'Go Blog'
   Press (Element 'Subscribe to Go Blog' 'Button')
   Press (Element 'Read stories from Go Blog' 'Button')
-  Press (Element 'Read first story' 'Button')
+  # Newer readers open the first article automatically when selecting a feed.
+  $first=Element 'Save story' 'Button' -Alternative 'Read first story'
+  if($first.Current.Name -eq 'Read first story'){Press $first}
   Press (Element 'Save story' 'Button')
   for($i=0;$i -lt 30;$i++){$rows=@(Stories);$saved=$rows|Where-Object saved|Select-Object -First 1;if($saved){break};Start-Sleep -Milliseconds 300}
   if(!$saved -or !$saved.body){throw 'The saved public feed item or its text was missing'}

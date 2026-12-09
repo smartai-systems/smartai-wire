@@ -1,6 +1,12 @@
-name: Windows alpha.1 installer smoke test
+name: Windows alpha installer smoke test
+run-name: Test Windows installer for ${{ inputs.release_tag }}
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Published alpha tag, including any build suffix (e.g. v0.1.0-alpha.9+4)'
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -13,6 +19,9 @@ jobs:
           persist-credentials: false
       - name: Establish a clean WebView2 baseline and install the published alpha
         shell: pwsh
+        env:
+          WIRE_RELEASE_TAG: ${{ inputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}
         run: ./vm-test/install.ps1
       - name: Subscribe, save and find the story after an offline restart
         shell: powershell

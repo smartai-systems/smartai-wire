@@ -115,6 +115,10 @@ To package your own unsigned per-user installer, run this command with the same 
 
 The installer is written to `src-tauri\target\release\bundle\nsis\*-setup.exe`, or `release\bundle\nsis\` under `CARGO_TARGET_DIR` if you set it. For a new release version, omit `-KeepVersion`. The script advances the prerelease counter (or the patch for a stable release) and the independent build number. Use `-KeepVersion` when retrying that build.
 
+### Test a published alpha in a clean Windows VM
+
+Copy the full tag from [Releases](https://github.com/smartai-systems/smartai-wire/releases), including any `+build` suffix. Open [Windows alpha installer smoke test](https://github.com/smartai-systems/smartai-wire/actions/workflows/alpha-install-test.yml), choose **Run workflow** on **main**, and enter the tag. The job verifies the release installer against its published SHA-256, tests WebView2 setup, subscribes to a feed, and reopens a saved story through both Saved and semantic search after disconnecting the VM.
+
 ### Troubleshooting a first build
 
 | Symptom | What to check |
