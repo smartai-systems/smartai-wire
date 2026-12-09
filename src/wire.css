@@ -67,6 +67,10 @@ button {
   font-weight: 680;
   letter-spacing: -0.07em;
 }
+.wireLogo {
+  flex: none;
+  border-radius: 8px;
+}
 .brand b {
   font: italic 25px var(--serif);
   letter-spacing: -0.06em;
@@ -608,6 +612,39 @@ kbd {
 .statusCounts {
   white-space: nowrap;
   font: 10px var(--mono);
+  margin-left: auto;
+}
+.statusVersion {
+  white-space: nowrap;
+  flex: none;
+  font: 11px var(--mono);
+}
+.footerLinks {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+.footerLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footerLinks img {
+  object-fit: contain;
+}
+.introSkip {
+  margin-top: 18px;
+}
+.status > div {
+  min-width: 0;
+}
+.status [role="status"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .spin {
   animation: spin 1.2s linear infinite;

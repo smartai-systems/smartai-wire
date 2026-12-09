@@ -1,6 +1,6 @@
 [package]
 name = "smartai-wire"
-version = "0.1.0-alpha.1"
+version = "0.1.0-alpha.9+4"
 edition = "2021"
 description = "SmartAI Wire offline desktop feed reader"
 
@@ -18,11 +18,16 @@ safetensors = "0.6"
 sha2 = "0.10"
 reqwest = { version = "0.12", default-features = false, features = ["native-tls", "gzip", "deflate", "brotli"] }
 feed-rs = "2.3"
+quick-xml = { version = "0.41", features = ["encoding"] }
 roxmltree = "0.21"
 scraper = { version = "0.24", default-features = false }
 ego-tree = "0.10"
 chrono = "0.4"
 url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_UI_Controls_Dialogs", "Win32_UI_WindowsAndMessaging", "Win32_System_LibraryLoader"] }
+tempfile = "3"
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]

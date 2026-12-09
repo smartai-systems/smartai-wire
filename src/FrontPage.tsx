@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, ChevronDown } from "lucide-react";
 
 import { PublisherLink } from "./PublisherLink";
 type Story = {
+  mediaKind: string | null;
   id: number;
   feed: number;
   title: string;
@@ -28,6 +29,8 @@ type Briefing = {
 type Props = {
   revision: number;
   onRead: (s: Story) => void;
+  onPreview: () => void;
+  onAdd: () => void;
   onBrowse: () => void;
   onImport: () => void;
 };
@@ -44,7 +47,12 @@ function Headlines({
         <li key={s.id}>
           <button onClick={() => onRead(s)}>
             <span>{s.publisher}</span>
-            {s.title}
+            {s.title}{" "}
+            {s.mediaKind && (
+              <small className="mediaLabel">
+                {s.mediaKind === "file" ? "Attachment" : s.mediaKind}
+              </small>
+            )}
           </button>
           {s.url && <PublisherLink url={s.url} title={s.title} compact />}
         </li>
@@ -80,7 +88,14 @@ function Groups({
     </div>
   );
 }
-export function FrontPage({ revision, onRead, onBrowse, onImport }: Props) {
+export function FrontPage({
+  revision,
+  onRead,
+  onBrowse,
+  onImport,
+  onPreview,
+  onAdd,
+}: Props) {
   const [data, setData] = useState<Briefing | null>(null),
     [error, setError] = useState(""),
     [retry, setRetry] = useState(0);
@@ -104,6 +119,14 @@ export function FrontPage({ revision, onRead, onBrowse, onImport }: Props) {
         <div className="eyebrow">SmartAI Wire · Personal edition</div>
         <h1>Your front page</h1>
         <p>Coverage from your downloaded feeds over the past seven days.</p>
+        <div className="sourceActions">
+          <button className="button" onClick={onAdd}>
+            Add feed by URL
+          </button>
+          <button className="button" onClick={onPreview}>
+            Preview a channel with media
+          </button>
+        </div>
       </header>
       {error ? (
         <p role="alert">

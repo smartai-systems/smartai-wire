@@ -1,12 +1,17 @@
-param([switch]$Installer)
+param([switch]$Installer, [switch]$KeepVersion)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath $PSScriptRoot
 try {
+    # Hold this for the whole build so parallel packagers cannot change its identity.
+    $buildLock = [IO.File]::Open((Join-Path $PSScriptRoot '.windows-build.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
     & ./prepare-model.ps1
     & npm.cmd ci --ignore-scripts --no-audit --no-fund
     if ($LASTEXITCODE -ne 0) { throw 'Could not install the locked JavaScript dependencies.' }
     & node node_modules/esbuild/install.js
     if ($LASTEXITCODE -ne 0) { throw 'Could not prepare esbuild for Windows.' }
+    $mode = if ($KeepVersion) { 'check' } else { 'next' }
+    & node version.mjs $mode
+    if ($LASTEXITCODE -ne 0) { throw 'Could not synchronize the Windows build version.' }
     & node node_modules/typescript/bin/tsc --noEmit
     if ($LASTEXITCODE -ne 0) { throw 'TypeScript checks failed.' }
     & node node_modules/vite/bin/vite.js build
@@ -34,6 +39,7 @@ try {
     Copy-Item -LiteralPath 'MODEL-LICENSE.txt' -Destination 'windows' -Force
     Get-Item -LiteralPath 'windows/SmartAI Wire.exe'
 } finally {
+    if ($buildLock) { $buildLock.Dispose() }
     if ($Installer -and (Test-Path variable:priorFlags)) { $env:CARGO_ENCODED_RUSTFLAGS = $priorFlags }
     Pop-Location
 }

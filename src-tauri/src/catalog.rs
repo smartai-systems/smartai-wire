@@ -16,6 +16,8 @@ pub struct Catalog {
 pub struct Channel {
     pub title: String,
     pub url: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub website: Option<String>,
     format: String,
     pub topics: Vec<String>,
     newest_item: String,
@@ -67,6 +69,7 @@ impl Catalog {
 
 #[derive(Serialize)]
 pub struct Headline {
+    pub metadata: crate::metadata::Metadata,
     pub url: Option<String>,
     pub title: String,
     pub published: Option<i64>,
@@ -90,12 +93,13 @@ pub fn excerpt(body: &str) -> String {
 
 pub fn cached_headlines(db: &Connection, url: &str) -> rusqlite::Result<Vec<Headline>> {
     let mut stmt = db.prepare(
-        "SELECT s.title,s.published,substr(s.body,1,171),s.link
-        FROM story s JOIN feed f ON f.id=s.feed WHERE f.url=? AND f.edition=0
+        "SELECT s.title,s.published,substr(s.body,1,171),s.link,m.details
+        FROM story s JOIN feed f ON f.id=s.feed LEFT JOIN story_metadata m ON m.story=s.id WHERE f.url=? AND f.edition=0
         ORDER BY COALESCE(s.published,s.first_seen) DESC,s.id DESC LIMIT 3",
     )?;
     let rows = stmt.query_map(params![url], |r| {
         Ok(Headline {
+            metadata: crate::store::read_metadata(r, 4)?,
             url: r.get(3)?,
             title: r.get(0)?,
             published: r.get(1)?,

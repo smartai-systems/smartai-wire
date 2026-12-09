@@ -4,11 +4,16 @@
 !/.gitignore
 !/README.md
 !/LICENSE
+!/public/
+!/public/smartai-logo.png
+!/public/smartai-wire-logo.png
 !/index.html
 !/package.json
 !/package-lock.json
 !/tsconfig.json
 !/build-windows.ps1
+!/version.mjs
+!/version.test.mjs
 !/prepare-model.ps1
 !/MODEL-LICENSE.txt
 !/optional-packs/

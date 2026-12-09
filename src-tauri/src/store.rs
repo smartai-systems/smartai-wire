@@ -8,7 +8,7 @@ type DbResult<T> = rusqlite::Result<T>;
 pub const PAGE: usize = 60;
 
 pub fn open(path: &Path) -> DbResult<Connection> {
-    let db = Connection::open(path)?;
+    let mut db = Connection::open(path)?;
     db.busy_timeout(std::time::Duration::from_secs(10))?;
     db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
       CREATE TABLE IF NOT EXISTS feed(
@@ -33,6 +33,16 @@ pub fn open(path: &Path) -> DbResult<Connection> {
         WHEN old.title!=new.title OR old.publisher!=new.publisher OR old.body!=new.body BEGIN
         INSERT INTO story_search(story_search,rowid,title,publisher,body) VALUES('delete',old.id,old.title,old.publisher,old.body);
         INSERT INTO story_search(rowid,title,publisher,body) VALUES(new.id,new.title,new.publisher,new.body); END;")?;
+    let tx = db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+    let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
+    if version == 0 {
+        tx.execute_batch("CREATE TABLE story_metadata(story INTEGER PRIMARY KEY REFERENCES story(id) ON DELETE CASCADE, details TEXT NOT NULL);
+          CREATE TABLE story_tag(story INTEGER NOT NULL REFERENCES story(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY(story,tag));
+          CREATE INDEX story_tag_lookup ON story_tag(tag,story);
+          UPDATE feed SET etag=NULL,modified=NULL WHERE edition=0;
+          PRAGMA user_version=1;")?;
+    }
+    tx.commit()?;
     Ok(db)
 }
 
@@ -51,12 +61,17 @@ pub fn import(
     skipped: usize,
 ) -> DbResult<ImportReport> {
     let tx = db.transaction()?;
+    let report = import_in(&tx, feeds, skipped)?;
+    tx.commit()?;
+    Ok(report)
+}
+fn import_in(tx: &Connection, feeds: Vec<Subscription>, skipped: usize) -> DbResult<ImportReport> {
     let mut seen = HashSet::new();
     let mut ids = Vec::new();
     let mut new_ids = Vec::new();
     for sub in feeds {
-        let inserted = tx.execute(
-            "INSERT INTO feed(url,name) VALUES(?1,?2) ON CONFLICT(url,edition) DO NOTHING",
+        let activated = tx.execute(
+            "INSERT INTO feed(url,name) VALUES(?1,?2) ON CONFLICT(url,edition) DO UPDATE SET enabled=1,epoch=epoch+1,checked=NULL,etag=NULL,modified=NULL,error=NULL WHERE NOT enabled",
             params![sub.url, sub.title],
         )?;
         let id: i64 = tx.query_row(
@@ -68,14 +83,13 @@ pub fn import(
             "INSERT OR IGNORE INTO folder(feed,path) VALUES(?,?)",
             params![id, serde_json::to_string(&sub.folder).unwrap()],
         )?;
-        if inserted > 0 {
+        if activated > 0 {
             new_ids.push(id);
         }
         if seen.insert(id) {
             ids.push(id);
         }
     }
-    tx.commit()?;
     Ok(ImportReport {
         added: new_ids.len(),
         existing: ids.len() - new_ids.len(),
@@ -85,6 +99,19 @@ pub fn import(
     })
 }
 
+pub fn unsubscribe(db: &mut Connection, id: i64) -> DbResult<()> {
+    let tx = db.transaction()?;
+    if tx.execute(
+        "UPDATE feed SET enabled=0,epoch=epoch+1 WHERE id=? AND enabled AND NOT edition",
+        [id],
+    )? > 0
+    {
+        tx.execute("DELETE FROM pinned_feed WHERE feed=?", [id])?;
+        tx.execute("DELETE FROM folder WHERE feed=?", [id])?;
+        tx.execute("DELETE FROM story WHERE feed=? AND NOT saved", [id])?;
+    }
+    tx.commit()
+}
 pub fn set_frontier(db: &mut Connection, enabled: bool) -> DbResult<i64> {
     let tx = db.transaction()?;
     tx.execute("INSERT INTO feed(url,name,edition,enabled) VALUES(?1,'The Frontier',1,?2)
@@ -134,7 +161,7 @@ pub fn library(db: &Connection) -> DbResult<Library> {
         "SELECT f.id,name,edition,enabled,checked,error,edition_at,
       (SELECT COUNT(*) FROM story s WHERE s.feed=f.id AND is_read=0 AND in_edition=1), f.url,
       EXISTS(SELECT 1 FROM pinned_feed WHERE feed=f.id)
-      FROM feed f ORDER BY name COLLATE NOCASE,id",
+      FROM feed f WHERE f.enabled OR f.edition ORDER BY name COLLATE NOCASE,id",
     )?;
     let feeds = sql
         .query_map([], |r| {
@@ -166,6 +193,7 @@ pub fn library(db: &Connection) -> DbResult<Library> {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Card {
+    media_kind: Option<String>,
     id: i64,
     title: String,
     publisher: String,
@@ -178,6 +206,7 @@ pub struct Card {
 }
 fn card(r: &Row) -> DbResult<Card> {
     Ok(Card {
+        media_kind: r.get(9)?,
         id: r.get(0)?,
         title: r.get(1)?,
         publisher: r.get(2)?,
@@ -190,7 +219,7 @@ fn card(r: &Row) -> DbResult<Card> {
     })
 }
 const FIELDS: &str =
-    "s.id,s.title,s.publisher,s.published,s.first_seen,s.is_read,s.saved,s.kind,f.edition";
+    "s.id,s.title,s.publisher,s.published,s.first_seen,s.is_read,s.saved,s.kind,f.edition,(SELECT json_extract(details,'$.media[0].kind') FROM story_metadata WHERE story=s.id)";
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Page {
@@ -202,6 +231,7 @@ pub fn list(
     view: &str,
     feed: Option<i64>,
     search: &str,
+    tag: Option<&str>,
     offset: usize,
 ) -> DbResult<Page> {
     let condition = match view {
@@ -219,19 +249,23 @@ pub fn list(
             )
         })
         .collect();
-    let mut query=format!("SELECT {FIELDS} FROM story s JOIN feed f ON f.id=s.feed WHERE {condition} AND (?1 IS NULL OR s.feed=?1)");
+    let mut query=format!("SELECT {FIELDS} FROM story s JOIN feed f ON f.id=s.feed WHERE {condition} AND (?1 IS NULL OR s.feed=?1) AND (?4 IS NULL OR s.id IN (SELECT story FROM story_tag WHERE tag=?4))");
     if !terms.is_empty() {
-        query.push_str(" AND s.id IN (SELECT rowid FROM story_search WHERE story_search MATCH ?4)");
+        query.push_str(" AND s.id IN (SELECT rowid FROM story_search WHERE story_search MATCH ?5)");
     }
     query
         .push_str(" ORDER BY COALESCE(s.published,s.first_seen) DESC,s.id DESC LIMIT ?2 OFFSET ?3");
     let mut stmt = db.prepare(&query)?;
+    let tag = tag.map(|s| s.trim().to_lowercase());
     let mut stories = if terms.is_empty() {
-        stmt.query_map(params![feed, PAGE + 1, offset], card)?
+        stmt.query_map(params![feed, PAGE + 1, offset, tag], card)?
             .collect::<DbResult<Vec<_>>>()?
     } else {
-        stmt.query_map(params![feed, PAGE + 1, offset, terms.join(" AND ")], card)?
-            .collect::<DbResult<Vec<_>>>()?
+        stmt.query_map(
+            params![feed, PAGE + 1, offset, tag, terms.join(" AND ")],
+            card,
+        )?
+        .collect::<DbResult<Vec<_>>>()?
     };
     let has_more = stories.len() > PAGE;
     stories.truncate(PAGE);
@@ -240,22 +274,39 @@ pub fn list(
 
 #[derive(Serialize)]
 pub struct Article {
+    metadata: crate::metadata::Metadata,
     #[serde(flatten)]
     card: Card,
     body: String,
     url: Option<String>,
 }
+pub fn read_metadata(row: &Row, index: usize) -> DbResult<crate::metadata::Metadata> {
+    let raw: Option<String> = row.get(index)?;
+    raw.map(|s| {
+        serde_json::from_str(&s).map_err(|e| {
+            rusqlite::Error::FromSqlConversionFailure(
+                index,
+                rusqlite::types::Type::Text,
+                Box::new(e),
+            )
+        })
+    })
+    .transpose()
+    .map(Option::unwrap_or_default)
+}
+
 pub fn article(db: &Connection, id: i64) -> DbResult<Article> {
     db.query_row(
         &format!(
-            "SELECT {FIELDS},s.body,s.link FROM story s JOIN feed f ON f.id=s.feed WHERE s.id=?"
+            "SELECT {FIELDS},s.body,s.link,m.details FROM story s JOIN feed f ON f.id=s.feed LEFT JOIN story_metadata m ON m.story=s.id WHERE s.id=?"
         ),
         [id],
         |r| {
             Ok(Article {
+                metadata: read_metadata(r,12)?,
                 card: card(r)?,
-                body: r.get(9)?,
-                url: r.get(10)?,
+                body: r.get(10)?,
+                url: r.get(11)?,
             })
         },
     )
@@ -306,6 +357,31 @@ pub fn commit_feed(
     modified: Option<&str>,
 ) -> DbResult<()> {
     let tx = db.transaction()?;
+    commit_in(&tx, t, stories, edition_at, etag, modified)?;
+    tx.commit()
+}
+pub fn subscribe_download(
+    db: &mut Connection,
+    sub: Subscription,
+    stories: &[Story],
+) -> DbResult<ImportReport> {
+    let tx = db.transaction()?;
+    let report = import_in(&tx, vec![sub], 0)?;
+    if !report.new_ids.is_empty() {
+        let t = target(&tx, report.ids[0])?;
+        commit_in(&tx, &t, stories, None, None, None)?;
+    }
+    tx.commit()?;
+    Ok(report)
+}
+fn commit_in(
+    tx: &Connection,
+    t: &Target,
+    stories: &[Story],
+    edition_at: Option<i64>,
+    etag: Option<&str>,
+    modified: Option<&str>,
+) -> DbResult<()> {
     let active: Option<Option<i64>> = tx
         .query_row(
             "SELECT edition_at FROM feed WHERE id=? AND epoch=? AND enabled",
@@ -328,19 +404,35 @@ pub fn commit_feed(
           VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(feed,external_id) DO UPDATE SET
           title=excluded.title,publisher=excluded.publisher,link=COALESCE(excluded.link,story.link),
           body=CASE WHEN excluded.body='' THEN story.body ELSE excluded.body END,kind=excluded.kind,
-          published=COALESCE(excluded.published,story.published),in_edition=1")?;
+          published=COALESCE(excluded.published,story.published),in_edition=1 RETURNING id")?;
+        let mut details =
+            tx.prepare("INSERT OR REPLACE INTO story_metadata(story,details) VALUES(?,?)")?;
+        let mut clear = tx.prepare("DELETE FROM story_tag WHERE story=?")?;
+        let mut tag = tx.prepare("INSERT OR IGNORE INTO story_tag(story,tag) VALUES(?,?)")?;
         for s in stories {
-            insert.execute(params![
-                t.id,
-                s.key,
-                s.title,
-                s.publisher,
-                s.url,
-                s.body,
-                s.kind,
-                s.published,
-                now
-            ])?;
+            let id: i64 = insert.query_row(
+                params![
+                    t.id,
+                    s.key,
+                    s.title,
+                    s.publisher,
+                    s.url,
+                    s.body,
+                    s.kind,
+                    s.published,
+                    now
+                ],
+                |r| r.get(0),
+            )?;
+            if !t.edition {
+                let json = serde_json::to_string(&s.metadata)
+                    .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
+                details.execute(params![id, json])?;
+                clear.execute([id])?;
+                for label in s.metadata.story_tags.iter().chain(&s.metadata.channel_tags) {
+                    tag.execute(params![id, label.to_lowercase()])?;
+                }
+            }
         }
     }
     if t.edition {
@@ -353,7 +445,7 @@ pub fn commit_feed(
         "UPDATE feed SET checked=?,edition_at=?,etag=?,modified=?,error=NULL WHERE id=?",
         params![now, edition_at, etag, modified, t.id],
     )?;
-    tx.commit()
+    Ok(())
 }
 
 #[cfg(test)]
@@ -361,11 +453,128 @@ mod tests {
     use super::*;
 
     #[test]
+    fn unsubscribe_and_resubscribe_preserve_saved_and_reject_stale_refresh() {
+        let mut db = open(Path::new(":memory:")).unwrap();
+        let sub = || Subscription {
+            url: "https://example.org/rss".into(),
+            title: "Test".into(),
+            folder: vec!["Old folder".into()],
+        };
+        let stories=crate::content::rss(b"<rss version='2.0'><channel><title>Test</title><item><title>One</title></item><item><title>Two</title></item></channel></rss>",&url::Url::parse(&sub().url).unwrap(),"Test").unwrap();
+        let id = subscribe_download(&mut db, sub(), &stories).unwrap().ids[0];
+        let old = target(&db, id).unwrap();
+        let saved = list(&db, "all", None, "", None, 0).unwrap().stories[0].id;
+        flags(&db, saved, None, Some(true)).unwrap();
+        unsubscribe(&mut db, id).unwrap();
+        commit_feed(&mut db, &old, &stories, None, None, None).unwrap();
+        assert!(library(&db).unwrap().feeds.is_empty());
+        assert_eq!(library(&db).unwrap().saved, 1);
+        assert_eq!(
+            db.query_row("SELECT count(*) FROM story", [], |r| r.get::<_, i64>(0))
+                .unwrap(),
+            1
+        );
+        assert_eq!(
+            subscribe_download(&mut db, sub(), &stories)
+                .unwrap()
+                .new_ids,
+            [id]
+        );
+        assert_eq!(
+            list(&db, "saved", None, "", None, 0).unwrap().stories[0].id,
+            saved
+        );
+    }
+    #[test]
+    fn alpha_upgrade_keeps_saved_rows_and_revalidates_feeds_once() {
+        // Recreate the alpha schema in a disposable on-disk library to exercise reopening.
+        let path = std::env::temp_dir().join(format!(
+            "wire-metadata-upgrade-{}-{}.sqlite3",
+            std::process::id(),
+            chrono::Utc::now().timestamp_nanos_opt().unwrap()
+        ));
+        {
+            let db = open(&path).unwrap();
+            db.execute_batch("DROP TABLE story_tag; DROP TABLE story_metadata; PRAGMA user_version=0;
+                INSERT INTO feed(id,url,name,etag,modified) VALUES(1,'https://example.org/feed','Legacy','old','yesterday');
+                INSERT INTO story(id,feed,external_id,title,publisher,body,kind,first_seen,saved) VALUES(1,1,'legacy','Archive','Legacy','Saved text','Feed story',1,1);").unwrap();
+        }
+        {
+            let db = open(&path).unwrap();
+            let old = article(&db, 1).unwrap();
+            assert!(old.card.saved);
+            assert_eq!(old.body, "Saved text");
+            assert!(old.metadata.media.is_empty());
+            assert!(target(&db, 1).unwrap().etag.is_none());
+            db.execute("UPDATE feed SET etag='new' WHERE id=1", [])
+                .unwrap();
+        }
+        assert_eq!(
+            target(&open(&path).unwrap(), 1).unwrap().etag.as_deref(),
+            Some("new")
+        );
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn refreshed_topics_replace_old_filters_and_preserve_saved_stories() {
+        let mut db = open(Path::new(":memory:")).unwrap();
+        let id = import(
+            &mut db,
+            vec![Subscription {
+                url: "https://example.org/rss".into(),
+                title: "Test".into(),
+                folder: vec![],
+            }],
+            0,
+        )
+        .unwrap()
+        .ids[0];
+        let target = target(&db, id).unwrap();
+        let mut stories=crate::content::rss(b"<rss version='2.0'><channel><title>Science</title><category>Research</category><item><title>Findings</title><category>Space</category></item><item><title>Release</title><category>Aerospace</category></item></channel></rss>",&url::Url::parse(&target.url).unwrap(),"Test").unwrap();
+        commit_feed(&mut db, &target, &stories, None, None, None).unwrap();
+        let hits = list(&db, "all", None, "Find", Some("SPACE"), 0)
+            .unwrap()
+            .stories;
+        assert_eq!(hits.len(), 1);
+        let saved = hits[0].id;
+        flags(&db, saved, None, Some(true)).unwrap();
+        assert_eq!(
+            list(&db, "all", Some(id), "", Some("Research"), 0)
+                .unwrap()
+                .stories
+                .len(),
+            2
+        );
+        assert_eq!(
+            list(&db, "all", None, "", Some("space"), 0)
+                .unwrap()
+                .stories
+                .len(),
+            1
+        );
+        stories[0].metadata.story_tags = vec!["Earth".into()];
+        commit_feed(&mut db, &target, &stories, None, None, None).unwrap();
+        assert!(list(&db, "all", None, "", Some("Space"), 0)
+            .unwrap()
+            .stories
+            .is_empty());
+        assert_eq!(
+            list(&db, "saved", None, "", Some("earth"), 0)
+                .unwrap()
+                .stories[0]
+                .id,
+            saved
+        );
+        assert_eq!(article(&db, saved).unwrap().metadata.story_tags, ["Earth"]);
+    }
+    #[test]
     fn late_edition_refresh_after_opt_out_preserves_only_saved_stories() {
         let mut db = open(Path::new(":memory:")).unwrap();
         let id = set_frontier(&mut db, true).unwrap();
         let request = target(&db, id).unwrap();
         let story = |key: &str| Story {
+            metadata: Default::default(),
             key: key.to_owned(),
             title: key.to_owned(),
             url: None,
@@ -383,12 +592,18 @@ mod tests {
             None,
         )
         .unwrap();
-        let saved_id = list(&db, "all", None, "", 0).unwrap().stories[0].id;
+        let saved_id = list(&db, "all", None, "", None, 0).unwrap().stories[0].id;
         flags(&db, saved_id, Some(true), Some(true)).unwrap();
         set_frontier(&mut db, false).unwrap();
         commit_feed(&mut db, &request, &[story("C")], Some(20), None, None).unwrap();
-        assert!(list(&db, "all", None, "", 0).unwrap().stories.is_empty());
-        assert_eq!(list(&db, "saved", None, "", 0).unwrap().stories.len(), 1);
+        assert!(list(&db, "all", None, "", None, 0)
+            .unwrap()
+            .stories
+            .is_empty());
+        assert_eq!(
+            list(&db, "saved", None, "", None, 0).unwrap().stories.len(),
+            1
+        );
         assert_eq!(article(&db, saved_id).unwrap().body, "Cached summary");
         set_frontier(&mut db, true).unwrap();
         commit_feed(&mut db, &request, &[story("C")], Some(20), None, None).unwrap();

@@ -1,0 +1,177 @@
+.feedMenu {
+  position: fixed;
+  z-index: 10;
+  min-width: 186px;
+  max-width: min(290px, 90vw);
+  padding: 5px;
+  background: #fffef9;
+  border: 1px solid #bfcec3;
+  border-radius: 9px;
+  box-shadow: 0 6px 22px #1d302a30;
+  color: #18382a;
+}
+.feedMenuName {
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #576b60;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feedMenu button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+}
+.feedMenu button:focus-visible,
+.feedMenu button:hover {
+  background: #e1eddf;
+  outline-offset: -2px;
+}
+.importFile,
+.importRows label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.importFile {
+  justify-content: space-between;
+  background: #eef3ec;
+  border: 1px dashed #a4b8aa;
+  padding: 14px;
+  border-radius: 7px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.importFind input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 7px;
+  font: inherit;
+}
+.importRows {
+  max-height: 35vh;
+  overflow: auto;
+}
+.importRows label {
+  padding: 7px 4px;
+  border-top: 1px solid #d5ded5;
+}
+.importRows small {
+  display: block;
+  color: #53665b;
+}
+.importRows span {
+  overflow-wrap: anywhere;
+}
+.sourceActions,
+.addressLine,
+.exportFooter {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sourceActions {
+  margin: 10px 0;
+}
+.aboutWire,
+.exportFooter span,
+.candidate small {
+  font-size: 0.83rem;
+  color: #52695b;
+}
+.aboutWire {
+  padding: 10px 20px;
+  border-top: 1px solid #d5ded3;
+}
+.mediaLabel {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e0eddf;
+  color: #295241;
+  text-transform: capitalize;
+}
+.mediaHeading {
+  font-size: 0.9rem;
+  color: #355646;
+  margin: 14px 0 6px;
+}
+.addDialog,
+.exportDialog {
+  width: min(520px, 90vw);
+  padding: 20px;
+  max-height: 85vh;
+  overflow: auto;
+}
+.addDialog .dialogHead,
+.exportDialog .dialogHead {
+  padding: 0 0 10px;
+}
+.addressLine {
+  margin: 8px 0;
+}
+.addressLine input {
+  min-width: 0;
+  flex: 1;
+  padding: 9px;
+  border: 1px solid #b4c5b9;
+  border-radius: 6px;
+  font: inherit;
+}
+.candidate,
+.exportFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid #d4ddd2;
+  gap: 12px;
+}
+.candidate small,
+.exportGroup details label,
+.removeConfirm small {
+  display: block;
+}
+.candidate small {
+  overflow-wrap: anywhere;
+}
+.exportGroups {
+  max-height: 43vh;
+  overflow: auto;
+  padding: 5px 10px 5px 0;
+}
+.exportGroup,
+.exportAll {
+  padding: 7px 0;
+  border-bottom: 1px solid #d6ded5;
+}
+.exportGroup details {
+  margin-left: 23px;
+}
+.exportGroup summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #52695b;
+}
+.exportGroup label {
+  overflow-wrap: anywhere;
+}
+.privateFeeds {
+  display: block;
+  padding: 9px 0;
+  color: #745017;
+  font-size: 0.87rem;
+}
+.removeConfirm {
+  max-width: 220px;
+}
+.removeConfirm small {
+  margin-bottom: 5px;
+}

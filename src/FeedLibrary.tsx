@@ -15,6 +15,8 @@ import {
   X,
 } from "lucide-react";
 import "./feed-library.css";
+import type { ExportGroup } from "./ExportFeeds";
+import { ArticleDetails, type Metadata } from "./ArticleDetails";
 import { PublisherLink } from "./PublisherLink";
 
 type Channel = {
@@ -39,6 +41,7 @@ type Subscription = {
 type Preview = {
   cached: boolean;
   headlines: {
+    metadata: Metadata;
     title: string;
     published: number | null;
     excerpt: string;
@@ -46,7 +49,13 @@ type Preview = {
   }[];
 };
 
-function PreviewHeadlines({ channel }: { channel: Channel }) {
+function PreviewHeadlines({
+  channel,
+  onTag,
+}: {
+  channel: Channel;
+  onTag: (tag: string) => void;
+}) {
   const [preview, setPreview] = useState<Preview | null>(null);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -115,6 +124,14 @@ function PreviewHeadlines({ channel }: { channel: Channel }) {
                     )}
                   </strong>
                   {item.excerpt && <p>{item.excerpt}</p>}
+                  {item.metadata.media.length > 0 && (
+                    <h4 className="mediaHeading">Publisher media</h4>
+                  )}
+                  <ArticleDetails
+                    key={item.url || item.title}
+                    metadata={item.metadata}
+                    onTag={onTag}
+                  />
                 </li>
               ))}
             </ol>
@@ -126,20 +143,26 @@ function PreviewHeadlines({ channel }: { channel: Channel }) {
 }
 
 type Props = {
+  onExport: (groups: ExportGroup[], initialGroup: string) => void;
   target: { topic: string; url: string } | null;
   feeds: Subscription[];
   saving: boolean;
   onSubscribe: (topic: string, url: string | null) => void;
   onRead: (feed: number) => void;
+  onTag: (tag: string) => void;
+  backLabel: string;
   onBack: () => void;
 };
 
 export function FeedLibrary({
+  onExport,
   target,
   feeds,
   saving,
   onSubscribe,
   onRead,
+  onTag,
+  backLabel,
   onBack,
 }: Props) {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
@@ -152,7 +175,7 @@ export function FeedLibrary({
       targetRow.current?.scrollIntoView({ block: "nearest" });
   }, [catalog, target]);
   const [query, setQuery] = useState("");
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(target?.url ?? null);
   useEffect(() => {
     let active = true;
     setError("");
@@ -214,8 +237,7 @@ export function FeedLibrary({
           </p>
         </div>
         <button className="button plain" onClick={onBack}>
-          <ArrowLeft size={14} />{" "}
-          {target ? "Back to results" : "Back to reader"}
+          <ArrowLeft size={14} /> {backLabel}
         </button>
       </header>
       {error ? (
@@ -299,6 +321,22 @@ export function FeedLibrary({
                   </div>
                   <h2>{pack.name}</h2>
                   <div className="packActions">
+                    <button
+                      className="button"
+                      onClick={() =>
+                        onExport(
+                          catalog.topics.map((name) => ({
+                            path: [name],
+                            feeds: catalog.channels
+                              .filter((c) => c.topics.includes(name))
+                              .map((c) => ({ name: c.title, url: c.url })),
+                          })),
+                          pack.name,
+                        )
+                      }
+                    >
+                      Export feeds…
+                    </button>
                     <span>
                       {pack.all.length}{" "}
                       {pack.all.length === 1 ? "channel" : "channels"} ·{" "}
@@ -374,7 +412,9 @@ export function FeedLibrary({
                           </button>
                         )}
                       </div>
-                      {open && <PreviewHeadlines channel={channel} />}
+                      {open && (
+                        <PreviewHeadlines channel={channel} onTag={onTag} />
+                      )}
                     </div>
                   );
                 })}

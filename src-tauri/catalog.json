@@ -30,6 +30,14 @@
   ],
   "channels": [
     {
+      "title": "Nature Methods",
+      "website": "https://www.nature.com/nmeth/",
+      "url": "https://www.nature.com/nmeth.rss",
+      "format": "RDF",
+      "topics": ["Biotechnology"],
+      "newestItem": "2026-12-08"
+    },
+    {
       "title": "AI News & Artificial Intelligence | TechCrunch",
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
       "format": "RSS",

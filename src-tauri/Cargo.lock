@@ -4017,11 +4017,12 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 
 [[package]]
 name = "smartai-wire"
-version = "0.1.0-alpha.1"
+version = "0.1.0-alpha.9+4"
 dependencies = [
  "chrono",
  "ego-tree",
  "feed-rs",
+ "quick-xml 0.41.0",
  "reqwest 0.12.28",
  "roxmltree",
  "rusqlite",
@@ -4033,8 +4034,10 @@ dependencies = [
  "tauri",
  "tauri-build",
  "tauri-plugin-opener",
+ "tempfile",
  "tokenizers",
  "url",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

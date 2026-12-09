@@ -167,6 +167,8 @@ const PLACES: &[(&str, &[&str])] = &[
 ];
 #[derive(Serialize, Clone)]
 pub struct Headline {
+    #[serde(rename = "mediaKind")]
+    media_kind: Option<String>,
     url: Option<String>,
     id: i64,
     feed: i64,
@@ -241,7 +243,7 @@ fn ranked(groups: BTreeMap<&str, Coverage>, trend: bool) -> Vec<Coverage> {
     rows
 }
 pub fn load(db: &Connection, now: i64) -> rusqlite::Result<Briefing> {
-    let mut stmt=db.prepare("SELECT s.id,s.feed,s.title,s.publisher,COALESCE(s.published,s.first_seen),s.link
+    let mut stmt=db.prepare("SELECT s.id,s.feed,s.title,s.publisher,COALESCE(s.published,s.first_seen),s.link,(SELECT json_extract(details,'$.media[0].kind') FROM story_metadata WHERE story=s.id)
  FROM story s JOIN feed f ON f.id=s.feed WHERE f.enabled AND s.in_edition AND COALESCE(s.published,s.first_seen) BETWEEN ?1 AND ?2
  ORDER BY COALESCE(s.published,s.first_seen) DESC,s.id DESC")?;
     let mut rows = stmt.query(params![now - 2 * WEEK + 1, now])?;
@@ -251,6 +253,7 @@ pub fn load(db: &Connection, now: i64) -> rusqlite::Result<Briefing> {
     let mut places = BTreeMap::new();
     while let Some(r) = rows.next()? {
         let h = Headline {
+            media_kind: r.get(6)?,
             url: r.get(5)?,
             id: r.get(0)?,
             feed: r.get(1)?,

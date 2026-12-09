@@ -6,6 +6,7 @@ use url::Url;
 
 pub const FRONTIER: &str = "https://smartai.systems/frontier-data/snapshot.json";
 
+#[derive(serde::Serialize)]
 pub struct Subscription {
     pub url: String,
     pub title: String,
@@ -13,6 +14,7 @@ pub struct Subscription {
 }
 
 pub struct Story {
+    pub metadata: crate::metadata::Metadata,
     pub key: String,
     pub title: String,
     pub url: Option<String>,
@@ -98,7 +100,7 @@ pub fn opml(xml: &str) -> Result<(Vec<Subscription>, usize), String> {
     Ok((feeds, skipped))
 }
 
-fn plain_text(input: &str) -> String {
+pub(crate) fn plain_text(input: &str) -> String {
     let fragment = Html::parse_fragment(input);
     let mut blocks = Vec::new();
     let mut line = String::new();
@@ -177,9 +179,16 @@ pub fn rss(bytes: &[u8], final_url: &Url, feed_name: &str) -> Result<Vec<Story>,
         .map(|t| t.content.trim())
         .filter(|s| !s.is_empty())
         .unwrap_or(feed_name);
+    let mut reader = quick_xml::Reader::from_reader(bytes);
+    let _ = reader.read_event();
+    let decoded = reader.decoder().decode(bytes).ok();
+    let doc = decoded
+        .as_deref()
+        .and_then(|s| roxmltree::Document::parse(s.trim_start_matches('\u{feff}')).ok());
+    let source = crate::metadata::Source::new(doc.as_ref(), final_url);
     Ok(feed
         .entries
-        .into_iter()
+        .iter()
         .take(1000)
         .filter(|entry| !entry.id.is_empty())
         .map(|entry| {
@@ -218,7 +227,8 @@ pub fn rss(bytes: &[u8], final_url: &Url, feed_name: &str) -> Result<Vec<Story>,
                 .filter(|t| !t.is_empty())
                 .unwrap_or_else(|| "Untitled story".into());
             Story {
-                key: entry.id,
+                metadata: source.metadata(&feed, entry, link.as_deref(), final_url),
+                key: entry.id.clone(),
                 title,
                 url: link,
                 publisher: publisher.to_owned(),
@@ -281,6 +291,7 @@ pub fn frontier(bytes: &[u8]) -> Result<(i64, Vec<Story>), String> {
         }
         let url = web_url(&i.url, None).ok_or("The edition contains an invalid publisher URL.")?;
         stories.push(Story {
+            metadata: Default::default(),
             key: id.clone(),
             title: i.title.clone(),
             url: Some(url.into()),
@@ -311,6 +322,69 @@ mod tests {
         assert!(!first.key.is_empty());
         assert_eq!(first.key, revised.key);
         assert_eq!(revised.body, "First paragraph.\n\nSecond paragraph.");
+    }
+
+    #[test]
+    fn media_credit_and_license_follow_the_asset() {
+        let base = Url::parse("https://example.org/feed").unwrap();
+        let xml = r#"<rss version="2.0" xmlns:m="http://search.yahoo.com/mrss/"><channel><title>Dispatch</title><category>Science</category><item><guid isPermaLink="false">a</guid><title>Orbit</title><category>Space</category><m:group><m:credit role="artist">Ada</m:credit><m:license href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</m:license><m:content url="/a.jpg" type="image/jpeg"><m:copyright url="/rights">Agency</m:copyright></m:content><m:content url="/b.mp3" type="audio/mpeg"><m:credit role="producer">Bea</m:credit></m:content></m:group><enclosure url="file:///C:/private" type="image/png" length="20"/><m:content url="/blocked"><m:restriction>us</m:restriction></m:content><enclosure url="/blocked" type="video/mp4" length="1"/></item></channel></rss>"#;
+        let s = rss(xml.as_bytes(), &base, "Dispatch")
+            .unwrap()
+            .remove(0)
+            .metadata;
+        assert_eq!(s.channel_tags, ["Science"]);
+        assert_eq!(s.story_tags, ["Space"]);
+        assert_eq!(s.media.len(), 2);
+        assert_eq!(s.media[0].credits, ["artist · Ada"]);
+        assert_eq!(
+            s.media[0].rights_url.as_deref(),
+            Some("https://example.org/rights")
+        );
+        assert_eq!(s.media[1].credits, ["producer · Bea"]);
+        assert_eq!(s.media[1].kind, "audio");
+        assert_eq!(s.media[1].license.as_deref(), Some("CC BY 4.0"));
+        assert!(s.media[1].rights.is_none());
+    }
+    #[test]
+    fn atom_and_rdf_metadata_use_declared_namespaces_and_bases() {
+        let base = Url::parse("https://example.org/feed").unwrap();
+        let atom = r#"<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://cdn.example.org/" xml:lang="en"><id>urn:f</id><title>Field</title><category term="climate" label="Climate"/><updated>2026-01-01T00:00:00Z</updated><entry xml:base="shows/"><id>urn:e</id><title>Rain</title><author><name>Jane</name></author><rights>Author rights</rights><category term="Water"/><link rel="enclosure" type="video/mp4" href="rain.mp4"/></entry></feed>"#;
+        let a = rss(atom.as_bytes(), &base, "Field")
+            .unwrap()
+            .remove(0)
+            .metadata;
+        assert_eq!(a.media[0].url, "https://cdn.example.org/shows/rain.mp4");
+        assert_eq!(a.media[0].kind, "video");
+        assert!(a.media[0].credits.is_empty());
+        assert_eq!(a.authors, ["Jane"]);
+        assert_eq!(a.channel_tags, ["Climate"]);
+        assert_eq!(a.story_tags, ["Water"]);
+        let rdf = r#"<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:enc="http://purl.oclc.org/net/rss_2.0/enc#"><channel rdf:about="https://example.org/"><title>Notes</title><link>https://example.org/</link><description>Research</description><dc:subject>Science</dc:subject></channel><item rdf:about="https://example.org/item"><title>Rain</title><link>https://example.org/item</link><dc:subject>Water</dc:subject><enc:enclosure rdf:resource="https://example.org/rain.pdf" enc:type="application/pdf"/></item></rdf:RDF>"#;
+        let r = rss(rdf.as_bytes(), &base, "Field")
+            .unwrap()
+            .remove(0)
+            .metadata;
+        assert_eq!(r.media[0].kind, "file");
+        assert!(r.channel_tags.contains(&"Science".into()));
+        assert!(r.story_tags.contains(&"Water".into()));
+    }
+    #[test]
+    fn html_image_preserves_figure_caption_and_skips_beacons() {
+        let xml = r#"<rss version="2.0"><channel><title>Dispatch</title><item><title>Research</title><link>https://example.org/stories/one</link><description><![CDATA[<img src="track.gif" width="1"><figure><img src="field.jpg" alt="Field site"><figcaption>Field site, courtesy of A. Doe.</figcaption></figure>]]></description></item></channel></rss>"#;
+        let a = rss(
+            xml.as_bytes(),
+            &Url::parse("https://example.org/rss").unwrap(),
+            "Dispatch",
+        )
+        .unwrap()
+        .remove(0)
+        .metadata;
+        assert_eq!(a.media.len(), 1);
+        assert_eq!(a.media[0].url, "https://example.org/stories/field.jpg");
+        assert_eq!(
+            a.media[0].caption.as_deref(),
+            Some("Field site, courtesy of A. Doe.")
+        );
     }
 
     #[test]

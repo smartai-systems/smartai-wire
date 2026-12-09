@@ -2,7 +2,10 @@
 mod briefing;
 mod catalog;
 mod content;
+mod export;
+mod metadata;
 mod semantic;
+mod sources;
 mod store;
 
 use reqwest::{header, Client, StatusCode};
@@ -59,8 +62,23 @@ async fn local_briefing(state: State<'_, Wire>) -> Reply<briefing::Briefing> {
     .map_err(|e| e.to_string())?
 }
 #[tauri::command]
-fn import_opml(state: State<Wire>, xml: String) -> Reply<store::ImportReport> {
-    let (feeds, skipped) = content::opml(&xml)?;
+fn preview_opml(xml: String) -> Reply<(Vec<content::Subscription>, usize)> {
+    content::opml(&xml)
+}
+#[tauri::command]
+fn import_opml(
+    state: State<Wire>,
+    xml: String,
+    selected_urls: Option<Vec<String>>,
+) -> Reply<store::ImportReport> {
+    let (mut feeds, skipped) = content::opml(&xml)?;
+    if let Some(urls) = selected_urls {
+        let selected: HashSet<_> = urls.into_iter().collect();
+        feeds.retain(|f| selected.contains(&f.url));
+        if feeds.is_empty() {
+            return Err("Select at least one channel in this file.".into());
+        }
+    }
     let mut db = state.db()?;
     store::import(&mut db, feeds, skipped).map_err(explain)
 }
@@ -126,6 +144,7 @@ async fn preview_channel(state: State<'_, Wire>, url: String) -> Reply<catalog::
         .into_iter()
         .take(3)
         .map(|s| catalog::Headline {
+            metadata: s.metadata,
             url: s.url,
             title: s.title,
             published: s.published,
@@ -148,10 +167,11 @@ fn list_stories(
     view: String,
     feed: Option<i64>,
     search: String,
+    tag: Option<String>,
     offset: usize,
 ) -> Reply<store::Page> {
     let db = state.db()?;
-    store::list(&db, &view, feed, &search, offset).map_err(explain)
+    store::list(&db, &view, feed, &search, tag.as_deref(), offset).map_err(explain)
 }
 #[tauri::command]
 fn get_story(state: State<Wire>, id: i64) -> Reply<store::Article> {
@@ -182,6 +202,13 @@ fn open_publisher(app: tauri::AppHandle, url: String) -> Reply<()> {
     app.opener()
         .open_url(url.as_str(), None::<&str>)
         .map_err(|_| "Could not open the default browser.".to_owned())
+}
+
+#[tauri::command]
+fn open_feedback(app: tauri::AppHandle) -> Reply<()> {
+    app.opener()
+        .open_url("mailto:feedback@smartai.systems", None::<&str>)
+        .map_err(|_| "Could not open your email app. Email feedback@smartai.systems.".to_owned())
 }
 
 struct RefreshGuard<'a> {
@@ -297,10 +324,33 @@ async fn refresh_feed(state: State<'_, Wire>, id: i64) -> Reply<()> {
     }
     result
 }
+#[cfg(windows)]
+fn set_taskbar_icon(window: &tauri::WebviewWindow) -> tauri::Result<()> {
+    use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        LoadIconW, SendMessageW, ICON_BIG, WM_SETICON,
+    };
+
+    let hwnd = window.hwnd()?;
+    let resource = tauri::utils::platform::WINDOWS_APP_ICON_RESOURCE_ID as usize as *const u16;
+    // LoadIconW returns a shared handle that stays valid for the lifetime of the window.
+    unsafe {
+        let icon = LoadIconW(GetModuleHandleW(std::ptr::null()), resource);
+        if !icon.is_null() {
+            SendMessageW(hwnd.0, WM_SETICON, ICON_BIG as usize, icon as isize);
+        }
+    }
+    Ok(())
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
+            #[cfg(windows)]
+            if let Some(window) = app.get_webview_window("main") {
+                set_taskbar_icon(&window)?;
+            }
             let mut args = std::env::args_os().skip(1);
             let dir = if let Some(value) = args
                 .find(|v| v == "--library-dir")
@@ -334,8 +384,13 @@ fn main() {
             local_briefing,
             feed_catalog,
             semantic_search,
+            sources::discover_feeds,
+            sources::subscribe_address,
+            sources::unsubscribe_feed,
+            export::save_opml,
             subscribe_catalog,
             preview_channel,
+            preview_opml,
             import_opml,
             set_frontier,
             list_stories,
@@ -343,7 +398,8 @@ fn main() {
             set_story_flags,
             refresh_feed,
             open_original,
-            open_publisher
+            open_publisher,
+            open_feedback
         ])
         .run(tauri::generate_context!())
         .expect("SmartAI Wire could not start");
