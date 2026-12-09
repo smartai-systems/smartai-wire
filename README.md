@@ -1,10 +1,156 @@
 # SmartAI Wire for Windows
 
-SmartAI Wire is a local RSS, RDF and Atom reader for Windows, built with Tauri, React and SQLite. It includes a browsable feed library and an optional edition from SmartAI Systems. After building, open **windows/SmartAI Wire.exe** to start.
+SmartAI Wire is a local RSS, RDF and Atom reader for Windows, built with Tauri, React and SQLite. It includes a browsable feed library, offline reading and search, and an optional edition from SmartAI Systems.
+
+| What you want to do | Where to start |
+| --- | --- |
+| Install Wire and open it from Start | [Install the Windows alpha](#install-the-windows-alpha) |
+| Build your own executable and run it directly | [Fork, build and run on Windows](#fork-build-and-run-on-windows) |
+| Edit the app with live UI updates | [Development mode](#development-mode) |
+| Have a coding assistant walk through a fork | [Copyable AI prompt](#copyable-ai-prompt) |
+
+## Install the Windows alpha
+
+**The public Windows alpha installer is unsigned.** Windows may show an unknown-publisher or SmartScreen warning. Download the x64 `setup.exe` and `SHA256SUMS.txt` from the same [SmartAI Wire GitHub release](https://github.com/smartai-systems/smartai-wire/releases). To check the download, run this from its folder in PowerShell, substituting the exact installer filename. Compare the resulting hash with the line for that filename in the checksum file. A match verifies the downloaded bytes against the release checksum. It does not establish a verified Windows publisher.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\YOUR-DOWNLOADED-setup.exe'
+Get-Content .\SHA256SUMS.txt
+```
+
+Run the installer under your Windows account, then open **SmartAI Wire** from Start. Setup includes the search model and optional OPML packs. It can download Microsoft’s WebView2 runtime if needed. Check the version and build number in the reader footer.
+
+**Already have a standalone build?** Open its `windows` folder and double-click **SmartAI Wire.exe**. It runs directly on Windows x64 with WebView2 installed. Keep the adjacent `optional-packs` folder for OPML imports. The published alpha.9 download contains the installer and its checksum. To produce the standalone executable yourself, follow the source build below.
+
+## Fork, build and run on Windows
+
+### 1. Prepare a Windows x64 development machine
+
+| Tool | What to install or check |
+| --- | --- |
+| Git and PowerShell | Install [Git for Windows](https://git-scm.com/downloads/win). Run the commands below in PowerShell on Windows 10 or 11 x64. |
+| Node.js and npm | Use a supported [Node.js LTS](https://nodejs.org/en/download) with npm. The public-source build was checked with Node 22 and npm 10. |
+| MSVC and Windows SDK | In [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/), select **Desktop development with C++**, including the x64 MSVC tools and a Windows 10 or 11 SDK. |
+| Rust and Cargo | Install [Rust via rustup](https://rustup.rs/) and use the stable `x86_64-pc-windows-msvc` toolchain. Check the **host** line in `rustc -vV`. |
+| WebView2 | Install the [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) if it is missing. The standalone executable and development window use the system runtime. |
+
+Open a fresh PowerShell window after installing tools. These commands should each report a version.
+
+```powershell
+git --version
+node --version
+npm.cmd --version
+rustc -vV
+cargo --version
+```
+
+### 2. Fork and clone
+
+Choose **Fork** on [smartai-systems/smartai-wire](https://github.com/smartai-systems/smartai-wire). From the directory where you keep projects, clone your fork. The example assumes you kept the name `smartai-wire`.
+
+```powershell
+$forkOwner = Read-Host 'GitHub username or organization that owns your fork'
+git clone "https://github.com/$forkOwner/smartai-wire.git"
+Set-Location .\smartai-wire
+git remote add upstream https://github.com/smartai-systems/smartai-wire.git
+git remote -v
+```
+
+`origin` now points to your fork and `upstream` to SmartAI Systems. Run the remaining commands from this repository root.
+
+### 3. Build the standalone executable
+
+```powershell
+.\build-windows.ps1 -KeepVersion
+```
+
+The first build needs internet access for npm packages, Rust crates and the two pinned model files from Hugging Face. The script verifies the model hashes, installs the locked JavaScript dependencies, type-checks and builds the frontend, then compiles the native release executable with the embedded UI and search model. `-KeepVersion` preserves the version in your checkout. Building and running Wire from public source requires no SmartAI account, API key, signing certificate or cloud database.
+
+### 4. Launch and verify
+
+```powershell
+& '.\windows\SmartAI Wire.exe' --library-dir "$env:TEMP\wire-fork-test"
+```
+
+This launches the standalone build with a separate test library. To use your regular Wire library, omit `--library-dir`. The `windows\` directory also contains `optional-packs\` and `MODEL-LICENSE.txt`. Keep these beside the executable when copying your build to another x64 Windows machine with WebView2.
+
+In the reader, open **Feed library**, subscribe to one channel while online, and open a headline. Choose **Save story**, close Wire, disconnect, and relaunch with the same command. Open **Saved** and check that the cached story text is still there. Some publishers provide only a summary in their feed.
+
+### Development mode
+
+From a fresh clone, prepare the model and JavaScript tools once. The standalone build already performs this preparation.
+
+```powershell
+.\prepare-model.ps1
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+node .\node_modules\esbuild\install.js
+```
+
+Open two PowerShell terminals at the repository root. In the first, start the Vite server on the address configured in `src-tauri/tauri.conf.json`.
+
+```powershell
+node .\node_modules\vite\bin\vite.js --host 127.0.0.1 --port 1420 --strictPort
+```
+
+In the second, launch the native application. Vite reloads React and CSS edits in the window. Restart the Cargo command after changing Rust code. Close Wire and stop Vite with **Ctrl+C** when finished.
+
+```powershell
+cargo run --locked --manifest-path src-tauri/Cargo.toml -- --library-dir "$env:TEMP\wire-fork-dev"
+```
+
+### Tests and installer packaging
+
+After the standalone build, run the versioning and native regression tests from the repository root.
+
+```powershell
+node --test version.test.mjs
+cargo test --locked --manifest-path src-tauri/Cargo.toml --features custom-protocol
+```
+
+To package your own unsigned per-user installer, run this command with the same source version.
+
+```powershell
+.\build-windows.ps1 -Installer -KeepVersion
+```
+
+The installer is written to `src-tauri\target\release\bundle\nsis\*-setup.exe`, or `release\bundle\nsis\` under `CARGO_TARGET_DIR` if you set it. For a new release version, omit `-KeepVersion`. The script advances the prerelease counter (or the patch for a stable release) and the independent build number. Use `-KeepVersion` when retrying that build.
+
+### Troubleshooting a first build
+
+| Symptom | What to check |
+| --- | --- |
+| Cargo reports a missing linker or Windows SDK | Reopen Visual Studio Installer and verify the C++ workload, x64 MSVC tools and SDK. Reopen the terminal and check the Rust host triple. |
+| The model download fails or a model file is missing at compile time | Rerun `.\prepare-model.ps1`. If you already have the pinned `model.safetensors` and `tokenizer.json`, run `.\prepare-model.ps1 -SourceDirectory 'C:\path\to\model-files'`. The script checks both hashes. |
+| Cargo reports a missing frontend distribution | Build the standalone app first. The production configuration embeds the generated `dist\` directory. |
+| The development window cannot reach the UI | Check that the first terminal is serving `http://127.0.0.1:1420` and leave it running. The desktop window connects the UI to the native commands. |
+| Windows cannot replace the executable | Close the running copy from `windows\`, then rerun the build with `-KeepVersion`. |
+
+### Copyable AI prompt
+
+Paste this into your coding assistant on the Windows development machine. Replace the fork URL with yours.
+
+```text
+Help me build and run SmartAI Wire from my GitHub fork on Windows x64.
+My fork is https://github.com/YOUR-ACCOUNT/smartai-wire.git.
+
+Use this fork's README, build-windows.ps1, prepare-model.ps1 and lockfiles.
+If the fork is already checked out, use it. Otherwise clone it and show me
+the checkout path and Git remotes. Check Git, Node/npm, Rust's MSVC host,
+the C++ build tools, Windows SDK and WebView2. Tell me which prerequisite
+is missing if you cannot continue.
+
+From the repository root, run .\build-windows.ps1 -KeepVersion. If the build
+fails, diagnose the first failing command and retry with the same version.
+Run the versioning and Rust tests documented in the README. Launch the
+standalone executable with a separate test library. Verify the footer
+version, subscribe to a public channel, save a story and reopen its cached
+text after restarting with the same library. Report what you verified,
+any checks that need my input, and the full path to the runnable executable.
+Keep this work local. Leave my normal reader library and Git remotes intact
+after setup.
+```
 
 ## Try the reader
-
-On a Windows 10 or 11 x64 test machine, download the **setup.exe** asset from the [alpha releases](https://github.com/smartai-systems/smartai-wire/releases). Run it under your Windows account, then open **SmartAI Wire** from Start. Setup includes the local search model and optional OPML packs. It can download Microsoft's WebView2 runtime if the computer needs it. The alpha installers are unsigned. The mint W identifies Wire in Start, on the taskbar and in Windows Setup. Check the version and build number in the reader footer.
 
 1. Open **Feed library** to browse nine topic packs in Technology, Health and Science. Expand a channel to preview up to three headlines. **Subscribe** adds one channel and **Subscribe to pack** adds the full topic folder. You can also use **Import OPML** to bring subscriptions from another reader.
 2. Select a headline to read its cached text. Choose **Save story** to add it to **Saved**. Disconnect and reopen Wire to read, search, or save downloaded stories offline. A publisher that sends only a summary or headline supplies that much for offline use. Choose **Open in browser** above the story text to visit the publisher. The front page also has a launch arrow beside each linked story, and linked headlines in channel previews open in your default browser.
@@ -62,21 +208,7 @@ For a separate test library, launch from PowerShell in this directory.
 
 React and TypeScript implement the interface in `src/`. Tauri commands in `src-tauri/src/main.rs` connect it to the Rust feed parsers in `content.rs` and the SQLite store in `store.rs`. The Frontier adapter reads the public [edition snapshot](https://smartai.systems/frontier-data/snapshot.json).
 
-## Build on Windows
-
-The footer shows the release version and build number. Each packaged build through `build-windows.ps1` increments the prerelease counter (or the patch for a stable release) and the independent numeric build metadata. For example, `0.1.0-alpha.6+1` appears as **v0.1.0-alpha.6 · Build 1**. Use `-KeepVersion` to retry the same build or package its installer without allocating another number. Development launches keep the current version. Run `node --test version.test.mjs` to check the numbering rules and manifest synchronization.
-
-Install Node.js with npm, the Rust MSVC toolchain, Visual Studio C++ Build Tools with a Windows SDK, and WebView2. From this directory, run the following in PowerShell.
-
-```powershell
-.\build-windows.ps1
-```
-
-The script downloads the pinned Potion model and tokenizer at build time, verifies their SHA-256 digests, installs the locked JavaScript dependencies, type-checks the interface, and compiles the release executable into `windows/SmartAI Wire.exe`. It places the optional OPML files and model notice beside the executable. Close any running copy before replacing the executable.
-
-Use `.\build-windows.ps1 -Installer` to build the current-user NSIS installer. The setup executable is written to `src-tauri/target/release/bundle/nsis/` (or the corresponding folder under `CARGO_TARGET_DIR`).
-
-To develop interactively, run `.\prepare-model.ps1` once, install the JavaScript dependencies, then use `npm run tauri dev`. To provision the model from a local copy, use `.\prepare-model.ps1 -SourceDirectory <folder>`. To run the Rust regression tests after building the interface, use `cargo test --locked --manifest-path src-tauri/Cargo.toml --features custom-protocol`.
+## License
 
 The [MIT license](LICENSE) applies to the project's original code. Publishers retain their rights in syndicated content.
 
