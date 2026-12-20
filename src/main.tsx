@@ -45,6 +45,7 @@ import { SemanticSearch, type SearchHit } from "./SemanticSearch";
 import "./semantic.css";
 import { FrontPage } from "./FrontPage";
 import "./front-page.css";
+import "./imprint.css";
 import { ArticleDetails, type Metadata } from "./ArticleDetails";
 import {
   AutoLoadMediaSwitch,
@@ -621,16 +622,8 @@ function App() {
     >
       <header className="top">
         <div className="brand">
-          <img
-            className="wireLogo"
-            alt=""
-            src="/smartai-wire-logo.png"
-            width="40"
-            height="40"
-          />
-          <span>
-            SmartAI <b>Wire</b>
-          </span>
+          <img className="wireLogo" src="/smartai-mark.svg" width="35" height="35" alt="" />
+          <img className="wireName" src="/smartai-wire.svg" alt="SmartAI Wire" />
         </div>
         <div className="actions">
           <AutoLoadMediaSwitch />

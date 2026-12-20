@@ -180,7 +180,7 @@ export function FrontPage({
                       width="9"
                       height={height}
                       rx="1"
-                      fill={n ? "#426c53" : "#ccd5c9"}
+                      fill={n ? "var(--accent)" : "var(--line)"}
                     >
                       <title>
                         {i === 6 ? "Last 24 hours" : 6 - i + " days ago"} · {n}{" "}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <path transform="rotate(-33 24 24)" fill="none" stroke="#11102a" stroke-width="2.35" d="M2 24a22 6 0 1 1 44 0a22 6 0 1 1 -44 0Z"/>
+  <path transform="rotate(-33 24 24)" fill="none" stroke="#11102a" stroke-width="2.35" d="M2 24a22 11 0 1 1 44 0a22 11 0 1 1 -44 0Z"/>
+  <path transform="rotate(-33 24 24)" fill="none" stroke="#11102a" stroke-width="2.35" d="M2 24a22 16 0 1 1 44 0a22 16 0 1 1 -44 0Z"/>
+  <path transform="rotate(-33 24 24)" fill="none" stroke="#11102a" stroke-width="2.35" d="M2 24a22 21 0 1 1 44 0a22 21 0 1 1 -44 0Z"/>
+  <path transform="rotate(0 24 24)" fill="#11102a"  d="M19.4 24a4.6 4.6 0 1 1 9.2 0a4.6 4.6 0 1 1 -9.2 0Z"/>
+</svg>

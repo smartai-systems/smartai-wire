@@ -2,6 +2,8 @@
 
 SmartAI Wire is a local RSS, RDF and Atom reader for Windows, built with Tauri, React and SQLite. It includes a browsable feed library, offline reading and search, and an optional edition from SmartAI Systems.
 
+The [reader theme](src/imprint.css) pairs the Aperture masthead with Journal typography. The mark, wordmark and Playfair fonts are bundled in `public/` so they work offline. The [font license](public/playfair-display-OFL.txt) travels with the web assets. When reviewing the interface, check the front page and an open story at the standard 1330-pixel width and the 740-pixel minimum.
+
 | What you want to do | Where to start |
 | --- | --- |
 | Install Wire and open it from Start | [Install the Windows alpha](#install-the-windows-alpha) |

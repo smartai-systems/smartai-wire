@@ -1,0 +1,97 @@
+/* Aperture identity and the Journal reading surface */
+@font-face {
+  font-family: "Wire Display";
+  src: url("/playfair-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Wire Display";
+  src: url("/playfair.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --banner: #bbc0ff;
+  --accent: #3246a0;
+  --ink: #141b30;
+  --paper: #f8f7f3;
+  --muted: #555e71;
+  --line: #ced0da;
+  --tint: #e2e5ff;
+  --display: "Wire Display", Georgia, serif;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+.top {
+  background: var(--banner);
+  color: var(--ink);
+  border-bottom: 1px solid #161c3426;
+}
+.brand { gap: 13px; min-width: 0 }
+.wireLogo { width: 35px; height: 35px; border-radius: 0 }
+.wireName { width: clamp(165px,18vw,228px); height: auto }
+.top .button { border-color: #161c3466; border-radius: 7px }
+.top .button.light { background: var(--ink); color: white; border-color: var(--ink) }
+.top .button:hover:enabled { background: #fff9; color: var(--ink) }
+.app .top .mediaPreference { color: var(--ink) }
+.sidebar, .mobilebar { background: #edeef4; border-color: var(--line) }
+.storyCard.selected { background: var(--tint); box-shadow: inset 3px 0 var(--accent) }
+.storyCard:hover, .feedMenu button:hover, .briefStories button:hover, .briefGroup summary:hover {
+  background: #edeffc;
+}
+.cardMeta, .byline b, .eyebrow, .article .feedByline { color: var(--accent) }
+.storyDot { background: var(--accent) }
+.paneHead h1, .storyCard strong, .frontPage h1, .frontPage h2, .article h2,
+.welcome h1, .welcomeCard h3, .dialogHead h2, .pickStory h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -.032em;
+  text-wrap: pretty;
+}
+.storyCard strong { font-size: 16px; line-height: 1.28; letter-spacing: -.012em }
+.storyCard.read strong { font-weight: 400 }
+.frontPage header { border-bottom-width: 1px }
+.frontPage h1 { font-size: clamp(36px,4vw,54px) }
+.briefStories li > button { font-family: var(--display); line-height: 1.3 }
+.article h2 { font-size: clamp(30px,3.3vw,50px) }
+.article .byline { border-color: var(--ink) }
+.prose { color: var(--ink); line-height: 1.62 }
+.cardDate, .offlineNote { color: var(--muted) }
+.save.on, .tileIcon { color: var(--ink); background: var(--tint); border-color: var(--banner) }
+.welcome h1 i { color: var(--accent) }
+.welcomeCard { border-radius: 15px; border-color: var(--line) }
+.frontierCard {
+  background: radial-gradient(ellipse at 110% -5%, #5761bd 0, transparent 59%), #131730;
+  border-color: #111530; color: #fff;
+}
+.frontierCard p { color: #e5e7ff }
+.frontierCard .tileIcon { color: var(--banner); background: #ffffff10; border-color: #ffffff33 }
+.frontierCard .editionButton { background: var(--banner); border-color: var(--banner) }
+.status { background: var(--ink); color: #eef0ff; border-color: var(--ink) }
+.status .footerLinks a, .status .statusVersion, .status .statusCounts { color: #dce0ff }
+.status .footerLinks img { background: white; padding: 2px; border-radius: 5px }
+@media (max-width: 940px) {
+  .top { gap: 6px; padding: 0 12px }
+  .top .actions { gap: 6px }
+  .top .button { padding: 6px 8px; white-space: nowrap }
+  .brand { gap: 7px }
+  .wireName { width: 146px }
+  .wireLogo { width: 27px; height: 27px }
+}
+@media (max-width: 790px) {
+  .wireLogo { display: none }
+  .wireName { width: 132px }
+  .top .button { font-size: 12px }
+}
+
+.sideRow.current,.sourceRow.current { background: var(--tint); color: var(--accent) }
+.sideRow:hover,.sourceRow:hover,.manage:hover { background: #dfe2f2 }
+.sideRow small,.manage small,.bare,.square { color: var(--muted) }
+
+.mediaPreference input:checked + .mediaTrack { color: var(--ink); background: #eff0ff; border-color: var(--ink) }
+.mediaPreference input:focus-visible + .mediaTrack { outline-color: var(--accent) }
+.status .statusDot { background: var(--banner) }
+.feedMenu, .sourcesDialog, .editionSettings { color: var(--ink); background-color: var(--paper) }
+.feedMenuName, .feedDetails small, .welcome > p { color: var(--muted) }

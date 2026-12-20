@@ -8,6 +8,11 @@
 !/public/
 !/public/smartai-logo.png
 !/public/smartai-wire-logo.png
+!/public/smartai-mark.svg
+!/public/smartai-wire.svg
+!/public/playfair-bold.woff
+!/public/playfair.woff
+!/public/playfair-display-OFL.txt
 !/index.html
 !/package.json
 !/package-lock.json
