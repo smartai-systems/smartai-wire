@@ -242,12 +242,42 @@ fn ranked(groups: BTreeMap<&str, Coverage>, trend: bool) -> Vec<Coverage> {
     rows.truncate(5);
     rows
 }
+fn publisher_key(h: &Headline) -> String {
+    let host = h.url.as_deref().and_then(|s| url::Url::parse(s).ok())
+        .and_then(|u| u.host_str().map(|s| s.trim_start_matches("www.").to_lowercase()));
+    match host.as_deref() {
+        Some(s) if s.ends_with(".nasa.gov") => "nasa.gov".into(),
+        Some("esahubble.org" | "esawebb.org") => "esa.int".into(),
+        Some(s) if s.ends_with(".universetoday.com") => "universetoday.com".into(),
+        Some(s) if s.ends_with(".mongabay.com") => "mongabay.com".into(),
+        _ => host.unwrap_or_else(|| h.publisher.trim().to_lowercase()),
+    }
+}
+
+// Keep at most ten candidates per outlet. Take one per outlet before repeating.
+fn balanced(mut groups: BTreeMap<String, Vec<(usize,Headline)>>) -> Vec<Headline> {
+    let mut result = Vec::new();
+    let mut last = String::new();
+    let mut counts = BTreeMap::<String,usize>::new();
+    while result.len() < 10 {
+        let next = groups.iter().filter(|(_,v)| !v.is_empty())
+            .min_by_key(|(key,items)| (counts.get(*key).copied().unwrap_or(0), **key == last, items[0].0))
+            .map(|(key,_)| key.clone());
+        let Some(key) = next else { break };
+        result.push(groups.get_mut(&key).unwrap().remove(0).1);
+        *counts.entry(key.clone()).or_default() += 1;
+        last = key;
+    }
+    result
+}
+
 pub fn load(db: &Connection, now: i64) -> rusqlite::Result<Briefing> {
     let mut stmt=db.prepare("SELECT s.id,s.feed,s.title,s.publisher,COALESCE(s.published,s.first_seen),s.link,(SELECT json_extract(details,'$.media[0].kind') FROM story_metadata WHERE story=s.id)
  FROM story s JOIN feed f ON f.id=s.feed WHERE f.enabled AND s.in_edition AND COALESCE(s.published,s.first_seen) BETWEEN ?1 AND ?2
  ORDER BY COALESCE(s.published,s.first_seen) DESC,s.id DESC")?;
     let mut rows = stmt.query(params![now - 2 * WEEK + 1, now])?;
     let mut b = Briefing::default();
+    let mut candidates = BTreeMap::<String,Vec<(usize,Headline)>>::new();
     let mut feeds = HashSet::new();
     let mut subjects = BTreeMap::new();
     let mut places = BTreeMap::new();
@@ -266,8 +296,9 @@ pub fn load(db: &Connection, now: i64) -> rusqlite::Result<Briefing> {
             b.activity[6 - days_ago] += 1;
             b.stories += 1;
             feeds.insert(h.feed);
-            if b.latest.len() < 5 {
-                b.latest.push(h.clone())
+            let group = candidates.entry(publisher_key(&h)).or_default();
+            if group.len() < 10 {
+                group.push((b.stories,h.clone()));
             }
         } else {
             b.previous += 1
@@ -282,6 +313,7 @@ pub fn load(db: &Connection, now: i64) -> rusqlite::Result<Briefing> {
         record(&mut subjects, SUBJECTS, &text, &h, current);
         record(&mut places, PLACES, &text, &h, current);
     }
+    b.latest = balanced(candidates);
     b.sources = feeds.len();
     b.subjects = ranked(subjects, b.previous > 0);
     b.places = ranked(places, false);
@@ -291,6 +323,20 @@ pub fn load(db: &Connection, now: i64) -> rusqlite::Result<Briefing> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn mix_separates_publishers_in_the_opening_ten() {
+        let db = crate::store::open(std::path::Path::new(":memory:")).unwrap();
+        db.execute_batch("INSERT INTO feed(id,name,url) VALUES(1,'Feed','https://example.org/rss')").unwrap();
+        for i in 0..25 {
+            let host=if i < 17 { "universetoday.com".to_string() } else { format!("{}.edu",i%4) };
+            db.execute("INSERT INTO story(feed,external_id,title,publisher,body,kind,first_seen,link) VALUES(1,?1,'Space','Feed','','rss',?2,?3)",
+                params![i.to_string(),1800000-i,format!("https://{host}/item/{i}")]).unwrap();
+        }
+        let b=load(&db,1800000).unwrap();
+        assert_eq!(b.latest.len(),10);
+        assert_eq!(b.latest.iter().take(5).map(publisher_key).collect::<HashSet<_>>().len(),5);
+        assert_eq!(b.latest.iter().filter(|x| publisher_key(x)=="universetoday.com").count(),2);
+    }
     #[test]
     fn windows_and_word_boundaries() {
         let db = crate::store::open(std::path::Path::new(":memory:")).unwrap();

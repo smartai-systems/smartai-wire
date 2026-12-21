@@ -76,7 +76,7 @@ The first build needs internet access for npm packages, Rust crates and the two 
 
 This launches the standalone build with a separate test library. To use your regular Wire library, omit `--library-dir`. The `windows\` directory also contains `optional-packs\` and `MODEL-LICENSE.txt`. Keep these beside the executable when copying your build to another x64 Windows machine with WebView2.
 
-In the reader, open **Feed library**, subscribe to one channel while online, and open a headline. Choose **Save story**, close Wire, disconnect, and relaunch with the same command. Open **Saved** and check that the cached story text is still there. Some publishers provide only a summary in their feed.
+In the reader, open **Feed library**, subscribe to one channel while online, and select the info icon beside a headline. Choose **Save story**, close Wire, disconnect, and relaunch with the same command. Open **Saved** and check that the cached story text is still there. Some publishers provide only a summary in their feed.
 
 ### Development mode
 
@@ -159,7 +159,7 @@ after setup.
 ## Try the reader
 
 1. Open **Feed library** to browse nine topic packs in Technology, Health and Science. Expand a channel to preview up to three headlines. **Subscribe** adds one channel and **Subscribe to pack** adds the full topic folder. You can also use **Import OPML** to bring subscriptions from another reader.
-2. Select a headline to read its cached text. Choose **Save story** to add it to **Saved**. Disconnect and reopen Wire to read, search, or save downloaded stories offline. A publisher that sends only a summary or headline supplies that much for offline use. Choose **Open in browser** above the story text to visit the publisher. The front page also has a launch arrow beside each linked story, and linked headlines in channel previews open in your default browser.
+2. Select a headline to open the original in your browser. Use the info icon to read its cached text. Choose **Save story** to add it to **Saved**. Disconnect and reopen Wire to read, search, or save downloaded stories offline. A publisher that sends only a summary or headline supplies that much for offline use. Choose **Open in browser** above the story text to visit the publisher. The front page also has a launch arrow beside each linked story, and linked headlines in channel previews open in your default browser.
 3. Choose **Add The Frontier** to download the current edition. Refresh to fetch a new edition. Saved summaries survive an edition change or **Sources → Remove edition**.
 4. Open **Semantic search**, enter a phrase such as “how the brain forms memories” and press Enter. Choose **Everything**, **Catalog channels**, **My feeds** or **Downloaded stories**. A channel result opens its catalog entry. A feed or story result opens the reader.
 

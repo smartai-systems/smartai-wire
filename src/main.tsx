@@ -19,6 +19,7 @@ import {
   Database,
   Folder,
   Inbox,
+  Info,
   Layers,
   LibraryBig,
   ListFilter,
@@ -51,7 +52,7 @@ import {
   AutoLoadMediaSwitch,
   MediaPreferenceProvider,
 } from "./MediaPreference";
-import { PublisherLink } from "./PublisherLink";
+import { PublisherLink, publisherUrl } from "./PublisherLink";
 
 type Feed = {
   pinned: boolean;
@@ -290,6 +291,25 @@ function App() {
       setNotice(reason(e));
     }
   }
+  // Only an explicit headline action opens the browser. Feed changes and J/K stay local.
+  async function visit(id: number, knownUrl?: string | null, isRead = false) {
+    try {
+      const url = knownUrl === undefined ? (await invoke<Article>("get_story", { id })).url : knownUrl;
+      if (!url || !publisherUrl(url)) {
+        setNotice("No publisher link is available. Use Story information to view the local copy.");
+        return;
+      }
+      await invoke("open_publisher", { url });
+      if (!isRead) await mark(id, true, null);
+    } catch (e) {
+      setNotice(reason(e));
+    }
+  }
+  function showDetails(id: number) {
+    pendingFirst.current = null;
+    ++focusTicket.current;
+    setSelected(id);
+  }
   async function flag(which: "saved" | "read") {
     if (!article || acting.current) return;
     acting.current = true;
@@ -503,7 +523,11 @@ function App() {
     setChannelTarget(null);
     setPanel("catalog");
   }
-  function openMatch(hit: SearchHit) {
+  function openMatch(hit: SearchHit, details = false) {
+    if (hit.kind === "story" && !details) {
+      void visit(Number(hit.key));
+      return;
+    }
     if (hit.kind === "channel" && hit.topic) {
       setCatalogReturn("search");
       setChannelTarget({ topic: hit.topic, url: hit.key });
@@ -514,7 +538,7 @@ function App() {
         feed: hit.savedOnly ? null : hit.feedId,
       });
       if (hit.kind === "story")
-        void pick({ id: Number(hit.key), isRead: false });
+        showDetails(Number(hit.key));
     }
   }
   function imported(report: ImportResult) {
@@ -855,9 +879,10 @@ function App() {
             revision={revision}
             onBrowse={browseLibrary}
             onImport={() => setImporting(true)}
-            onRead={(s) => {
+            onRead={(s, details) => {
+              if (!details) { void visit(s.id, s.url); return; }
               selectScope({ view: "all", feed: s.feed });
-              void pick({ id: s.id, isRead: false });
+              showDetails(s.id);
             }}
           />
         ) : panel === "search" ? null : panel === "catalog" ? (
@@ -1011,15 +1036,15 @@ function App() {
               </div>
               <div className="storyList">
                 {rows.map((r) => (
+                  <div key={r.id} className="storyLine">
                   <button
-                    key={r.id}
                     className={
                       "storyCard " +
                       (r.id === selected ? "selected " : "") +
                       (r.isRead ? "read" : "")
                     }
-                    onClick={() => void pick(r)}
-                    aria-pressed={r.id === selected}
+                    onClick={() => void visit(r.id, undefined, r.isRead)}
+                    title="Open original in browser"
                   >
                     <div className="cardMeta">
                       <span className={"storyDot " + (r.isRead ? "off" : "")} />
@@ -1037,6 +1062,10 @@ function App() {
                       {r.edition ? " · " + r.kind : ""}
                     </div>
                   </button>
+                  <button className="storyInfo" aria-pressed={r.id === selected}
+                    title="Story information and saved text" aria-label={`Story information for ${r.title}`}
+                    onClick={() => showDetails(r.id)}><Info size={17} /></button>
+                  </div>
                 ))}
                 {!rows.length && !listBusy && (
                   <div className="emptyList">
@@ -1159,13 +1188,13 @@ function App() {
                   <h2>{ready ? "Choose a story" : "Opening your library…"}</h2>
                   <p>
                     {ready
-                      ? "Select a headline to read its downloaded text."
+                      ? "Open a headline at the publisher, or choose the info icon for the local copy."
                       : "Loading stories from this device."}
                   </p>
                   {rows.length > 0 && (
                     <button
                       className="button plain"
-                      onClick={() => void pick(rows[0])}
+                      onClick={() => void visit(rows[0].id, undefined, rows[0].isRead)}
                     >
                       Read first story <ChevronRight size={14} />
                     </button>

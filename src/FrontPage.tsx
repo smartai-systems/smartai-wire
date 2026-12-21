@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { ArrowRight, BookOpen, ChevronDown } from "lucide-react";
 
-import { PublisherLink } from "./PublisherLink";
+import { Info } from "lucide-react";
 type Story = {
   mediaKind: string | null;
   id: number;
@@ -28,7 +28,7 @@ type Briefing = {
 };
 type Props = {
   revision: number;
-  onRead: (s: Story) => void;
+  onRead: (s: Story, details?: boolean) => void;
   onPreview: () => void;
   onAdd: () => void;
   onBrowse: () => void;
@@ -45,7 +45,7 @@ function Headlines({
     <ul className="briefStories">
       {items.map((s) => (
         <li key={s.id}>
-          <button onClick={() => onRead(s)}>
+          <button title="Open original in browser" onClick={() => onRead(s)}>
             <span>{s.publisher}</span>
             {s.title}{" "}
             {s.mediaKind && (
@@ -54,7 +54,10 @@ function Headlines({
               </small>
             )}
           </button>
-          {s.url && <PublisherLink url={s.url} title={s.title} compact />}
+          <button className="storyInfo" aria-label={`Story information for ${s.title}`}
+            title="Story information and saved text" onClick={() => onRead(s, true)}>
+            <Info size={17} />
+          </button>
         </li>
       ))}
     </ul>
@@ -194,7 +197,7 @@ export function FrontPage({
           </div>
           <div className="briefColumns">
             <section>
-              <h2>Latest headlines</h2>
+              <h2>Top headlines</h2>
               <Headlines items={data.latest} onRead={onRead} />
             </section>
             <div>

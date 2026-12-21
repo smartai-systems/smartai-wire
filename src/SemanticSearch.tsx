@@ -5,6 +5,7 @@ import {
   BookOpen,
   Database,
   LibraryBig,
+  Info,
   LoaderCircle,
   Rss,
   Search,
@@ -45,7 +46,7 @@ export function SemanticSearch({
 }: {
   active: boolean;
   revision: number;
-  onOpen: (hit: SearchHit) => void;
+  onOpen: (hit: SearchHit, details?: boolean) => void;
 }) {
   const [input, setInput] = useState("");
   const [request, setRequest] = useState({ query: "", attempt: 0 });
@@ -187,9 +188,9 @@ export function SemanticSearch({
               {results.map((hit) => {
                 const Icon = icons[hit.kind];
                 return (
+                  <div key={hit.kind + hit.key} className="storyLine">
                   <button
                     className="meaningHit"
-                    key={hit.kind + hit.key}
                     onClick={() => onOpen(hit)}
                   >
                     <Icon size={18} aria-hidden="true" />
@@ -200,6 +201,11 @@ export function SemanticSearch({
                     </span>
                     <ArrowRight size={16} />
                   </button>
+                  {hit.kind === "story" && <button className="storyInfo" title="Story information and saved text"
+                    aria-label={`Story information for ${hit.title}`} onClick={() => onOpen(hit, true)}>
+                    <Info size={17} />
+                  </button>}
+                  </div>
                 );
               })}
             </div>
